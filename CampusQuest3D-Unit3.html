@@ -503,7 +503,7 @@ body.duo #race{top:10px}
 <div id="count" class="hide"></div>
 <div id="roomHud" class="hide">
   <div id="rTop" class="panel">🏠 ห้องของฉัน · My Room<br>🪙 <span id="rCoin">0</span> · ของ <span id="rCount">0</span></div>
-  <div id="rTip">แตะของแล้วลากเพื่อย้ายที่ · ห้องเริ่มต้นว่างเปล่า ซื้อของที่ร้าน 🛒</div>
+  <div id="rTip">ลากที่ว่างเพื่อหมุนห้อง (เลื่อนล้อเมาส์ซูมได้) · แตะของแล้วลากเพื่อย้ายที่ · ซื้อของที่ร้าน 🛒</div>
   <div id="rBtns"><button class="btn btn-y" id="rShop">🛒 ร้านค้า</button><button class="btn btn-w hide" id="rMate">💬 รูมเมท</button><button class="btn btn-w" id="rDog">🐶 ชุดน้องหมา</button><button class="btn btn-w" id="rBox">📦 กล่องของ</button><button class="btn btn-g" id="rOut">🚪 ออกไปข้างนอก</button></div>
   <div id="rEdit" class="hide"><div id="rName"></div><div class="row"><button class="ic" id="rL">⬅️</button><button class="ic" id="rU">⬆️</button><button class="ic" id="rD">⬇️</button><button class="ic" id="rR">➡️</button><button class="ic" id="rRot">🔄</button><button class="ic" id="rStore">📦</button><button class="ic" id="rDone">✅</button></div></div>
 </div>
@@ -1104,7 +1104,7 @@ const PLACES = {
 const HOME = {x:PLACES.dorm.x-6.5, z:PLACES.dorm.z+PLACES.dorm.d/2+4.2};
 const L = window.LIFE, IMG = window.CQ_IMG || {}, IMGS = window.CQ_IMGS || {};
 /* ---- painted 2.5D cards (AI art) : stand on the ground, lean back to face the camera ---- */
-const TILT=-.55, TEXC={}, LABY=[]; let camYaw=0, camYawT=0, yawDone=0, yawTick=0;
+const TILT=-.55, TEXC={}, LABY=[]; let camYaw=0, camYawT=0, yawDone=0, yawTick=0, roomAz=.6947, roomEl=.62, roomZoom=1;
 const texOf=k=>TEXC[k]||(TEXC[k]=(()=>{ const t=new THREE.TextureLoader().load(IMG[k]); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t; })());
 const cardGeo=new THREE.PlaneGeometry(1,1); cardGeo.translate(0,.5,0);
 const CMAT={}; const cardMat=k=>CMAT[k]||(CMAT[k]=new THREE.MeshBasicMaterial({map:texOf(k),transparent:true,alphaTest:.12,side:THREE.DoubleSide}));
@@ -1117,7 +1117,7 @@ function blob(rx,rz){ const b=new THREE.Mesh(new THREE.PlaneGeometry(1,1),blobMa
 function sprite(k,h){ const g=new THREE.Group(), c=card(k,h); g.add(c); g.add(blob(h*.28,h*.12)); g.userData={card:c, sx:c.scale.x, sy:c.scale.y, sprite:true, base:k, view:''}; return g; }
 /* turn-around: front / back (_b) / side (_s, drawn facing right) picked from the walking direction in camera space */
 function spriteView(g,vx,vz,dt){ const u=g.userData; if(!u.base) return; const sp=Math.hypot(vx,vz);
-  const VY=mode==='room'?.68:camYaw, cy=Math.cos(VY), sy=Math.sin(VY), sx_=vx*cy-vz*sy, sz_=vx*sy+vz*cy;
+  const VY=mode==='room'?roomAz:camYaw, cy=Math.cos(VY), sy=Math.sin(VY), sx_=vx*cy-vz*sy, sz_=vx*sy+vz*cy;
   let v=u.view;
   if (sp>.6){ u.idle=0; const ax=Math.abs(sx_), az=Math.abs(sz_);
     if (ax>az*1.25) v='_s'; else if (az>ax*1.25) v=sz_<0?'_b':''; }
@@ -1919,7 +1919,7 @@ function animBody(r,dt){
 function dogWalk(d,tx,tz,dt,T0){
   const u=d.userData, dx=tx-d.position.x, dz=tz-d.position.z, dist=Math.hypot(dx,dz);
   const sp=dist>1.2?Math.min(13,(dist-1.2)*3.4+1.5):0;
-  if (u.sprite){ u.seed=T0; let f=0; if(sp>0){ d.position.x+=dx/dist*sp*dt; d.position.z+=dz/dist*sp*dt; const VY=mode==='room'?.68:camYaw, cx=dx*Math.cos(VY)-dz*Math.sin(VY); if(Math.abs(cx)>.5) f=cx<0?-1:1; }
+  if (u.sprite){ u.seed=T0; let f=0; if(sp>0){ d.position.x+=dx/dist*sp*dt; d.position.z+=dz/dist*sp*dt; const VY=mode==='room'?roomAz:camYaw, cx=dx*Math.cos(VY)-dz*Math.sin(VY); if(Math.abs(cx)>.5) f=cx<0?-1:1; }
     spriteView(d, sp>0?dx/dist*sp:0, sp>0?dz/dist*sp:0, dt);
     d.position.y=spriteMove(u, sp>0, f, dt, 11, .16, .05); return; }
   if (sp>0){ d.position.x+=dx/dist*sp*dt; d.position.z+=dz/dist*sp*dt; const a=Math.atan2(dx,dz); let df=a-d.rotation.y; df=Math.atan2(Math.sin(df),Math.cos(df)); d.rotation.y+=df*Math.min(1,dt*8); }
@@ -2646,7 +2646,7 @@ function netChatEl(){ let e=document.getElementById('nChat'); if(e) return e; e=
 function netChatShow(name,msg,mine){ const l=netChatEl().querySelector('#ncLog'); const d=document.createElement('div'); d.className='ncm'+(mine?' me':''); d.innerHTML='<b>'+esc(mine?'You':name)+':</b> '+esc(msg); l.appendChild(d); while(l.children.length>4) l.removeChild(l.firstChild); setTimeout(()=>{ d.style.opacity='0'; setTimeout(()=>d.remove(),600); },9000); }
 function netChatSend(t){ t=String(t).slice(0,60); if(Date.now()-(NCHAT.last||0)<1500){ sfx('no'); return; } NCHAT.last=Date.now(); NET.mySay=t; NET.mySayN=Math.min(1999999999,Math.max((NET.mySayN||0)+1,Math.floor(Date.now()/1000))); netChatShow('',t,true); sfx('click'); clearTimeout(NET.tm); if(!NET.busy) netTick(); }
 function netChatIn(j){ (j.players||[]).forEach(pl=>{ if(pl.id===NET.id) return; const n=pl.sayN||0; if(NCHAT.seen[pl.id]===undefined){ NCHAT.seen[pl.id]=n; if(n&&pl.say&&pl.sayT&&j.now&&j.now-pl.sayT<8000){ netChatShow(pl.name,pl.say,false); sfx('coin'); } return; } if(n&&n!==NCHAT.seen[pl.id]){ NCHAT.seen[pl.id]=n; if(pl.say){ netChatShow(pl.name,pl.say,false); sfx('coin'); if(S.auto) try{ say(pl.say); }catch(e){} } } }); }
-setInterval(()=>{ const on=!!(NET.code&&!NET.stop); const e=document.getElementById('nChat'); if(on){ netChatEl().style.display='block'; $('ncCode').textContent=NET.code; $('ncBar').style.display=NET.free?'flex':'none'; } else if(e){ e.style.display='none'; NCHAT.seen={}; NET.mySay=''; NET.mySayN=0; NCHAT.open=false; $('ncPanel').style.display='none'; } },700);
+setInterval(()=>{ const on=!!(NET.code&&!NET.stop); const e=document.getElementById('nChat'); if(on){ const ins=document.getElementById('inside'), busy=U0.open||paused||(ins&&!ins.classList.contains('hide')); netChatEl().style.display=busy?'none':'block'; $('ncCode').textContent=NET.code; $('ncBar').style.display=NET.free?'flex':'none'; } else if(e){ e.style.display='none'; NCHAT.seen={}; NET.mySay=''; NET.mySayN=0; NCHAT.open=false; $('ncPanel').style.display='none'; } },250);
 function netTick(){
   if(NET.stop||!NET.code||NET.busy) return; NET.busy=true; const gen=NET.gen;
   const play=NET.playing&&race&&!race.over;
@@ -2851,7 +2851,7 @@ function buildRoom(){
   const pm=t=>new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.05});
   const win=new THREE.Mesh(new THREE.PlaneGeometry(4.2,3.6), pm(winTex())); win.position.set(3.4,4.1,-6.98); roomScene.add(win);
   const door=new THREE.Mesh(new THREE.PlaneGeometry(2.3,4), pm(doorTex())); door.rotation.y=Math.PI/2; door.position.set(-6.98,2.05,4.4); roomScene.add(door);
-  fl.userData.floor=true; room={fl, wm, items:{}, sel:null, drag:false, player:null, wallsI:[bw,lw]};
+  fl.userData.floor=true; room={fl, wm, items:{}, sel:null, drag:false, rot:null, player:null, wallsI:[bw,lw], win, door};
   roomDogs=L.PETS.map((p,i)=>{ const dd=makeDog(p); dd.scale.setScalar(.95); dd.position.set(i?1.5:-1,0,2.5); roomScene.add(dd); dd.userData.t=[0,0]; dd.userData.next=0; return dd; });
   const sel=new THREE.Mesh(new THREE.RingGeometry(1.6,1.9,40), new THREE.MeshBasicMaterial({color:0xff5fa2,transparent:true,opacity:.9})); sel.rotation.x=-Math.PI/2; sel.position.y=.08; sel.visible=false; roomScene.add(sel); room.selRing=sel;
 }
@@ -2897,7 +2897,9 @@ const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), floorPlane=new THREE.P
 function roomPointer(e){ const r=canvas.getBoundingClientRect(); ndc.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1); ray.setFromCamera(ndc,roomCam); }
 canvas.addEventListener('pointerdown',e=>{ if(mode!=='room'||paused) return; roomPointer(e);
   const hits=ray.intersectObjects(Object.values(room.items),true); const h=hits.find(x=>x.object.userData.fid);
-  if (h){ selectItem(h.object.userData.fid); room.drag=true; canvas.setPointerCapture(e.pointerId); sfx('click'); } else selectItem(null); });
+  if (h){ selectItem(h.object.userData.fid); room.drag=true; canvas.setPointerCapture(e.pointerId); sfx('click'); } else { selectItem(null); room.rot={x:e.clientX,y:e.clientY,az:roomAz,el:roomEl}; try{ canvas.setPointerCapture(e.pointerId); }catch(_){} } });
+canvas.addEventListener('pointermove',e=>{ if(mode!=='room'||!room||!room.rot) return; roomAz=room.rot.az-(e.clientX-room.rot.x)*.008; roomEl=Math.max(.3,Math.min(1.25,room.rot.el+(e.clientY-room.rot.y)*.005)); });
+canvas.addEventListener('wheel',e=>{ if(mode!=='room') return; e.preventDefault(); roomZoom=Math.max(.6,Math.min(1.35,roomZoom*(e.deltaY>0?1.06:.94))); },{passive:false});
 canvas.addEventListener('pointermove',e=>{ if(mode!=='room'||!room.drag||!room.sel) return; roomPointer(e);
   const f=L.FURN.find(x=>x.id===room.sel), p=S.room.pos[f.id];
   if (f.wall){ // slide along its wall
@@ -2905,7 +2907,7 @@ canvas.addEventListener('pointermove',e=>{ if(mode!=='room'||!room.drag||!room.s
     if (ray.ray.intersectPlane(wallPlane,hitP)){ if(Math.abs(p[2])>.1) p[1]=Math.max(-6,Math.min(6,hitP.z)); else p[0]=Math.max(-6,Math.min(6,hitP.x)); }
   } else if (ray.ray.intersectPlane(floorPlane,hitP)){ p[0]=Math.max(-6.2,Math.min(6.2,hitP.x)); p[1]=Math.max(-6.2,Math.min(6.2,hitP.z)); }
   refreshRoomPos(); });
-const endDrag=e=>{ if(room && room.drag){ room.drag=false; save(); } };
+const endDrag=e=>{ if(room && room.rot) room.rot=null; if(room && room.drag){ room.drag=false; save(); } };
 canvas.addEventListener('pointerup',endDrag); canvas.addEventListener('pointercancel',endDrag);
 function refreshRoomPos(){ L.FURN.forEach(f=>{ const o=room.items[f.id]; if(o){ const p=S.room.pos[f.id]; o.position.set(p[0],0,p[1]); o.rotation.y=p[2]; } }); }
 function nudge(dx,dz,rot){ const id=room.sel; if(!id) return; const f=L.FURN.find(x=>x.id===id), p=S.room.pos[id];
@@ -2927,8 +2929,9 @@ $('rBox').onclick=()=>{ sfx('click'); const st=L.FURN.filter(f=>S.room.own[f.id]
 $('rOut').onclick=()=>{ sfx('click'); exitRoom(); };
 function roomStep(dt){
   const w=innerWidth,h=innerHeight, k=w<h?1.55:1; roomCam.aspect=w/h; roomCam.updateProjectionMatrix();
-  roomCam.position.set(12.5*k,14*k,15*k); roomCam.lookAt(0,1.2,.5);
-  [room.player,room.mate,...roomDogs].forEach(o=>{ if(o && o.userData.sprite) o.rotation.y=.68; });
+  const D=24.02*k*roomZoom, ce=Math.cos(roomEl), cxp=D*ce*Math.sin(roomAz), czp=D*ce*Math.cos(roomAz); roomCam.position.set(cxp,D*Math.sin(roomEl),czp); roomCam.lookAt(0,1.2,.5);
+  if(room.wallsI){ const hb=czp<-7.2, hl=cxp<-7.2; room.wallsI[0].visible=!hb; room.wallsI[1].visible=!hl; if(room.win) room.win.visible=!hb; if(room.door) room.door.visible=!hl; }
+  [room.player,room.mate,...roomDogs].forEach(o=>{ if(o && o.userData.sprite) o.rotation.y=roomAz; });
   if (room.mate){ const m=room.mate, u=m.userData; if(T>u.next){ u.next=T+4+Math.random()*5; u.t=[-4.5+Math.random()*7, -3+Math.random()*5]; }
     const dx=u.t[0]-m.position.x, dz=u.t[1]-m.position.z, d=Math.hypot(dx,dz); if(d>.1){ m.position.x+=dx/d*dt*1.4; m.position.z+=dz/d*dt*1.4; m.position.y=Math.abs(Math.sin(T*8))*.08; } else m.position.y=0; }
   if (room.player && room.player.userData.sprite){ const u=room.player.userData; u.card.scale.y=u.sy*(1+Math.sin(T*2.4)*.02); }
