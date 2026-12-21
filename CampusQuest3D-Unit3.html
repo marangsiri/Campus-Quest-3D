@@ -443,6 +443,15 @@ body.duo #race{top:10px}
 @keyframes fadein{from{opacity:0}}
 @media (max-height:500px){.ov.vn .card{max-height:78vh}.vnp{width:22vw;height:92vh}.vnans{grid-template-columns:repeat(3,1fr)}}
 @media(max-height:520px){.splash-card{padding:12px 16px}.splash-card .logo{font-size:34px!important;margin:2px 0!important}}
+
+#nChat{position:fixed;left:10px;bottom:84px;z-index:70;display:none;width:min(330px,70vw);font-family:'Fredoka','Mitr',sans-serif}
+#ncLog{display:flex;flex-direction:column;gap:4px;margin-bottom:6px;pointer-events:none}
+.ncm{background:#fffffff0;border:2px solid #7fd3ff;border-radius:14px;padding:5px 10px;font-size:14px;color:#173b33;box-shadow:0 3px 8px #0003;transition:opacity .6s;word-break:break-word}
+.ncm.me{background:#fff3b8f0;border-color:#ffc83a}
+#ncPanel{background:#fff;border:3px solid #7fd3ff;border-radius:16px;padding:8px;margin-bottom:6px;box-shadow:0 6px 16px #0004}
+.ncq{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.ncr{display:flex;gap:6px}.ncr input{flex:1;min-width:0;border:2px solid #cfe9f7;border-radius:10px;padding:6px 8px;font:inherit;font-size:14px}
+#ncBtn{font-size:14px;padding:6px 14px;border-radius:99px}
 </style>
 </head>
 <body>
@@ -2586,10 +2595,26 @@ function netLobby(){
   CARD.querySelectorAll('[data-t]').forEach(b=>b.onclick=async()=>{ const j=await netCall('set',{code:NET.code,target:b.dataset.t}); if(j.ok){ NET.st=j; netLobby(); } });
   const go=$('xGo'); if(go) go.onclick=async()=>{ go.disabled=true; const j=await netCall('start',{code:NET.code}); if(!j.ok){ const m=$('xMsg'); if(m){ m.textContent=NET_ERR[j.error]||'เริ่มไม่ได้ ลองใหม่'; m.classList.remove('hide'); } go.disabled=false; return; } NET.st=j; netApply(j); };
 }
+
+/* ---------------- online chat ---------------- */
+const NCHAT={seen:{}, open:false};
+const NQUICK=['Hello! 👋','Nice to meet you!','Good luck!','Let\'s go!','Well done! 👏','Wait for me!','Great job!','See you later!'];
+function netChatEl(){ let e=document.getElementById('nChat'); if(e) return e; e=document.createElement('div'); e.id='nChat';
+  e.innerHTML='<div id="ncLog"></div><div id="ncPanel" style="display:none"><div class="ncq"></div><div class="ncr"><input id="ncIn" maxlength="60" placeholder="Type in English…" autocomplete="off"><button class="btn btn-y" id="ncSend">Send</button></div></div><button id="ncBtn" class="btn btn-w">💬 แชท</button>';
+  document.body.appendChild(e);
+  const q=e.querySelector('.ncq'); NQUICK.forEach(t=>{ const b=document.createElement('button'); b.className='chip'; b.textContent=t; b.onclick=()=>netChatSend(t); q.appendChild(b); });
+  $('ncBtn').onclick=()=>{ NCHAT.open=!NCHAT.open; $('ncPanel').style.display=NCHAT.open?'block':'none'; if(NCHAT.open) $('ncIn').focus(); };
+  $('ncSend').onclick=()=>{ const v=$('ncIn').value.trim(); if(v){ netChatSend(v); $('ncIn').value=''; } };
+  $('ncIn').onkeydown=ev=>{ ev.stopPropagation(); if(ev.key==='Enter') $('ncSend').click(); }; $('ncIn').onkeyup=ev=>ev.stopPropagation();
+  return e; }
+function netChatShow(name,msg,mine){ const l=netChatEl().querySelector('#ncLog'); const d=document.createElement('div'); d.className='ncm'+(mine?' me':''); d.innerHTML='<b>'+esc(mine?'You':name)+':</b> '+esc(msg); l.appendChild(d); while(l.children.length>4) l.removeChild(l.firstChild); setTimeout(()=>{ d.style.opacity='0'; setTimeout(()=>d.remove(),600); },9000); }
+function netChatSend(t){ t=String(t).slice(0,60); NET.mySay=t; NET.mySayN=Math.floor(Date.now()/1000)%2000000000; netChatShow('',t,true); sfx('click'); clearTimeout(NET.tm); if(!NET.busy) netTick(); }
+function netChatIn(j){ (j.players||[]).forEach(pl=>{ if(pl.id===NET.id) return; const n=pl.sayN||0; if(NCHAT.seen[pl.id]===undefined){ NCHAT.seen[pl.id]=n; return; } if(n&&n!==NCHAT.seen[pl.id]){ NCHAT.seen[pl.id]=n; if(pl.say){ netChatShow(pl.name,pl.say,false); sfx('coin'); if(S.auto) try{ say(pl.say); }catch(e){} } } }); }
+setInterval(()=>{ const on=!!(NET.code&&!NET.stop); const e=document.getElementById('nChat'); if(on){ netChatEl().style.display='block'; } else if(e){ e.style.display='none'; NCHAT.seen={}; NET.mySay=''; NET.mySayN=0; NCHAT.open=false; $('ncPanel').style.display='none'; } },700);
 function netTick(){
   if(NET.stop||!NET.code||NET.busy) return; NET.busy=true; const gen=NET.gen;
   const play=NET.playing&&race&&!race.over;
-  netCall('sync',{code:NET.code,x:Math.round(P.x*10)/10,z:Math.round(P.z*10)/10,ry:Math.round(P.ry*100)/100,done:play?Object.keys(P.rdone).length:0,name:myName(),ci:S.char}).then(j=>{
+  netCall('sync',{code:NET.code,x:Math.round(P.x*10)/10,z:Math.round(P.z*10)/10,ry:Math.round(P.ry*100)/100,done:play?Object.keys(P.rdone).length:0,name:myName(),ci:S.char,say:NET.mySay||'',sayN:NET.mySayN||0}).then(j=>{
     if(gen!==NET.gen) return; NET.busy=false; if(NET.stop) return;
     if(j.ok){ NET.fail=0; NET.st=j; try{ netApply(j); }catch(e){ console.warn(e); } }
     else if(j.error==='noroom'||j.error==='notin'){ return netBail('ห้องหมดอายุหรือถูกปิดแล้ว'); }
@@ -2599,7 +2624,7 @@ function netTick(){
 function netBack(){ if(NET.st&&NET.st.room&&NET.st.room.host===NET.id) NET.host=true; if(NET.host){ netCall('set',{code:NET.code,target:(NET.st&&NET.st.room.target)||5,reopen:1}).then(j=>{ if(j.ok) NET.st=j; netLobby(); }); } else netLobby(); }
 function netNow2(){ clearTimeout(NET.tm); NET.tm=setTimeout(netTick,50); }
 function netApply(j){
-  if(!NET.code) return; const rm=j.room;
+  if(!NET.code) return; const rm=j.room; netChatIn(j);
   if(rm.state==='play' && rm.round>NET.round && !(race&&!race.over&&NET.playing)){ NET.round=rm.round; NET.startAt=rm.startAt; NET.st=j; return netBegin(); }
   if(NET.playing && race){
     j.players.forEach(pl=>{ if(pl.id===NET.id) return; const r=racers.find(x=>x.nid===pl.id); if(!r) return;
@@ -2891,7 +2916,7 @@ function fxLoop(){ fx.clearRect(0,0,FX.width,FX.height); parts.forEach(p=>{ p.x+
 /* ---------------- go ---------------- */
 document.fonts && Promise.all(['500 24px Fredoka','600 24px Fredoka','700 24px Fredoka','400 24px Mitr','500 24px Mitr','600 24px Mitr'].map(f=>document.fonts.load(f,'Aaก'))).catch(()=>{}).then(()=>document.fonts.ready).then(()=>{ LABELS.forEach(([s,en,th,c])=>label(en,th,c,s)); });
 requestAnimationFrame(t=>{ last=t; frame(t); $('loading').remove(); });
-window.__cq = {NET, netCall, netMenu, netLobby, bank, quiz, WBOX, summary, S, P, walkers, DOORS, goInside, leaveInside, get nearDoor(){return nearDoor;}, pickChar, get camYaw(){return camYaw;}, racers, missions, openMission, scene, GM, US, U0, enterRoom, exitRoom, shop, giveGift, startPlay, dogs, get race(){return race;}, get room(){return room;}, tick:(n=1,dt=1/30)=>{ for(let i=0;i<n;i++) step(dt); }, get mode(){return mode;}, set mode(v){mode=v;}, colliders};
+window.__cq = {NET, netChatIn, netChatSend, netCall, netMenu, netLobby, bank, quiz, WBOX, summary, S, P, walkers, DOORS, goInside, leaveInside, get nearDoor(){return nearDoor;}, pickChar, get camYaw(){return camYaw;}, racers, missions, openMission, scene, GM, US, U0, enterRoom, exitRoom, shop, giveGift, startPlay, dogs, get race(){return race;}, get room(){return room;}, tick:(n=1,dt=1/30)=>{ for(let i=0;i<n;i++) step(dt); }, get mode(){return mode;}, set mode(v){mode=v;}, colliders};
 
 </script>
 </body>
