@@ -2525,14 +2525,15 @@ function giveGift(k,gid,back){
   $('xMore').onclick=()=>giftMenu(k,back); $('xBack').onclick=()=>{ closeModal(); back&&back(); };
   hud();
 }
+function partnerTaken(k){ if(!NET.code||NET.stop||!NET.st||!NET.st.players) return ''; const p=NET.st.players.find(x=>x.id!==NET.id&&x.pt===k&&x.seen<20000); return p?p.name:''; }
 function friendsList(){
   const where=k=>missions.filter(m=>m.npc===k).map(m=>m.th).join(', ');
   gmodal(`<div class="topbar"><span class="pill">👥 เพื่อนในมหาวิทยาลัย</span><button class="btn btn-w" id="xClose">✕ ปิด</button></div>
-   <div class="vlist">${Object.keys(C.NPC).filter(k=>PORT[k]).map(k=>{ const n=C.NPC[k]; return `<div class="vi" style="display:flex;gap:10px;align-items:center"><img src="${PORT[k]}" style="object-fit:cover;object-position:50% 6%;width:54px;height:54px;border-radius:14px;background:#dff3ff"><div style="flex:1"><b>${esc(n.name)}</b> · ${esc(n.th)}<div>${heartBar(k)}</div><div class="d">📍 ${n.fac?'เดินเล่นอยู่ในมหาวิทยาลัย · กด 💬 คุยเมื่อเดินเข้าใกล้':'พบได้ที่ '+esc(where(k))} ${(S.hearts[k]||0)>=2?` · ชอบ ${GIFT(L.LIKES[k].love).ic}`:''}</div></div>${n.fac&&S.best[k]?`<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">${G_FRIEND[k]===myGender()&&S.partner!==k?(S.mate===k?`<button class="chip sel" data-mate="${k}">🛏️ รูมเมทของเรา ✓</button>`:`<button class="chip" data-mate="${k}">🛏️ ชวนมาเป็นรูมเมท</button>`):''}${S.mate!==k?(S.partner===k?`<span class="chip sel">💕 แฟนของเรา</span><button class="chip" data-study="${k}">📚 ชวนติวสอบ</button><button class="chip" data-cheer="${k}">💪 ให้กำลังใจ</button><button class="chip" data-unpart="${k}">กลับเป็นเพื่อนสนิท</button>`:(!S.partner?`<button class="chip" data-part="${k}">💕 ขอเป็นแฟน</button>`:'')):''}</div>`:''}</div>`; }).join('')}</div>
+   <div class="vlist">${Object.keys(C.NPC).filter(k=>PORT[k]).map(k=>{ const n=C.NPC[k]; return `<div class="vi" style="display:flex;gap:10px;align-items:center"><img src="${PORT[k]}" style="object-fit:cover;object-position:50% 6%;width:54px;height:54px;border-radius:14px;background:#dff3ff"><div style="flex:1"><b>${esc(n.name)}</b> · ${esc(n.th)}<div>${heartBar(k)}</div><div class="d">📍 ${n.fac?'เดินเล่นอยู่ในมหาวิทยาลัย · กด 💬 คุยเมื่อเดินเข้าใกล้':'พบได้ที่ '+esc(where(k))} ${(S.hearts[k]||0)>=2?` · ชอบ ${GIFT(L.LIKES[k].love).ic}`:''}</div></div>${n.fac&&S.best[k]?`<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">${G_FRIEND[k]===myGender()&&S.partner!==k?(S.mate===k?`<button class="chip sel" data-mate="${k}">🛏️ รูมเมทของเรา ✓</button>`:`<button class="chip" data-mate="${k}">🛏️ ชวนมาเป็นรูมเมท</button>`):''}${S.mate!==k?(S.partner===k?`<span class="chip sel">💕 แฟนของเรา</span><button class="chip" data-study="${k}">📚 ชวนติวสอบ</button><button class="chip" data-cheer="${k}">💪 ให้กำลังใจ</button><button class="chip" data-unpart="${k}">กลับเป็นเพื่อนสนิท</button>`:(!S.partner?(partnerTaken(k)?`<button class="chip" disabled style="opacity:.65">💔 เป็นแฟนของ ${esc(partnerTaken(k))} แล้ว</button>`:`<button class="chip" data-part="${k}">💕 ขอเป็นแฟน</button>`):'')):''}</div>`:''}</div>`; }).join('')}</div>
    <p class="center" style="font-size:13px">🛏️ รูมเมทเลือกได้เฉพาะเพื่อนสนิทที่เป็นเพศเดียวกับเรา · 💕 แฟนมีได้คนเดียว (ต้องเป็นเพื่อนสนิทก่อน) ไม่พักห้องเดียวกัน · เป็นความรักแบบให้กำลังใจ ติวหนังสือด้วยกัน</p>
    <p class="center" style="font-size:13px">เดินเข้าวงภารกิจแล้วกด 🎁 ให้ของขวัญ · ของขวัญที่ถูกใจได้ ❤️ มากกว่า</p>`);
   $('xClose').onclick=()=>closeModal();
-  CARD.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{ const f=FAC.find(x=>x.k===b.dataset.part); if(!f||S.partner) return; sweetScene(f,`Will you be my sweetheart, ${f.name}? We can cheer each other up and study together!`,`${f.th} ... เป็นแฟนกันนะ? เราจะให้กำลังใจกันและติวหนังสือด้วยกัน`,
+  CARD.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{ const f=FAC.find(x=>x.k===b.dataset.part); if(!f||S.partner) return; if(partnerTaken(f.k)){ toast('💔 '+f.name+' เป็นแฟนของ '+partnerTaken(f.k)+' แล้ว',3000); return friendsList(); } sweetScene(f,`Will you be my sweetheart, ${f.name}? We can cheer each other up and study together!`,`${f.th} ... เป็นแฟนกันนะ? เราจะให้กำลังใจกันและติวหนังสือด้วยกัน`,
       `<div class="row" style="justify-content:flex-end;gap:8px"><button class="btn btn-w" id="xNo">ไว้ทีหลัง</button><button class="btn btn-y" id="xYes">💕 ขอเป็นแฟน</button></div>`);
     $('xNo').onclick=()=>friendsList(); $('xYes').onclick=()=>{ S.partner=f.k; save(); sfx('win'); confetti(120); addXP(30);
       sweetScene(f,`Yes, I'd love to! Let's study hard and take care of each other. 💕`,`ได้เลย! เรามาตั้งใจเรียนและดูแลกันนะ 💕`,`<div class="center">💕 ตอนนี้ ${esc(f.th)} เป็นแฟนของเราแล้ว · +30 XP · มีแฟนได้คนเดียวนะ<div class="row" style="justify-content:center;margin-top:8px"><button class="btn btn-y" id="xOk">OK ✓</button></div></div>`); $('xOk').onclick=()=>friendsList(); }; });
@@ -2604,10 +2605,21 @@ function netLobby(){
 const VIS={};
 function visDrop(id){ const v=VIS[id]; if(!v) return; scene.remove(v.o); v.o.traverse(n=>{ if(n.material){ if(n.material.map&&n.material.map.dispose&&n.isSprite) n.material.map.dispose(); } }); delete VIS[id]; }
 function visClear(){ Object.keys(VIS).forEach(visDrop); }
+function visLook(v,pl){ const o=v.o, ch=CH[pl.ci]||CH[0], u=o.userData, rk='ride_'+ch.img+'_'+(pl.veh||''), vk=(pl.veh&&has(rk))?rk:ch.img;
+  if(u.base!==vk){ u.base=vk; u.view='?'; setSpriteImg(o,vk); } v.riding=vk!==ch.img; v.vid=pl.veh||'';
+  const pt=(pl.pt&&has(pl.pt))?pl.pt:'';
+  if(v.pt!==pt){ if(v.ps){ o.remove(v.ps); v.ps=null; } if(v.hh){ o.remove(v.hh); v.hh=null; } v.pt=pt;
+    if(pt){ const h=u.card.userData.h||4.1; v.ps=sprite(pt,h*.95); o.add(v.ps); if(typeof mkHeart==='function'){ v.hh=mkHeart(); o.add(v.hh); v.hp=mkHeart(); v.ps.add(v.hp); } } } }
+function visPartner(v,t){ const o=v.o,u=o.userData; if(!v.ps) return; const h=u.card.userData.h||4.1;
+  if(v.riding){ const face=Math.sign(u.fs||1)||1, car=v.vid==='car', moto=v.vid==='moto'; v.ps.scale.setScalar(.84); v.ps.children[1].visible=false;
+    v.ps.position.set(-face*u.sx*(car?.3:moto?.27:.26), h*(car?.14:moto?.16:.12), .35); if(v.hp) v.hp.position.set(0,h*.8*1.22+Math.sin(t*3+1)*.12,0); }
+  else { v.ps.scale.setScalar(1); v.ps.children[1].visible=true; v.ps.position.set(-2.4,0,.9); if(v.hp) v.hp.position.set(0,h*.95*1.2+Math.sin(t*3+1)*.12,0); }
+  if(v.hh) v.hh.position.set(0,h*1.2+Math.sin(t*3)*.12,0); }
 function visApply(j){ const seen=new Set();
   (j.players||[]).forEach(pl=>{ if(pl.id===NET.id||pl.seen>20000||!Number.isFinite(pl.x)||!Number.isFinite(pl.z)) return; seen.add(pl.id); let v=VIS[pl.id];
     if(!v){ const ch=CH[pl.ci]||CH[0]; if(!has(ch.img)) return; const o=sprite(ch.img,4.1); o.userData.seed=Math.random()*6; const tag=label(pl.name,'เพื่อนออนไลน์','#ff8fb8'); tag.scale.set(6,1.78,1); tag.position.set(0,5.6,0); o.add(tag);
       o.position.set(pl.x,0,pl.z); scene.add(o); v={o,tx:pl.x,tz:pl.z,sx:pl.x,sz:pl.z,t0:performance.now(),vx:0,vz:0}; VIS[pl.id]=v; }
+    visLook(v,pl);
     if(pl.x!==v.tx||pl.z!==v.tz){ v.sx=v.o.position.x; v.sz=v.o.position.z; v.tx=pl.x; v.tz=pl.z; v.t0=performance.now(); } });
   Object.keys(VIS).forEach(id=>{ if(!seen.has(id)) visDrop(id); });
   const c=$('ncCnt'); if(c) c.textContent='👥 '+(seen.size+1)+'/'+NET_MAX; }
@@ -2615,7 +2627,7 @@ function visStep(dt){ const d=Math.max(dt,.001);
   Object.values(VIS).forEach(v=>{ const o=v.o, k=Math.min(1,(performance.now()-v.t0)/2200), nx=v.sx+(v.tx-v.sx)*k, nz=v.sz+(v.tz-v.sz)*k;
     v.vx=(nx-o.position.x)/d; v.vz=(nz-o.position.z)/d; o.position.x=nx; o.position.z=nz; const mv=k<1&&Math.hypot(v.vx,v.vz)>.3; if(!mv){ v.vx=v.vz=0; }
     spriteView(o, v.vx, v.vz, dt); const cx=v.vx*Math.cos(camYaw)-v.vz*Math.sin(camYaw);
-    o.position.y=spriteMove(o.userData, mv, Math.abs(cx)>.3?(cx<0?-1:1):0, dt, 8, .12, .04); }); }
+    o.position.y=spriteMove(o.userData, mv, Math.abs(cx)>.3?(cx<0?-1:1):0, dt, 8, .12, .04); visPartner(v,performance.now()/1000); }); }
 function netGoFree(){ NET.free=true; NET.view=''; GM.mode='solo'; closeModal(); startPlay(); visApply(NET.st||{players:[]}); toast('🏙️ เข้ามหาวิทยาลัยกับเพื่อนแล้ว · รหัสห้อง '+NET.code,3500); }
 function netFreeOut(){ netLeave(); visClear(); toast('ออกจากห้องออนไลน์แล้ว',2500); }
 
@@ -2638,7 +2650,7 @@ setInterval(()=>{ const on=!!(NET.code&&!NET.stop); const e=document.getElementB
 function netTick(){
   if(NET.stop||!NET.code||NET.busy) return; NET.busy=true; const gen=NET.gen;
   const play=NET.playing&&race&&!race.over;
-  netCall('sync',{code:NET.code,x:Math.round(P.x*10)/10,z:Math.round(P.z*10)/10,ry:Math.round(P.ry*100)/100,done:play?Object.keys(P.rdone).length:0,name:myName(),ci:S.char,say:NET.mySay||'',sayN:NET.mySayN||0}).then(j=>{
+  netCall('sync',{code:NET.code,x:Math.round(P.x*10)/10,z:Math.round(P.z*10)/10,ry:Math.round(P.ry*100)/100,done:play?Object.keys(P.rdone).length:0,name:myName(),ci:S.char,say:NET.mySay||'',sayN:NET.mySayN||0,veh:(S.veh&&S.veh.on)||'',pt:S.partner||''}).then(j=>{
     if(gen!==NET.gen) return; NET.busy=false; if(NET.stop) return;
     if(j.ok){ NET.fail=0; NET.st=j; try{ netApply(j); }catch(e){ console.warn(e); } }
     else if(j.error==='noroom'||j.error==='notin'){ return netBail('ห้องหมดอายุหรือถูกปิดแล้ว'); }
@@ -2940,7 +2952,7 @@ function fxLoop(){ fx.clearRect(0,0,FX.width,FX.height); parts.forEach(p=>{ p.x+
 /* ---------------- go ---------------- */
 document.fonts && Promise.all(['500 24px Fredoka','600 24px Fredoka','700 24px Fredoka','400 24px Mitr','500 24px Mitr','600 24px Mitr'].map(f=>document.fonts.load(f,'Aaก'))).catch(()=>{}).then(()=>document.fonts.ready).then(()=>{ LABELS.forEach(([s,en,th,c])=>label(en,th,c,s)); });
 requestAnimationFrame(t=>{ last=t; frame(t); $('loading').remove(); });
-window.__cq = {NET, netEnter, pickMode, VIS, visApply, netGoFree, netApply, netChatIn, netChatSend, netCall, netMenu, netLobby, bank, quiz, WBOX, summary, S, P, walkers, DOORS, goInside, leaveInside, get nearDoor(){return nearDoor;}, pickChar, get camYaw(){return camYaw;}, racers, missions, openMission, scene, GM, US, U0, enterRoom, exitRoom, shop, giveGift, startPlay, dogs, get race(){return race;}, get room(){return room;}, tick:(n=1,dt=1/30)=>{ for(let i=0;i<n;i++) step(dt); }, get mode(){return mode;}, set mode(v){mode=v;}, colliders};
+window.__cq = {NET, netEnter, partnerTaken, friendsList, pickMode, VIS, visApply, netGoFree, netApply, netChatIn, netChatSend, netCall, netMenu, netLobby, bank, quiz, WBOX, summary, S, P, walkers, DOORS, goInside, leaveInside, get nearDoor(){return nearDoor;}, pickChar, get camYaw(){return camYaw;}, racers, missions, openMission, scene, GM, US, U0, enterRoom, exitRoom, shop, giveGift, startPlay, dogs, get race(){return race;}, get room(){return room;}, tick:(n=1,dt=1/30)=>{ for(let i=0;i<n;i++) step(dt); }, get mode(){return mode;}, set mode(v){mode=v;}, colliders};
 
 </script>
 </body>
