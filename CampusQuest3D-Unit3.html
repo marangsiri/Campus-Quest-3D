@@ -444,7 +444,7 @@ body.duo #race{top:10px}
 @media (max-height:500px){.ov.vn .card{max-height:78vh}.vnp{width:22vw;height:92vh}.vnans{grid-template-columns:repeat(3,1fr)}}
 @media(max-height:520px){.splash-card{padding:12px 16px}.splash-card .logo{font-size:34px!important;margin:2px 0!important}}
 
-#nChat{position:fixed;left:10px;bottom:84px;z-index:42;display:none;width:min(330px,70vw);font-family:'Fredoka','Mitr',sans-serif}
+#nChat{position:fixed;left:10px;bottom:170px;z-index:42;display:none;width:min(330px,70vw);font-family:'Fredoka','Mitr',sans-serif}
 #ncLog{display:flex;flex-direction:column;gap:4px;margin-bottom:6px;pointer-events:none}
 .ncm{background:#fffffff0;border:2px solid #7fd3ff;border-radius:14px;padding:5px 10px;font-size:14px;color:#173b33;box-shadow:0 3px 8px #0003;transition:opacity .6s;word-break:break-word}
 .ncm.me{background:#fff3b8f0;border-color:#ffc83a}
@@ -453,6 +453,7 @@ body.duo #race{top:10px}
 .ncr{display:flex;gap:6px}.ncr input{flex:1;min-width:0;border:2px solid #cfe9f7;border-radius:10px;padding:6px 8px;font:inherit;font-size:16px}
 @media (max-width:640px){#nChat{bottom:auto;top:208px;left:8px;width:min(300px,calc(100vw - 16px))}}
 #ncBtn{font-size:14px;padding:6px 14px;border-radius:99px}
+#ncBar{display:none;align-items:center;gap:8px;background:#fffffff0;border:2px solid #ff8fb8;border-radius:99px;padding:3px 10px;font-size:13px;margin-bottom:6px;width:fit-content;color:#173b33}
 </style>
 </head>
 <body>
@@ -1984,7 +1985,7 @@ function step(dt){ T+=dt;
       if (r===P && !race){ const d=Math.hypot(r.x-HOME.x,r.z-HOME.z); if(d>3.8) r.cool.home=false; if(d<2.4 && !r.cool.home){ r.cool.home=true; r.vx=r.vz=0; enterRoom(); } }
     }
   });
-  if (mode==='play'){ friendsStep(dt); doorsStep(); }
+  if (mode==='play'){ friendsStep(dt); doorsStep(); if(NET.free) visStep(dt); }
   // dogs follow player 1
   const rideDogs=!race && ['moto','car'].includes(S.veh.on) && has(rideKey(P,S.veh.on));  // dogs ride along inside the picture
   dogs.forEach(d=>{ if(d.visible===rideDogs){ d.visible=!rideDogs; if(!rideDogs) d.position.set(P.x-1.5,0,P.z+1); } });
@@ -2232,7 +2233,7 @@ function pickChar(inGame){
   draw(); if(S.auto && !inGame) say('Choose your character!');
 }
 function liveMode(){ return race?(racers.some(r=>r.kind==='net')?'net':racers[1]&&racers[1].kind==='p2'?'duo':racers[1]?'bot':'solo'):'solo'; }
-function pickMode(inGame){
+function pickMode(inGame){ if(NET.free) netLeave();
   let m=GM.mode==='net'?'net':'solo', lv=GM.level, tg=GM.target;
   const draw=()=>{
     gmodal(`<h2><small>Choose a game mode</small>เลือกโหมดการเล่น</h2>
@@ -2576,8 +2577,8 @@ function netMenu(inGame){
     $('xJoin').disabled=true; const j=await netCall('join',{code,name:myName(),ci:S.char}); $('xJoin').disabled=false;
     if(!j.ok) return msg(NET_ERR[j.error]||('เกิดข้อผิดพลาด: '+(j.error||''))); netEnter(j,false); };
 }
-function netEnter(j,host){ if(NET.code && NET.code!==j.room.code) netLeave(); NET.gen++; NET.busy=false; NET.code=j.room.code; NET.host=host; NET.round=j.room.round||0; NET.st=j; NET.stop=false; NET.playing=false; NET.fail=0; clearTimeout(NET.tm); netLobby(); NET.tm=setTimeout(netTick,1500); }
-function netLeave(){ if(NET.code && !NET.stop){ netCall('leave',{code:NET.code}); } NET.stop=true; NET.playing=false; NET.busy=false; NET.gen++; clearTimeout(NET.tm); NET.code=''; NET.mySay=''; NET.mySayN=0; NCHAT.seen={}; }
+function netEnter(j,host){ if(NET.code && NET.code!==j.room.code) netLeave(); NET.gen++; NET.busy=false; NET.code=j.room.code; NET.host=host; NET.round=j.room.round||0; NET.st=j; NET.stop=false; NET.playing=false; NET.fail=0; clearTimeout(NET.tm); NET.tm=setTimeout(netTick,1500); netGoFree(); }
+function netLeave(){ if(NET.code && !NET.stop){ netCall('leave',{code:NET.code}); } NET.stop=true; NET.free=false; if(typeof visClear==='function') visClear(); NET.playing=false; NET.busy=false; NET.gen++; clearTimeout(NET.tm); NET.code=''; NET.mySay=''; NET.mySayN=0; NCHAT.seen={}; }
 function netBail(t){ const wasPlaying=NET.playing; netLeave(); US.forEach(u=>closeModal(u)); if(race){ race.over=true; } toast(`🌐 ${t}`,4000); gmodal(`<div class="big">🌐</div><h2>ออกจากห้องแล้ว<small>${esc(t)}</small></h2><div class="row" style="justify-content:center"><button class="btn btn-w" id="xSolo">🗺️ เล่นคนเดียวต่อ</button><button class="btn btn-y" id="xMode">🎮 เลือกโหมดใหม่</button></div>`);
   $('xSolo').onclick=()=>{ closeModal(); GM.mode='solo'; startPlay(); }; $('xMode').onclick=()=>pickMode(true); }
 function netLobby(){
@@ -2588,22 +2589,44 @@ function netLobby(){
    <div class="center" style="font-size:56px;font-weight:700;letter-spacing:12px;margin:2px 0 8px">${esc(NET.code)}</div>
    <div class="center" style="font-size:14px;margin-bottom:6px">ผู้เล่น ${live.length}/${NET_MAX} คน</div>
    <div class="vlist">${pl.map(p=>`<div class="vi" style="display:flex;align-items:center;gap:10px;${p.seen>=20000?'opacity:.45':''}"><img src="${chImg(p.ci)}" style="width:44px;height:58px;object-fit:contain"><div style="flex:1"><b class="en">${esc(p.name)}</b>${p.id===st.room.host?' 👑':''}${p.id===NET.id?' (เรา)':''}<div class="d">${p.seen>=20000?'หลุดการเชื่อมต่อ':'พร้อมแล้ว'}</div></div></div>`).join('')}</div>
-   ${host?`<div class="center" style="margin-top:10px">🏁 แข่งเก็บตรา: ${[3,5,8].map(n=>`<button class="chip ${st.room.target===n?'sel':''}" data-t="${n}">${n} จุด</button>`).join('')}</div>
+   <div class="center" style="margin-top:14px"><button class="btn btn-y" id="xFree">🏙️ เข้าไปใช้ชีวิตในมหาวิทยาลัยด้วยกัน</button><div style="font-size:13px;margin-top:4px">เล่นเหมือนโหมดปกติ แต่งห้อง ซื้อของ จีบ คุยกับเพื่อน และเห็นเพื่อนเดินอยู่ในแผนที่</div></div>
+   ${host?`<div class="center" style="margin-top:10px">🏁 หรือแข่งเก็บตรา: ${[3,5,8].map(n=>`<button class="chip ${st.room.target===n?'sel':''}" data-t="${n}">${n} จุด</button>`).join('')}</div>
      <div class="center" style="margin-top:12px"><button class="btn btn-y" id="xGo" ${live.length<2?'disabled':''}>▶ เริ่มแข่ง!</button>${live.length<2?'<div style="font-size:13px;margin-top:4px">รอเพื่อนเข้าห้องอย่างน้อย 1 คน</div>':''}</div>`
      :`<div class="center fb ok" style="margin-top:10px">⏳ รอเจ้าของห้องกดเริ่ม · แข่งเก็บตรา ${st.room.target} จุด</div>`}
    <div id="xMsg" class="center fb no hide" style="margin-top:8px"></div>`);
-  $('xClose').onclick=()=>{ netLeave(); pickMode(NET.inGame); };
+  $('xClose').onclick=()=>{ netLeave(); pickMode(NET.inGame); }; $('xFree').onclick=netGoFree;
   CARD.querySelectorAll('[data-t]').forEach(b=>b.onclick=async()=>{ const j=await netCall('set',{code:NET.code,target:b.dataset.t}); if(j.ok){ NET.st=j; netLobby(); } });
   const go=$('xGo'); if(go) go.onclick=async()=>{ go.disabled=true; const j=await netCall('start',{code:NET.code}); if(!j.ok){ const m=$('xMsg'); if(m){ m.textContent=NET_ERR[j.error]||'เริ่มไม่ได้ ลองใหม่'; m.classList.remove('hide'); } go.disabled=false; return; } NET.st=j; netApply(j); };
 }
+
+
+/* ---------------- online free-roam: friends walk around the campus with you ---------------- */
+const VIS={};
+function visDrop(id){ const v=VIS[id]; if(!v) return; scene.remove(v.o); v.o.traverse(n=>{ if(n.material){ if(n.material.map&&n.material.map.dispose&&n.isSprite) n.material.map.dispose(); } }); delete VIS[id]; }
+function visClear(){ Object.keys(VIS).forEach(visDrop); }
+function visApply(j){ const seen=new Set();
+  (j.players||[]).forEach(pl=>{ if(pl.id===NET.id||pl.seen>20000||!Number.isFinite(pl.x)||!Number.isFinite(pl.z)) return; seen.add(pl.id); let v=VIS[pl.id];
+    if(!v){ const ch=CH[pl.ci]||CH[0]; if(!has(ch.img)) return; const o=sprite(ch.img,4.1); o.userData.seed=Math.random()*6; const tag=label(pl.name,'เพื่อนออนไลน์','#ff8fb8'); tag.scale.set(6,1.78,1); tag.position.set(0,5.6,0); o.add(tag);
+      o.position.set(pl.x,0,pl.z); scene.add(o); v={o,tx:pl.x,tz:pl.z,sx:pl.x,sz:pl.z,t0:performance.now(),vx:0,vz:0}; VIS[pl.id]=v; }
+    if(pl.x!==v.tx||pl.z!==v.tz){ v.sx=v.o.position.x; v.sz=v.o.position.z; v.tx=pl.x; v.tz=pl.z; v.t0=performance.now(); } });
+  Object.keys(VIS).forEach(id=>{ if(!seen.has(id)) visDrop(id); });
+  const c=$('ncCnt'); if(c) c.textContent='👥 '+(seen.size+1)+'/'+NET_MAX; }
+function visStep(dt){ const d=Math.max(dt,.001);
+  Object.values(VIS).forEach(v=>{ const o=v.o, k=Math.min(1,(performance.now()-v.t0)/2200), nx=v.sx+(v.tx-v.sx)*k, nz=v.sz+(v.tz-v.sz)*k;
+    v.vx=(nx-o.position.x)/d; v.vz=(nz-o.position.z)/d; o.position.x=nx; o.position.z=nz; const mv=k<1&&Math.hypot(v.vx,v.vz)>.3; if(!mv){ v.vx=v.vz=0; }
+    spriteView(o, v.vx, v.vz, dt); const cx=v.vx*Math.cos(camYaw)-v.vz*Math.sin(camYaw);
+    o.position.y=spriteMove(o.userData, mv, Math.abs(cx)>.3?(cx<0?-1:1):0, dt, 8, .12, .04); }); }
+function netGoFree(){ NET.free=true; NET.view=''; GM.mode='solo'; closeModal(); startPlay(); visApply(NET.st||{players:[]}); toast('🏙️ เข้ามหาวิทยาลัยกับเพื่อนแล้ว · รหัสห้อง '+NET.code,3500); }
+function netFreeOut(){ netLeave(); visClear(); toast('ออกจากห้องออนไลน์แล้ว',2500); }
 
 /* ---------------- online chat ---------------- */
 const NCHAT={seen:{}, open:false};
 const NQUICK=['Hello! 👋','Nice to meet you!','Good luck!','Let\'s go!','Well done! 👏','Wait for me!','Great job!','See you later!'];
 function netChatEl(){ let e=document.getElementById('nChat'); if(e) return e; e=document.createElement('div'); e.id='nChat';
-  e.innerHTML='<div id="ncLog"></div><div id="ncPanel" style="display:none"><div class="ncq"></div><div class="ncr"><input id="ncIn" maxlength="60" placeholder="Type in English…" autocomplete="off"><button class="btn btn-y" id="ncSend">Send</button></div></div><button id="ncBtn" class="btn btn-w">💬 แชท</button>';
+  e.innerHTML='<div id="ncBar"><span>🌐 ห้อง <b id="ncCode"></b></span> <span id="ncCnt"></span> <button id="ncOut" class="chip">🚪 ออก</button></div><div id="ncLog"></div><div id="ncPanel" style="display:none"><div class="ncq"></div><div class="ncr"><input id="ncIn" maxlength="60" placeholder="Type in English…" autocomplete="off"><button class="btn btn-y" id="ncSend">Send</button></div></div><button id="ncBtn" class="btn btn-w">💬 แชท</button>';
   document.body.appendChild(e);
   const q=e.querySelector('.ncq'); NQUICK.forEach(t=>{ const b=document.createElement('button'); b.className='chip'; b.textContent=t; b.onclick=()=>netChatSend(t); q.appendChild(b); });
+  $('ncOut').onclick=()=>netFreeOut();
   $('ncBtn').onclick=()=>{ NCHAT.open=!NCHAT.open; $('ncPanel').style.display=NCHAT.open?'block':'none'; if(NCHAT.open) $('ncIn').focus(); };
   $('ncSend').onclick=()=>{ const v=$('ncIn').value.trim(); if(v){ netChatSend(v); $('ncIn').value=''; } };
   $('ncIn').onkeydown=ev=>{ if(ev.key==='Enter') $('ncSend').click(); }; $('ncIn').onfocus=()=>{ for(const k in keys) keys[k]=false; };
@@ -2611,7 +2634,7 @@ function netChatEl(){ let e=document.getElementById('nChat'); if(e) return e; e=
 function netChatShow(name,msg,mine){ const l=netChatEl().querySelector('#ncLog'); const d=document.createElement('div'); d.className='ncm'+(mine?' me':''); d.innerHTML='<b>'+esc(mine?'You':name)+':</b> '+esc(msg); l.appendChild(d); while(l.children.length>4) l.removeChild(l.firstChild); setTimeout(()=>{ d.style.opacity='0'; setTimeout(()=>d.remove(),600); },9000); }
 function netChatSend(t){ t=String(t).slice(0,60); if(Date.now()-(NCHAT.last||0)<1500){ sfx('no'); return; } NCHAT.last=Date.now(); NET.mySay=t; NET.mySayN=Math.min(1999999999,Math.max((NET.mySayN||0)+1,Math.floor(Date.now()/1000))); netChatShow('',t,true); sfx('click'); clearTimeout(NET.tm); if(!NET.busy) netTick(); }
 function netChatIn(j){ (j.players||[]).forEach(pl=>{ if(pl.id===NET.id) return; const n=pl.sayN||0; if(NCHAT.seen[pl.id]===undefined){ NCHAT.seen[pl.id]=n; if(n&&pl.say&&pl.sayT&&j.now&&j.now-pl.sayT<8000){ netChatShow(pl.name,pl.say,false); sfx('coin'); } return; } if(n&&n!==NCHAT.seen[pl.id]){ NCHAT.seen[pl.id]=n; if(pl.say){ netChatShow(pl.name,pl.say,false); sfx('coin'); if(S.auto) try{ say(pl.say); }catch(e){} } } }); }
-setInterval(()=>{ const on=!!(NET.code&&!NET.stop); const e=document.getElementById('nChat'); if(on){ netChatEl().style.display='block'; } else if(e){ e.style.display='none'; NCHAT.seen={}; NET.mySay=''; NET.mySayN=0; NCHAT.open=false; $('ncPanel').style.display='none'; } },700);
+setInterval(()=>{ const on=!!(NET.code&&!NET.stop); const e=document.getElementById('nChat'); if(on){ netChatEl().style.display='block'; $('ncCode').textContent=NET.code; $('ncBar').style.display=NET.free?'flex':'none'; } else if(e){ e.style.display='none'; NCHAT.seen={}; NET.mySay=''; NET.mySayN=0; NCHAT.open=false; $('ncPanel').style.display='none'; } },700);
 function netTick(){
   if(NET.stop||!NET.code||NET.busy) return; NET.busy=true; const gen=NET.gen;
   const play=NET.playing&&race&&!race.over;
@@ -2620,12 +2643,12 @@ function netTick(){
     if(j.ok){ NET.fail=0; NET.st=j; try{ netApply(j); }catch(e){ console.warn(e); } }
     else if(j.error==='noroom'||j.error==='notin'){ return netBail('ห้องหมดอายุหรือถูกปิดแล้ว'); }
     else if(++NET.fail>=8){ return netBail('เชื่อมต่ออินเทอร์เน็ตไม่ได้'); }
-    clearTimeout(NET.tm); NET.tm=setTimeout(netTick, (NET.playing&&race&&!race.over)?1800:2500); });
+    clearTimeout(NET.tm); NET.tm=setTimeout(netTick, (NET.free||(NET.playing&&race&&!race.over))?1800:2500); });
 }
 function netBack(){ if(NET.st&&NET.st.room&&NET.st.room.host===NET.id) NET.host=true; if(NET.host){ netCall('set',{code:NET.code,target:(NET.st&&NET.st.room.target)||5,reopen:1}).then(j=>{ if(j.ok) NET.st=j; netLobby(); }); } else netLobby(); }
 function netNow2(){ clearTimeout(NET.tm); NET.tm=setTimeout(netTick,50); }
 function netApply(j){
-  if(!NET.code) return; const rm=j.room; netChatIn(j);
+  if(!NET.code) return; const rm=j.room; netChatIn(j); if(NET.free){ visApply(j); return; }
   if(rm.state==='play' && rm.round>NET.round && !(race&&!race.over&&NET.playing)){ NET.round=rm.round; NET.startAt=rm.startAt; NET.st=j; return netBegin(); }
   if(NET.playing && race){
     j.players.forEach(pl=>{ if(pl.id===NET.id) return; const r=racers.find(x=>x.nid===pl.id); if(!r) return;
@@ -2917,7 +2940,7 @@ function fxLoop(){ fx.clearRect(0,0,FX.width,FX.height); parts.forEach(p=>{ p.x+
 /* ---------------- go ---------------- */
 document.fonts && Promise.all(['500 24px Fredoka','600 24px Fredoka','700 24px Fredoka','400 24px Mitr','500 24px Mitr','600 24px Mitr'].map(f=>document.fonts.load(f,'Aaก'))).catch(()=>{}).then(()=>document.fonts.ready).then(()=>{ LABELS.forEach(([s,en,th,c])=>label(en,th,c,s)); });
 requestAnimationFrame(t=>{ last=t; frame(t); $('loading').remove(); });
-window.__cq = {NET, netChatIn, netChatSend, netCall, netMenu, netLobby, bank, quiz, WBOX, summary, S, P, walkers, DOORS, goInside, leaveInside, get nearDoor(){return nearDoor;}, pickChar, get camYaw(){return camYaw;}, racers, missions, openMission, scene, GM, US, U0, enterRoom, exitRoom, shop, giveGift, startPlay, dogs, get race(){return race;}, get room(){return room;}, tick:(n=1,dt=1/30)=>{ for(let i=0;i<n;i++) step(dt); }, get mode(){return mode;}, set mode(v){mode=v;}, colliders};
+window.__cq = {NET, netEnter, pickMode, VIS, visApply, netGoFree, netApply, netChatIn, netChatSend, netCall, netMenu, netLobby, bank, quiz, WBOX, summary, S, P, walkers, DOORS, goInside, leaveInside, get nearDoor(){return nearDoor;}, pickChar, get camYaw(){return camYaw;}, racers, missions, openMission, scene, GM, US, U0, enterRoom, exitRoom, shop, giveGift, startPlay, dogs, get race(){return race;}, get room(){return room;}, tick:(n=1,dt=1/30)=>{ for(let i=0;i<n;i++) step(dt); }, get mode(){return mode;}, set mode(v){mode=v;}, colliders};
 
 </script>
 </body>
