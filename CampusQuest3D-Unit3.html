@@ -444,13 +444,14 @@ body.duo #race{top:10px}
 @media (max-height:500px){.ov.vn .card{max-height:78vh}.vnp{width:22vw;height:92vh}.vnans{grid-template-columns:repeat(3,1fr)}}
 @media(max-height:520px){.splash-card{padding:12px 16px}.splash-card .logo{font-size:34px!important;margin:2px 0!important}}
 
-#nChat{position:fixed;left:10px;bottom:84px;z-index:70;display:none;width:min(330px,70vw);font-family:'Fredoka','Mitr',sans-serif}
+#nChat{position:fixed;left:10px;bottom:84px;z-index:42;display:none;width:min(330px,70vw);font-family:'Fredoka','Mitr',sans-serif}
 #ncLog{display:flex;flex-direction:column;gap:4px;margin-bottom:6px;pointer-events:none}
 .ncm{background:#fffffff0;border:2px solid #7fd3ff;border-radius:14px;padding:5px 10px;font-size:14px;color:#173b33;box-shadow:0 3px 8px #0003;transition:opacity .6s;word-break:break-word}
 .ncm.me{background:#fff3b8f0;border-color:#ffc83a}
 #ncPanel{background:#fff;border:3px solid #7fd3ff;border-radius:16px;padding:8px;margin-bottom:6px;box-shadow:0 6px 16px #0004}
 .ncq{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
-.ncr{display:flex;gap:6px}.ncr input{flex:1;min-width:0;border:2px solid #cfe9f7;border-radius:10px;padding:6px 8px;font:inherit;font-size:14px}
+.ncr{display:flex;gap:6px}.ncr input{flex:1;min-width:0;border:2px solid #cfe9f7;border-radius:10px;padding:6px 8px;font:inherit;font-size:16px}
+@media (max-width:640px){#nChat{bottom:auto;top:208px;left:8px;width:min(300px,calc(100vw - 16px))}}
 #ncBtn{font-size:14px;padding:6px 14px;border-radius:99px}
 </style>
 </head>
@@ -2576,7 +2577,7 @@ function netMenu(inGame){
     if(!j.ok) return msg(NET_ERR[j.error]||('เกิดข้อผิดพลาด: '+(j.error||''))); netEnter(j,false); };
 }
 function netEnter(j,host){ if(NET.code && NET.code!==j.room.code) netLeave(); NET.gen++; NET.busy=false; NET.code=j.room.code; NET.host=host; NET.round=j.room.round||0; NET.st=j; NET.stop=false; NET.playing=false; NET.fail=0; clearTimeout(NET.tm); netLobby(); NET.tm=setTimeout(netTick,1500); }
-function netLeave(){ if(NET.code && !NET.stop){ netCall('leave',{code:NET.code}); } NET.stop=true; NET.playing=false; NET.busy=false; NET.gen++; clearTimeout(NET.tm); NET.code=''; }
+function netLeave(){ if(NET.code && !NET.stop){ netCall('leave',{code:NET.code}); } NET.stop=true; NET.playing=false; NET.busy=false; NET.gen++; clearTimeout(NET.tm); NET.code=''; NET.mySay=''; NET.mySayN=0; NCHAT.seen={}; }
 function netBail(t){ const wasPlaying=NET.playing; netLeave(); US.forEach(u=>closeModal(u)); if(race){ race.over=true; } toast(`🌐 ${t}`,4000); gmodal(`<div class="big">🌐</div><h2>ออกจากห้องแล้ว<small>${esc(t)}</small></h2><div class="row" style="justify-content:center"><button class="btn btn-w" id="xSolo">🗺️ เล่นคนเดียวต่อ</button><button class="btn btn-y" id="xMode">🎮 เลือกโหมดใหม่</button></div>`);
   $('xSolo').onclick=()=>{ closeModal(); GM.mode='solo'; startPlay(); }; $('xMode').onclick=()=>pickMode(true); }
 function netLobby(){
@@ -2605,11 +2606,11 @@ function netChatEl(){ let e=document.getElementById('nChat'); if(e) return e; e=
   const q=e.querySelector('.ncq'); NQUICK.forEach(t=>{ const b=document.createElement('button'); b.className='chip'; b.textContent=t; b.onclick=()=>netChatSend(t); q.appendChild(b); });
   $('ncBtn').onclick=()=>{ NCHAT.open=!NCHAT.open; $('ncPanel').style.display=NCHAT.open?'block':'none'; if(NCHAT.open) $('ncIn').focus(); };
   $('ncSend').onclick=()=>{ const v=$('ncIn').value.trim(); if(v){ netChatSend(v); $('ncIn').value=''; } };
-  $('ncIn').onkeydown=ev=>{ ev.stopPropagation(); if(ev.key==='Enter') $('ncSend').click(); }; $('ncIn').onkeyup=ev=>ev.stopPropagation();
+  $('ncIn').onkeydown=ev=>{ if(ev.key==='Enter') $('ncSend').click(); }; $('ncIn').onfocus=()=>{ for(const k in keys) keys[k]=false; };
   return e; }
 function netChatShow(name,msg,mine){ const l=netChatEl().querySelector('#ncLog'); const d=document.createElement('div'); d.className='ncm'+(mine?' me':''); d.innerHTML='<b>'+esc(mine?'You':name)+':</b> '+esc(msg); l.appendChild(d); while(l.children.length>4) l.removeChild(l.firstChild); setTimeout(()=>{ d.style.opacity='0'; setTimeout(()=>d.remove(),600); },9000); }
-function netChatSend(t){ t=String(t).slice(0,60); NET.mySay=t; NET.mySayN=Math.floor(Date.now()/1000)%2000000000; netChatShow('',t,true); sfx('click'); clearTimeout(NET.tm); if(!NET.busy) netTick(); }
-function netChatIn(j){ (j.players||[]).forEach(pl=>{ if(pl.id===NET.id) return; const n=pl.sayN||0; if(NCHAT.seen[pl.id]===undefined){ NCHAT.seen[pl.id]=n; return; } if(n&&n!==NCHAT.seen[pl.id]){ NCHAT.seen[pl.id]=n; if(pl.say){ netChatShow(pl.name,pl.say,false); sfx('coin'); if(S.auto) try{ say(pl.say); }catch(e){} } } }); }
+function netChatSend(t){ t=String(t).slice(0,60); if(Date.now()-(NCHAT.last||0)<1500){ sfx('no'); return; } NCHAT.last=Date.now(); NET.mySay=t; NET.mySayN=Math.min(1999999999,Math.max((NET.mySayN||0)+1,Math.floor(Date.now()/1000))); netChatShow('',t,true); sfx('click'); clearTimeout(NET.tm); if(!NET.busy) netTick(); }
+function netChatIn(j){ (j.players||[]).forEach(pl=>{ if(pl.id===NET.id) return; const n=pl.sayN||0; if(NCHAT.seen[pl.id]===undefined){ NCHAT.seen[pl.id]=n; if(n&&pl.say&&pl.sayT&&j.now&&j.now-pl.sayT<8000){ netChatShow(pl.name,pl.say,false); sfx('coin'); } return; } if(n&&n!==NCHAT.seen[pl.id]){ NCHAT.seen[pl.id]=n; if(pl.say){ netChatShow(pl.name,pl.say,false); sfx('coin'); if(S.auto) try{ say(pl.say); }catch(e){} } } }); }
 setInterval(()=>{ const on=!!(NET.code&&!NET.stop); const e=document.getElementById('nChat'); if(on){ netChatEl().style.display='block'; } else if(e){ e.style.display='none'; NCHAT.seen={}; NET.mySay=''; NET.mySayN=0; NCHAT.open=false; $('ncPanel').style.display='none'; } },700);
 function netTick(){
   if(NET.stop||!NET.code||NET.busy) return; NET.busy=true; const gen=NET.gen;
