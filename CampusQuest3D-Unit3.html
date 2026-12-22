@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Campus Quest 3D • Unit 3 Sirinantha University</title>
+<script>
+/* same link, always the newest game: if the browser kept an old copy, load the new one before play starts */
+window.CQ_BUILD='22/12/2026 15:29';
+(function(){ if(!/^http/.test(location.protocol)) return; var busy=false;
+  function check(){ var sp=document.getElementById('splash'); if(busy||(sp&&sp.classList.contains('hide'))) return; busy=true;
+    fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){ busy=false; var lm=r.ok&&r.headers.get('last-modified'); if(!lm) return;
+      var sp=document.getElementById('splash'); if(sp&&sp.classList.contains('hide')) return;
+      if(new Date(lm)-new Date(document.lastModified)<2000) return;
+      try{ if(sessionStorage.getItem('cq-upd')===lm) return; sessionStorage.setItem('cq-upd',lm); }catch(e){ return; } location.reload(); }).catch(function(){ busy=false; }); }
+  check(); addEventListener('pageshow',function(e){ if(e.persisted) check(); }); document.addEventListener('visibilitychange',function(){ if(!document.hidden) check(); });
+  addEventListener('DOMContentLoaded',function(){ var sp=document.getElementById('splash'); if(!sp) return; var d=document.createElement('div'); d.style.cssText='position:absolute;right:8px;bottom:5px;font-size:11px;color:#173b33;background:#ffffffb0;border-radius:8px;padding:1px 7px;pointer-events:none;z-index:5'; d.textContent='อัปเดต '+window.CQ_BUILD; sp.appendChild(d); });
+})();
+</script>
 <style>
 /* fonts embedded: same look everywhere, works offline */
 @font-face {
