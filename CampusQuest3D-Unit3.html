@@ -6,7 +6,7 @@
 <title>Campus Quest 3D • Unit 3 Sirinantha University</title>
 <script>
 /* same link, always the newest game: if the browser kept an old copy, load the new one before play starts */
-window.CQ_BUILD='23/12/2026 11:49';
+window.CQ_BUILD='23/12/2026 12:15';
 (function(){ if(!/^http/.test(location.protocol)) return; var busy=false;
   function check(){ var sp=document.getElementById('splash'); if(busy||(sp&&sp.classList.contains('hide'))) return; busy=true;
     fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){ busy=false; var lm=r.ok&&r.headers.get('last-modified'); if(!lm) return;
@@ -1812,7 +1812,7 @@ function state(){ const f=who(); if(!f) return null; const t=A.today(); let L=S(
 function add(n){ const L=state(); if(!L) return; L.v=Math.max(0,Math.min(100,L.v+n)); L.up=(L.up||0)+1; A.save(); }
 /* cheer / study date count once a day each */
 function care(key,n=8){ const L=state(); if(!L||L.c[key]) return false; L.c[key]=1; add(n); return true; }
-const salary=(k,v)=>Math.round(BASE[k]*(0.3+v*0.009));
+const salary=(k,v)=>Math.round(BASE[k]*(0.3+v*0.009)*(1+A.lv()*0.02));   // +2% per player level
 const hearts=v=>{ const n=Math.round(v/10); return `<span class="hearts">${'❤️'.repeat(n)}${'🤍'.repeat(10-n)}</span> <b>${v}/100</b>`; };
 function warn(){ const L=state(); if(!L||L.v>=LOW) return false; const f=who();
   A.toast(`💔 หัวใจของ ${esc(f.th)} เหลือ ${L.v}/100 · เติมความหวานหน่อยนะ<br><span class="en">${esc(f.name)} misses you.</span>`,4200); return true; }
@@ -1842,7 +1842,7 @@ function panel(){ const L=state(), f=who();
        ${b('lvGive','💐 ให้ดอกไม้ / ของขวัญ',false,'btn-y')}${b('lvGet',L.c.get?'✓ วันนี้รับแล้ว':'🎁 รับของจากคนรัก',L.c.get||L.v<LOW)}${b('lvTalk',L.c.talk?'✓ บอกรักแล้ววันนี้':'🎤 ภารกิจพูดหวาน +12',L.c.talk)}
        ${m?b('lvPay',L.c.pay?'✓ วันนี้รับเงินเดือนแล้ว':`💵 รับเงินเดือน 🪙 ${pay}`,L.c.pay,'btn-g'):''}
      </div>
-     ${m?`<p class="center" style="font-size:13px">เงินเดือนของ${esc(f.th)}ออกวันละครั้ง · ยิ่งหัวใจเยอะยิ่งได้มาก (ตอนนี้ 🪙 ${pay} · เต็มหัวใจ 🪙 ${salary(f.k,100)})</p>`:'<p class="center" style="font-size:13px">แต่งงานแล้ว คู่ชีวิตจะมีเงินเดือนมาช่วยกันใช้</p>'}
+     ${m?`<p class="center" style="font-size:13px">เงินเดือนของ${esc(f.th)}ออกวันละครั้ง · ยิ่งหัวใจเยอะและเลเวลสูงยิ่งได้มาก · เลเวลละ +2% (เลเวล ${A.lv()} · ตอนนี้ 🪙 ${pay} · เต็มหัวใจ 🪙 ${salary(f.k,100)})</p>`:'<p class="center" style="font-size:13px">แต่งงานแล้ว คู่ชีวิตจะมีเงินเดือนมาช่วยกันใช้</p>'}
      <div class="center" style="margin-top:6px">${b('lvEnd',m?'💔 หย่าร้าง · Divorce':'💔 เลิกกับแฟน · Break up')}</div>`);
   bind(); on('lvGive',give); on('lvGet',receive); on('lvTalk',talk); on('lvPay',payday); on('lvEnd',end); }
 
@@ -4545,7 +4545,7 @@ CR=window.CAREER.init({S,IMG,CARD,CH,esc,save,say,sfx,toast,hud,confetti,addXP,g
 if(P.obj) mountVeh(P);
 function homeSign(){ const h=myHouse(), en=h?'Our House':'My Room', th=h?'🏡 บ้านของเรา':'🏠 ห้องของฉัน · แต่งหอ'; label(en,th,'#ff5fa2',homeLb); const i=LABELS.findIndex(x=>x[0]===homeLb); if(i>=0) LABELS[i]=[homeLb,en,th,'#ff5fa2'];
   $('bRoom').dataset.l=h?'บ้าน':'หอพัก'; $('bRoom').textContent=h?'🏡':'🏠'; $('bRoom').title=h?'บ้านของเรา':'ห้องของฉัน'; }
-LOVEM=window.LOVEMETER.init({S,IMG,CARD,esc,save,say,sfx,toast,hud,confetti,addXP,gmodal,closeModal,today,shuf,speakBox,GIFTS:L.GIFTS,shop,moved:()=>{ homeSign(); if(room) refreshRoom(); hud(); }});
+LOVEM=window.LOVEMETER.init({lv:()=>lvOf(S.xp),S,IMG,CARD,esc,save,say,sfx,toast,hud,confetti,addXP,gmodal,closeModal,today,shuf,speakBox,GIFTS:L.GIFTS,shop,moved:()=>{ homeSign(); if(room) refreshRoom(); hud(); }});
 FAM=window.FAMILY.init({love:()=>LOVEM.panel(),S,IMG,CARD,esc,save,say,sfx,toast,hud,confetti,addXP,gmodal,closeModal,myImg,myName,vnOn,vnSpeak,shuf,today,me:()=>CH[S.char].img, lek:()=>has('lek')?'lek':(L.PETS.find(p=>p.id!=='happy')||{}).id,
   pause:on=>{ paused=on; }, clearKeys:()=>{ for(const k in keys) keys[k]=false; }, moved:()=>{ homeSign(); if(room) refreshRoom(); hud(); }, goHome:()=>{ if(mode==='room'){ refreshRoom(); roomHud(); } else if(mode==='play'&&!inside) enterRoom(); }});
 if(myHouse()) homeSign();
