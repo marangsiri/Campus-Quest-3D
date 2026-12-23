@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ใครออนไลน์ · Campus Quest</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:linear-gradient(160deg,#ffe29a,#ffb3a7 55%,#8fdcff);min-height:100vh;color:#23404f}
+main{max-width:640px;margin:0 auto;padding:16px}.box{background:#fff8e1;border:3px solid #fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px #0002}
+h1{font-size:22px;margin:4px 0 12px}input,button{font:inherit;padding:10px 14px;border-radius:12px;border:2px solid #7fd3ff}button{background:#ffd23f;border-color:#e8a900;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px 4px;border-bottom:1px solid #f0dfae}.n{font-size:30px;font-weight:800}
+</style></head><body><main>
+<h1>🟢 ใครออนไลน์ตอนนี้ · Campus Quest</h1>
+<form class="box" id="f"><input id="k" type="password" placeholder="รหัสครู" required autocomplete="current-password"> <button>เข้าดู</button></form>
+<div class="box" id="out">กำลังเปิด…</div>
+</main><script>
+const URL_='https://script.google.com/macros/s/AKfycbweiEcgAe5favnnozy82R9OiZUJ7tJNB87IGGf-DUaBYobT-2x-SzL6hDtzCl1NpMI0CA/exec', $=id=>document.getElementById(id);
+let key='', timer=0, busy=false;
+const el=(tag,text)=>{ const e=document.createElement(tag); if(text!==undefined) e.textContent=text; return e; };
+const say=t=>{ $('out').textContent=t; };
+async function load(){
+  if(!key||busy) return; busy=true;
+  try{
+    const j=await (await fetch(URL_,{method:'POST',body:JSON.stringify({kind:'online',key})})).json();
+    if(j.error==='key'){ key=''; try{ localStorage.removeItem('cq-teacher'); }catch(e){} $('f').style.display=''; return say('รหัสครูไม่ถูกต้องค่ะ'); }
+    if(j.error==='setkey'){ key=''; return say('ยังไม่ได้ตั้งรหัสครู: ใส่รหัสที่บรรทัด TEACHER_KEY ใน Apps Script แล้ว Deploy ใหม่'); }
+    if(!j.ok||!j.list) return say('ยังใช้ไม่ได้: ต้อง Deploy Apps Script เวอร์ชันใหม่ก่อนค่ะ');
+    $('f').style.display='none'; show(j.list);
+  }catch(e){ say('โหลดไม่สำเร็จ จะลองใหม่เอง'); }
+  finally{ busy=false; }
+}
+function show(list){
+  list.sort((a,b)=>String(a.room).localeCompare(String(b.room),'th',{numeric:true})||(parseInt(a.num)||0)-(parseInt(b.num)||0));
+  const n=el('div',list.length+' คน'); n.className='n';
+  const t=el('table'), h=el('tr'); ['ชั้น','เลขที่','ชื่อ','กำลังเล่น'].forEach(x=>h.appendChild(el('th',x))); t.appendChild(h);
+  list.forEach(p=>{ const r=el('tr'); [p.room,p.num,p.name,p.code?'👫 ห้อง '+p.code:'🧍 คนเดียว'].forEach(x=>r.appendChild(el('td',x))); t.appendChild(r); });
+  $('out').replaceChildren(n,t,el('small','อัปเดต '+new Date().toLocaleTimeString('th-TH')+' · รีเฟรชเองทุก 30 วินาที · ช้ากว่าจริงได้ราว 1–2 นาที'));
+}
+$('f').onsubmit=e=>{ e.preventDefault(); start($('k').value); };
+function start(k){ key=k; say('กำลังโหลด…'); load(); clearInterval(timer); timer=setInterval(()=>{ if(!document.hidden) load(); },30000); }
+/* 🔗 the teacher's private link carries the code after #, so there is nothing to type; this device then remembers it */
+const fromLink=()=>{ const m=/^#k=([\w-]+)$/.exec(location.hash); if(!m) return ''; try{ localStorage.setItem('cq-teacher',m[1]); }catch(e){} history.replaceState(null,'',location.pathname); return m[1]; };
+let saved=fromLink(); if(!saved) try{ saved=localStorage.getItem('cq-teacher')||''; }catch(e){}
+if(saved){ $('f').style.display='none'; start(saved); } else say('เปิดจากลิงก์ส่วนตัวของครูนะคะ');
+addEventListener('hashchange',()=>{ const k=fromLink(); if(k) start(k); });
+</script></body></html>
