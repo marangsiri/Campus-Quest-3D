@@ -6,7 +6,7 @@
 <title>Campus Quest 3D • Unit 3 Sirinantha University</title>
 <script>
 /* same link, always the newest game: if the browser kept an old copy, load the new one before play starts */
-window.CQ_BUILD='23/12/2026 07:16';
+window.CQ_BUILD='23/12/2026 07:27';
 (function(){ if(!/^http/.test(location.protocol)) return; var busy=false;
   function check(){ var sp=document.getElementById('splash'); if(busy||(sp&&sp.classList.contains('hide'))) return; busy=true;
     fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){ busy=false; var lm=r.ok&&r.headers.get('last-modified'); if(!lm) return;
@@ -3015,13 +3015,37 @@ function talkFriend(w,skip){ const f=w.f, k=f.k, q=easyQ(), same=k===S.myFac, mf
 }
 /* ---------------- net worth, XP levels, summary and part-time jobs ---------------- */
 const LV=[0,100,250,450,700,1000,1400,1900,2500,3200];
+/* levels 11-30: each step is 60 XP longer than the one before (level 30 = 29,800 XP); 1-10 unchanged so nobody drops */
+for(let i=1;i<=20;i++) LV.push(LV[LV.length-1]+700+60*i);
+/* coins for reaching a level: 50, and 300 on every fifth one */
+const lvCoins=(a,b)=>{ let c=0; for(let l=a+1;l<=b;l++) c+=l%5?50:300; return c; };
 const lvOf=x=>LV.filter(v=>x>=v).length;
 S.xp=S.xp||0;
 const LVUP=5, isHard=()=>lvOf(S.xp)>=LVUP && GM.mode==='solo' && !race;
 const pickWord=list=>C.byW[C.pick(list.map(v=>v.w),1)[0]];
 /* RPG-style level up: rank title, burst card, and a lasting aura + badge on the player */
 const RANK=[['🌱','Freshman','น้องใหม่',0],['🧭','Explorer','นักสำรวจ','#7be08a'],['📖','Word Learner','นักเรียนรู้คำ','#4fd0c0'],['💬','Good Speaker','นักพูด','#5ab4ff'],['🥉','Bronze Scholar','นักปราชญ์ทองแดง','#e0965a'],
- ['🥈','Silver Scholar','นักปราชญ์เงิน','#cfd8ea'],['🥇','Gold Scholar','นักปราชญ์ทอง','#ffd23f'],['💎','Diamond Scholar','นักปราชญ์เพชร','#6fe6ff'],['👑','Campus Star','ดาวมหาลัย','#ff7ac8'],['🏆','Legend','ตำนานแห่งมหาลัย','#ffb21e']];
+ ['🥈','Silver Scholar','นักปราชญ์เงิน','#cfd8ea'],['🥇','Gold Scholar','นักปราชญ์ทอง','#ffd23f'],['💎','Diamond Scholar','นักปราชญ์เพชร','#6fe6ff'],['👑','Campus Star','ดาวมหาลัย','#ff7ac8'],['🏆','Legend','ตำนานแห่งมหาลัย','#ffb21e'],
+ ['🌟','Rising Star','ดาวรุ่ง','#ffd23f'],
+ ['🧩','Sentence Builder','นักสร้างประโยค','#7be08a'],
+ ['🎧','Sharp Listener','หูทอง','#4fd0c0'],
+ ['🗣️','Confident Speaker','นักพูดมั่นใจ','#5ab4ff'],
+ ['✍️','Creative Writer','นักเขียนสร้างสรรค์','#ffa24a'],
+ ['🧠','Grammar Pro','เซียนไวยากรณ์','#ff8fb8'],
+ ['🚀','Fast Learner','เรียนรู้ไว','#ff6b5e'],
+ ['🎤','Presenter','นักนำเสนอ','#ffcf3f'],
+ ['🤝','Team Leader','หัวหน้าทีม','#5fd36a'],
+ ['🌍','World Explorer','นักสำรวจโลก','#3fc6e8'],
+ ['📚','Book Master','ปรมาจารย์หนังสือ','#e0965a'],
+ ['🔥','Unstoppable','ไฟแรงไม่หยุด','#ff7a3d'],
+ ['🛡️','Word Guardian','ผู้พิทักษ์คำศัพท์','#6fd6c0'],
+ ['⚡','Quick Thinker','คิดไวตอบไว','#ffe14d'],
+ ['🎯','Sharpshooter','แม่นทุกข้อ','#ff5f7a'],
+ ['🌈','Super Student','สุดยอดนักศึกษา','#5ad1ff'],
+ ['🦅','High Flyer','บินสูง','#74b9ff'],
+ ['🏅','Honor Student','นักศึกษาเกียรตินิยม','#ffc857'],
+ ['🌞','English Hero','ฮีโร่ภาษาอังกฤษ','#ffb000'],
+ ['💫','Campus Legend','ตำนานสูงสุด','#ff9f1c']];
 const rankOf=lv=>RANK[Math.min(RANK.length,lv)-1];
 const AURA={lv:0,t:0,burst:0};
 function auraTex(c){ const k=document.createElement('canvas'); k.width=k.height=256; const x=k.getContext('2d'); x.translate(128,128);
@@ -3030,7 +3054,7 @@ function auraTex(c){ const k=document.createElement('canvas'); k.width=k.height=
 function beamTex(c){ const k=document.createElement('canvas'); k.width=64; k.height=128; const x=k.getContext('2d'), g=x.createLinearGradient(0,0,0,128); g.addColorStop(0,c+'00'); g.addColorStop(1,c+'dd'); x.fillStyle=g; x.fillRect(0,0,64,128); return new THREE.CanvasTexture(k); }
 function auraSet(lv){ AURA.lv=lv; [AURA.ring,AURA.tag,AURA.beam].forEach(o=>{ if(o){ scene.remove(o); if(o.material.map) o.material.map.dispose(); o.material.dispose(); if(o.geometry&&!o.isSprite) o.geometry.dispose(); } }); AURA.ring=AURA.tag=AURA.beam=null;
   const r=rankOf(lv), c=r[3]; if(!c) return;
-  AURA.ring=new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshBasicMaterial({map:auraTex(c),transparent:true,depthWrite:false})); AURA.ring.rotation.x=-Math.PI/2; AURA.ring.scale.setScalar(4+lv*.15); scene.add(AURA.ring);
+  AURA.ring=new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshBasicMaterial({map:auraTex(c),transparent:true,depthWrite:false})); AURA.ring.rotation.x=-Math.PI/2; AURA.ring.scale.setScalar(4+Math.min(lv,12)*.15); scene.add(AURA.ring);
   AURA.beam=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,9,24,1,true), new THREE.MeshBasicMaterial({map:beamTex(c),transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending})); AURA.beam.visible=false; scene.add(AURA.beam);
   AURA.tag=label(`${r[0]} Lv ${lv}`, r[1], c); AURA.tag.scale.multiplyScalar(.34); scene.add(AURA.tag); }
 function auraStep(dt){ const lv=lvOf(S.xp); if(lv!==AURA.lv) auraSet(lv); if(!AURA.ring) return; AURA.t+=dt; const on=mode==='play'&&GM.mode!=='duo'&&!race;
@@ -3070,16 +3094,18 @@ const myImg=()=>{ const w=CR&&CR.lookKey(); if(w) return IMG[w]; const k=CH[S.ch
 setInterval(()=>{ const e=$('iPart'), b=e&&S.trip&&S.trip.buddy; if(!b||!b.id||!NET.code||NET.stop) return; const src=friendImg(b.id,b.ci); if(src&&e.src!==src) e.src=src; },1500);
 function accStep(){ const c=GM.mode==='duo'||race?0:accCode(); if(P.obj) wear(P.obj,c); if(room&&room.player) wear(room.player,c); Object.values(VIS).forEach(v=>wear(v.o,v.acc||0)); const id=S.char+'/'+c; if(accStep.id!==id){ accStep.id=id; myImg(); wornSize(); } }
 /* level + outfit travel to online friends inside the unused heading field (server keeps -500..500) */
-const lookOut=ry=>{ let c=(Math.min(12,lvOf(S.xp))-1)*8+accCode(); if(c>=49) c++; return Math.round(((c-49)*10+Math.atan2(Math.sin(ry),Math.cos(ry)))*100)/100; };
-const lookIn=v=>{ let c=Math.round((+v||0)/10)+49; if(c===49||c<0) return null; if(c>49) c--; return {lv:(c>>3)+1,acc:0}; };
+const lookOut=ry=>Math.round(((lvOf(S.xp)-49)*10+Math.atan2(Math.sin(ry),Math.cos(ry)))*100)/100;
+const lookIn=v=>{ const c=Math.round((+v||0)/10)+49; return c>=1&&c<=LV.length?{lv:c,acc:0}:null; };
 function accPick(){ const lv=lvOf(S.xp), cur=accCode()&3; if(!ACC.length) return ''; return `<div style="margin-top:10px"><b>👑 เครื่องประดับตามเลเวล</b><div class="accs"><button data-acc="none" class="${cur?'':'sel'}"><span style="margin:auto;font-size:22px">🚫</span>ไม่ใส่</button>${ACC.map(a=>`<button data-acc="${a.k}" ${lv<a.lv?'disabled':''} class="${(a.i===4?accCode()&4:cur===a.i)?'sel':''}"><img src="${IMG['t_acc_'+a.k]}" alt="">${lv<a.lv?'🔒 Lv '+a.lv:a.th}</button>`).join('')}</div></div>`; }
 function accBind(){ CARD.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ const k=b.dataset.acc; if(k==='wings') S.acc.wings=!S.acc.wings; else S.acc.head=k; save(); sfx('ok'); const c=accCode(); CARD.querySelectorAll('[data-acc]').forEach(e=>{ const a=ACC.find(x=>x.k===e.dataset.acc); e.classList.toggle('sel',!!(!a?!(c&3):a.i===4?c&4:(c&3)===a.i)); }); }); }
-function levelUpShow(a,b){ const na=ACC.filter(x=>x.lv>a&&x.lv<=b).pop(); const o=rankOf(a), r=rankOf(b), c=r[3]||'#ffd23f'; AURA.burst=6; document.getElementById('lvup')?.remove();
+function levelUpShow(a,b,coins=0){ const na=ACC.filter(x=>x.lv>a&&x.lv<=b).pop(); const o=rankOf(a), r=rankOf(b), c=r[3]||'#ffd23f'; AURA.burst=6; document.getElementById('lvup')?.remove();
   const e=document.createElement('div'); e.id='lvup'; e.style.setProperty('--c',c);
   e.innerHTML=`<div class="rays"></div><div class="lvbox"><div class="lvt en">LEVEL UP!</div><div class="lvc"><img src="${myImg()}" alt=""></div>
-    <div class="lvn"><span>Lv ${a}</span> ➜ <b>Lv ${b}</b></div><div class="lvr">${r[0]} <span class="en">${r[1]}</span> · ${r[2]}</div>${na?`<div class="lva"><img src="${IMG['t_acc_'+na.k]}" alt=""><span>🎁 <span class="en">You got ${na.en}!</span><br>ได้${na.th}</span></div>`:''}${a<LVUP&&b>=LVUP?'<div class="lvx">🔓 ปลดล็อกคำถามแบบยากขึ้น</div>':''}</div>`;
+    <div class="lvn"><span>Lv ${a}</span> ➜ <b>Lv ${b}</b></div><div class="lvr">${r[0]} <span class="en">${r[1]}</span> · ${r[2]}</div>${na?`<div class="lva"><img src="${IMG['t_acc_'+na.k]}" alt=""><span>🎁 <span class="en">You got ${na.en}!</span><br>ได้${na.th}</span></div>`:''}${coins?`<div class="lvx">🎁 <span class="en">Level reward</span> +🪙 ${coins}</div>`:''}${a<LVUP&&b>=LVUP?'<div class="lvx">🔓 ปลดล็อกคำถามแบบยากขึ้น</div>':''}</div>`;
   document.body.appendChild(e); setTimeout(()=>e.classList.add('out'),3400); setTimeout(()=>e.remove(),3900); }
-function addXP(n){ const a=lvOf(S.xp); S.xp+=n; save(); if(lvOf(S.xp)>a){ sfx('win'); confetti(160); levelUpShow(a,lvOf(S.xp)); if(a<8&&lvOf(S.xp)>=8&&window.PARK) setTimeout(()=>toast('🌳 สวนสาธารณะเปิดแล้ว! <span class="en">The park is open!</span>',4000),2500); hud(); autoSnap(true); } else autoSnap(false); }
+/* S.lvPaid = highest level already rewarded; a save that was past level 10 before this build is paid once, with its next XP */
+function lvPay(before){ const b=lvOf(S.xp), from=S.lvPaid||Math.min(before,10); if(b<=from) return 0; const c=lvCoins(from,b); S.lvPaid=b; S.coins+=c; save(); return c; }
+function addXP(n){ const a=lvOf(S.xp); S.xp+=n; save(); if(lvOf(S.xp)>a){ sfx('win'); confetti(160); const gift=lvPay(a); levelUpShow(a,lvOf(S.xp),gift); if(a<8&&lvOf(S.xp)>=8&&window.PARK) setTimeout(()=>toast('🌳 สวนสาธารณะเปิดแล้ว! <span class="en">The park is open!</span>',4000),2500); hud(); autoSnap(true); } else { const gift=lvPay(a); if(gift){ hud(); toast(`🎁 รางวัลเลเวลย้อนหลัง +🪙 ${gift}`,3500); } autoSnap(false); } }
 /* gacha capsule toys: c common, r rare, s secret (secret ones count x2 in net worth) */
 const GACHA=[
  {id:'candy',en:'Candy',th:'ลูกอม',ic:'🍬',r:'c',v:10},{id:'sticker',en:'Star sticker',th:'สติกเกอร์ดาว',ic:'⭐',r:'c',v:10},{id:'balloon',en:'Balloon',th:'ลูกโป่ง',ic:'🎈',r:'c',v:12},
