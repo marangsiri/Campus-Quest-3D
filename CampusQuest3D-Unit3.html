@@ -6,7 +6,7 @@
 <title>Campus Quest 3D • Unit 3 Sirinantha University</title>
 <script>
 /* same link, always the newest game: if the browser kept an old copy, load the new one before play starts */
-window.CQ_BUILD='24/12/2026 00:19';
+window.CQ_BUILD='24/12/2026 01:05';
 (function(){ if(!/^http/.test(location.protocol)) return; var busy=false;
   function check(){ var sp=document.getElementById('splash'); if(busy||(sp&&sp.classList.contains('hide'))) return; busy=true;
     fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){ busy=false; var lm=r.ok&&r.headers.get('last-modified'); if(!lm) return;
@@ -424,12 +424,13 @@ body.duo #race{top:10px}
 #rBaby{position:absolute;left:50%;bottom:108px;transform:translateX(-50%);width:max-content;max-width:96vw;text-align:center;pointer-events:none!important}#rBaby.hide{display:none}#rBaby div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px}#rBaby .btn{pointer-events:auto;font-size:14px;padding:8px 12px}#rBaby small{background:#ffffffe6;color:var(--ink);border-radius:12px;padding:3px 10px}
 .hbw{display:flex;align-items:center;justify-content:center;gap:8px}.hbh{flex:1;max-width:210px;border:3px solid #cfe9dc;background:#fff;border-radius:16px;padding:6px;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;cursor:pointer}.hbh.sel{border-color:#ffb21e;background:#fff6dc}.hbh img{height:62px}.hbh small{font-size:12px}.hbh img.th{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin:4px 0}.hbv{font-weight:700;color:#d0432f}
 .hbp{position:relative;margin:8px 0;border-radius:16px;overflow:hidden;background:#ffd9c4;aspect-ratio:4/3}.hbp img{width:100%;height:100%;object-fit:cover;display:block}#hbLoad{position:absolute;inset:0;display:grid;place-items:center;font-weight:600}.hbt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}.hbt .chip.sel{background:#ffd23f}.hbs{width:100%;border-collapse:collapse;text-align:center;font-size:15px}.hbs td,.hbs th{padding:5px 4px;border-bottom:1px solid #0002}.hbs td:first-child{text-align:left;line-height:1.2}.hbs .t{font-weight:700;font-size:18px;background:#e2f7ea}
-#sleepS{position:fixed;inset:0;z-index:130;overflow:hidden;background:#b98354;font-family:'Fredoka','Mitr',sans-serif;color:#173b33}#sleepS .wall{position:absolute;left:0;right:0;top:0;height:46%;overflow:hidden;border-bottom:8px solid #fff1de}#sleepS .wall img{width:100%;height:100%;object-fit:cover;object-position:62% 30%}
-#sleepS canvas{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);max-width:98vw;max-height:74vh}#sleepS .dark{position:absolute;inset:0;background:#0d1b4d;opacity:.42;transition:opacity 1.6s;pointer-events:none}#sleepS.morning .dark{opacity:0}
+#sleepS{position:fixed;inset:0;z-index:130;overflow:hidden;font-family:'Fredoka','Mitr',sans-serif;color:#173b33}body.sleeping>*:not(#scene):not(#sleepS):not(#fx){visibility:hidden!important}
+#sleepS .dark{position:absolute;inset:0;background:#0d1b4d;opacity:.38;transition:opacity 1.6s;pointer-events:none}#sleepS.morning .dark{opacity:0}
 #sleepS .zz{position:absolute;left:44%;top:13%;transition:opacity .8s}#sleepS .zz i{position:absolute;color:#fff;font-size:34px;font-weight:700;font-style:normal;text-shadow:0 2px 6px #0008;animation:slz 3s ease-in-out infinite}#sleepS .zz i:nth-child(2){left:26px;font-size:26px;animation-delay:.7s}#sleepS .zz i:nth-child(3){left:46px;font-size:20px;animation-delay:1.3s}#sleepS.morning .zz{opacity:0}@keyframes slz{0%{transform:translateY(24px);opacity:0}40%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
 #sleepS .sbx{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:#fff6dc;border:4px solid #ffcb3d;border-radius:22px;padding:12px 14px;text-align:center;font-size:19px;font-weight:600}#sleepS .sbx small{display:block;font-size:14px;font-weight:500}#sleepS .sbx .btn{margin-top:8px}#sleepS .full{display:block;color:#1d7f49}#slC{min-width:62px;font-size:18px}#sleepS .sen{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:6px}#sleepS .sen .bar{flex:1;height:12px;border-radius:9px;background:#e9dcc0;overflow:hidden}#sleepS .sen .bar i{display:block;height:100%}
-@media (orientation:landscape) and (max-height:560px){#sleepS .wall{height:56%}#sleepS canvas{left:32%;top:50%;max-width:62vw;max-height:94vh}#sleepS .sbx{left:auto;right:10px;bottom:50%;transform:translateY(50%);width:34vw;font-size:16px}#sleepS .sen{flex-wrap:wrap}#sleepS .zz{left:20%;top:4%}}
+@media (orientation:landscape) and (max-height:560px){#sleepS .sbx{left:auto;right:10px;bottom:50%;transform:translateY(50%);width:34vw;font-size:16px}#sleepS .sen{flex-wrap:wrap}}
 #rAreas .btn.on{background:#ffd23f;color:#5a3000}#rAreas.hide{display:none}
+#rSit{position:absolute;right:12px;top:12px;z-index:2}#rSit.hide,#roomHud.sat #rBtns{display:none}#rStand,#rUse{white-space:nowrap;width:max-content;display:block}#rStand .en,#rUse .en{display:inline}#rUse{padding:10px 26px}#rUse.hide{display:none}
 #rEdit{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;background:#ffffffee;color:var(--ink);border-radius:20px;box-shadow:0 10px 24px -8px #0006}
 #rEdit .row{margin:0;justify-content:center}#rEdit .ic{width:44px;height:44px}
 #rTip{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:6px 14px;font-size:13px;background:#ffffffd9;color:var(--dk);border-radius:99px;pointer-events:none;white-space:nowrap}
@@ -514,6 +515,13 @@ body.duo #race{top:10px}
 #gradu .gme,#gradu .gpr{position:absolute;bottom:27%;height:min(46vh,95vw);filter:drop-shadow(0 8px 5px #0006);transition:left 1.6s ease}#gradu .gpr{left:72%;transform:translateX(-50%)}#gradu .gme{left:-20%;transform:translateX(-50%);animation:gbob .5s ease-in-out 5}#gradu[data-st=in] .gme{left:18%}#gradu[data-st=give] .gme,#gradu[data-st=thank] .gme{left:36%}@keyframes gbob{50%{margin-bottom:10px}}#gradu .gmd{position:absolute;left:50%;top:8%;transform:translateX(-50%);font-size:70px}
 #gradu .gbx{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(680px,calc(100% - 24px));background:#fff6dc;border:4px solid #ffcb3d;border-radius:22px;padding:14px;text-align:center;font-size:20px;font-weight:600}#gradu .gtx{margin-bottom:10px}#gradu .gtx small{display:block;font-size:15px;font-weight:500}
 #gradu.fam .fa,#gradu.fam .fb2,#gradu.fam .fkid{position:absolute;bottom:27%;height:min(46vh,70vw);transform:translateX(-50%);filter:drop-shadow(0 8px 5px #0005)}#gradu.fam .fa{left:36%}#gradu.fam .fb2{left:64%}#gradu.fam .fkid{left:50%;height:min(22vh,32vw);z-index:2}.fneed{text-align:left;font-size:14px}.fneed div{opacity:.75}.fneed .ok{opacity:1;color:#1d7a47;font-weight:600}.fhouse{max-width:100%;max-height:150px;border-radius:14px}.fname{font:600 20px Mitr,sans-serif;text-align:center;border:3px solid #ffc94d;border-radius:14px;padding:6px;margin:10px auto;display:block;width:min(260px,90%)}
+.rv{position:absolute;inset:0;overflow:hidden}.rvcur{position:absolute;top:-2%;bottom:-2%;width:51%;z-index:3;background:linear-gradient(180deg,#0000 82%,#0007),repeating-linear-gradient(90deg,#6d0d17 0,#b31a27 5%,#d8303a 8%,#a51622 11%,#5a0912 15%);box-shadow:0 0 40px #000b;transition:transform 1.7s cubic-bezier(.6,0,.25,1)}.rvcur::after{content:'';position:absolute;left:0;right:0;bottom:2%;height:26px;background:repeating-linear-gradient(90deg,#ffd45a 0 5px,#b97a10 5px 8px);border-top:7px solid #ffcb3d}.rvcur.l{left:0;transform-origin:left;border-right:5px solid #ffcb3d}.rvcur.r{right:0;transform-origin:right;border-left:5px solid #ffcb3d}.rv.open .rvcur{transform:scaleX(.13)}
+.rvdark{position:absolute;inset:0;z-index:4;background:radial-gradient(circle at 50% 42%,#0004,#000c 75%);transition:opacity .8s,background .2s}.rv.black .rvdark{background:#000}.rv.open .rvdark{opacity:0}.rvsp{position:absolute;z-index:5;top:-8%;width:46vmax;height:125%;left:50%;margin-left:-23vmax;transform-origin:50% 0;background:linear-gradient(180deg,#fff7cfcc,#ffe58a55 45%,#ffe58a00 92%);clip-path:polygon(47% 0,53% 0,86% 100%,14% 100%);mix-blend-mode:screen;animation:rvsw 2.3s ease-in-out infinite alternate}.rvsp.a{left:12%}.rvsp.b{left:88%;animation-delay:-1.1s;animation-direction:alternate-reverse}.rvsp.c{animation-duration:1.6s;opacity:.7}@keyframes rvsw{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}.rv.black .rvsp,.rv.open .rvsp{display:none}
+.rvtx{position:absolute;z-index:6;left:50%;top:46%;width:94vw;transform:translate(-50%,-50%);text-align:center;color:#ffe27a;text-shadow:0 3px 0 #5a2a00,0 0 26px #ffb700aa;display:flex;flex-direction:column;gap:8px}.rvtx b{font-size:clamp(30px,8.6vw,64px);line-height:1.25}.rvtx span.en{font-size:clamp(18px,5vw,32px);color:#fff}.rvtx b .en{font-size:inherit;color:inherit}.rvtx em{font-style:normal;font-weight:600;font-size:clamp(21px,5.6vw,38px);color:#fff;min-height:1.5em;margin-top:8px}.rvtx strong{font-size:min(56vw,56vh);line-height:1;font-weight:700}.rvtx.pop{animation:rvpop .5s cubic-bezier(.2,1.6,.4,1)}.rvtx.cnt strong{animation:rvcnt .95s ease-out both}@keyframes rvpop{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}@keyframes rvcnt{0%{transform:scale(2.4);opacity:0}25%{transform:scale(1);opacity:1}75%{transform:scale(.95);opacity:1}100%{transform:scale(.6);opacity:0}}.rv.shake{animation:rvshk .35s}@keyframes rvshk{25%{transform:translate(7px,-5px)}50%{transform:translate(-7px,4px)}75%{transform:translate(4px,3px)}}
+.rvskip{position:absolute!important;z-index:8;right:12px;bottom:14px;font-size:14px;padding:7px 14px;opacity:.85}.rvflash{position:absolute;inset:0;z-index:9;background:#fff8d8;opacity:0;pointer-events:none}.rv.open .rvflash{animation:rvfl 1s ease-out}@keyframes rvfl{0%{opacity:1}100%{opacity:0}}.rvrays{position:absolute;left:50%;top:45%;width:200vmax;height:200vmax;margin:-100vmax;background:repeating-conic-gradient(#ffd84d66 0 9deg,#ffd84d00 9deg 18deg);opacity:0;-webkit-mask:radial-gradient(circle,#000 10%,#0000 60%);mask:radial-gradient(circle,#000 10%,#0000 60%)}.rv.open .rvrays{opacity:1;transition:opacity 1s .5s;animation:rvrot 40s linear infinite}@keyframes rvrot{to{transform:rotate(360deg)}}.rvfw{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}.rv.peek .rvcur{transform:scaleX(.8);transition-duration:.4s}.rv.peek .rvcur.r{transition-delay:.05s}.rvdark{animation:rvbeat .85s ease-in-out infinite alternate}.rv.open .rvdark{animation:none}@keyframes rvbeat{from{opacity:.75}to{opacity:1}}.rvbig{position:absolute;z-index:6;left:0;right:0;top:36%;text-align:center;font-size:clamp(70px,23vw,190px);font-weight:700;line-height:1.3;color:#ffdf5e;text-shadow:0 4px 0 #b3261e,0 8px 0 #7a1016,0 0 40px #ffb700;pointer-events:none;animation:rvbig 1.75s .1s both}@keyframes rvbig{0%{transform:scale(3);opacity:0}22%{transform:scale(1);opacity:1}30%{transform:scale(1.08)}38%{transform:scale(1)}85%{transform:scale(1);opacity:1}100%{transform:scale(1.5);opacity:0}}.rvhold{position:absolute;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;pointer-events:none}.rvhold .fcard.win{pointer-events:auto;animation:rvcard .9s 1.65s cubic-bezier(.2,1.5,.4,1) both;box-shadow:0 18px 50px #000a,0 0 60px #ffcf3f}@keyframes rvcard{from{transform:translateY(60vh) scale(.3) rotate(-8deg);opacity:0}}
+.rvcast{display:none}@media(min-width:900px) and (min-height:500px){.rv.open .rvcast{display:block}.rvcast img{position:absolute;bottom:9%;z-index:2;filter:drop-shadow(0 8px 6px #0006);animation:rvjoy .7s ease-in-out infinite alternate}.rvcast .p1,.rvcast .p2{height:46vh}.rvcast .p1{left:14%}.rvcast .p2{right:14%;animation-delay:-.3s}.rvcast .d1,.rvcast .d2{height:20vh;bottom:5%}.rvcast .d1{left:7%;animation-delay:-.5s}.rvcast .d2{right:7%;animation-delay:-.2s}}@keyframes rvjoy{to{transform:translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){.rv *,.rv.shake{animation:none!important}.rvflash,.rvbig{display:none}}
+.fcard{width:min(460px,92vw);max-height:94vh;overflow:auto;background:#fff6dc;border:5px solid #ffcb3d;border-radius:28px;padding:18px 16px;text-align:center;box-shadow:0 18px 50px #000a}.fcard small{display:block;font-size:17px;font-weight:600}.fcard img{height:min(24vh,190px);display:block;margin:8px auto 0}.fcard .fic{font-size:58px;line-height:1.2}.fcard .fnm{font-size:clamp(30px,9vw,46px);font-weight:700;line-height:1.2;color:#b3261e}.fcard .funi{font-size:clamp(20px,5.6vw,28px);font-weight:600;color:#0f5c4a}.fcard .fen{font-size:20px;font-weight:600;margin:6px 0 10px}.fwhy{display:flex;flex-direction:column;gap:4px;background:#d8f3dc;border-radius:16px;padding:8px 12px;margin-bottom:12px;font-size:16px}.fcard.win{animation:fpop .55s cubic-bezier(.2,1.6,.4,1)}@keyframes fpop{from{transform:scale(.5)}}@media(max-height:480px){.fcard{width:min(620px,92vw)}.fcard img{float:left;height:52vh}.fcard .fic{font-size:28px}.fcard{padding:10px 14px}.fcard .fnm{font-size:32px}.fcard .funi{font-size:20px}.fcard .fen{font-size:17px;margin:2px 0 6px}.fwhy{flex-direction:row;flex-wrap:wrap;justify-content:center;font-size:14px;padding:5px 10px;margin-bottom:6px}}
 #gradu .gph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;background:#3a0a1299}#gradu .gfr canvas{max-width:min(860px,94vw);max-height:70vh;display:block;border-radius:6px;box-shadow:0 14px 40px #000a}#gradu .gmsg{color:#fff;font-size:20px}#gradu .gmsg:empty{display:none}#gradu .flash{animation:gfl .9s}@keyframes gfl{0%{filter:brightness(6);transform:scale(.9)}100%{filter:none;transform:none}}
 @media (max-height:520px){#rbtns{display:grid!important;grid-template-columns:auto auto;justify-content:end;justify-items:end;gap:4px 8px}#rbtns .rb{gap:5px}#rbtns .rb.life{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,auto);max-width:none}#rbtns .ic{width:38px;height:38px;font-size:17px}#rbtns .ic[data-l]::after{font-size:10px;padding:0 4px}}
 /* 📱 phones: all the right-hand buttons fold into one menu button */
@@ -629,7 +637,8 @@ body.duo #race{top:10px}
   <div id="rTip">ลากที่ว่างเพื่อหมุนห้อง (เลื่อนล้อเมาส์ซูมได้) · แตะของแล้วลากเพื่อย้ายที่ · ซื้อของที่ร้าน 🛒</div>
   <div id="rBtns"><button class="btn btn-y" id="rShop">🛒 ร้านค้า</button><button class="btn btn-w hide" id="rMate">💬 รูมเมท</button><button class="btn btn-w hide" id="rFam">👨‍👩‍👧 ครอบครัว</button><button class="btn btn-w" id="rSleep">😴 นอนพัก</button><button class="btn btn-w" id="rDog">🐶 ชุดน้องหมา</button><button class="btn btn-w" id="rBox">📦 กล่องของ</button><button class="btn btn-g" id="rOut">🚪 ออกไปข้างนอก</button></div>
   <div id="rAreas" class="hide"></div><div id="rBaby" class="hide"></div>
-  <div id="rEdit" class="hide"><div id="rName"></div><div class="row"><button class="ic" id="rL">⬅️</button><button class="ic" id="rU">⬆️</button><button class="ic" id="rD">⬇️</button><button class="ic" id="rR">➡️</button><button class="ic" id="rRot">🔄</button><button class="ic" id="rStore">📦</button><button class="ic" id="rSell" style="width:auto;padding:0 8px" title="ขายมือสอง">💰</button><button class="ic" id="rDone">✅</button></div></div>
+  <div id="rSit" class="hide"><button class="btn btn-y" id="rStand">🧍 ลุกขึ้น · <span class="en">Stand up</span></button></div>
+  <div id="rEdit" class="hide"><div id="rName"></div><button class="btn btn-y hide" id="rUse"></button><div class="row"><button class="ic" id="rL">⬅️</button><button class="ic" id="rU">⬆️</button><button class="ic" id="rD">⬇️</button><button class="ic" id="rR">➡️</button><button class="ic" id="rRot">🔄</button><button class="ic" id="rStore">📦</button><button class="ic" id="rSell" style="width:auto;padding:0 8px" title="ขายมือสอง">💰</button><button class="ic" id="rDone">✅</button></div></div>
 </div>
 <div id="toast" class="panel"></div>
 <div id="ov" class="ov hide"><div class="card" id="card"></div></div>
@@ -2489,7 +2498,7 @@ function kidCard(){ const k=kid(), sex=k.g==='f'?'ลูกสาว (daughter)'
   const uni=k.lv>=UNI, fc=uni&&friend(k.fac);
   return `<img src="${A.IMG[kidKey()]||''}" alt="" style="height:110px"><div>${name} · ${AGE[k.lv].th}${fc?`<br>🎓 เรียน${fc.fth} (${fc.fac})`:''}${k.school&&!uni?' · 🏫 City School':''}${certs(k)}
     ${uni?'<br>เลี้ยงลูกจนเข้ามหาวิทยาลัยสำเร็จ เก่งมาก!':`<br>หัวใจการเลี้ยงลูก ${meter()}<br><small>${progress()}${vaxDue()?'<br>💉 ถึงเวลาฉีดวัคซีน พาไปโรงพยาบาลในเมือง':''}${k.lv>=2&&!k.school?'<br>ไปสมัครเรียนได้ที่โรงเรียนในเมือง 🏫':''}<br>ไม่ได้ดูแล หัวใจลดวันละ ${DECAY}</small>`}</div>
-    ${uni?'':`<button class="btn btn-y" id="fCare">🍼 ดูแลลูก</button>${gradeReady()?` <button class="btn btn-g" id="fGrade">📝 สอบจบ${GRADE[k.lv].th} (${ASKS} ข้อ)</button>`:gradeFull(k)?'<br><b>พร้อมสอบจบชั้นแล้ว · สมัครเรียนที่โรงเรียนในเมืองก่อนนะ 🏫</b>':''}${ready2exam()?' <button class="btn btn-g" id="fExam">📝 สอบเข้ามหาวิทยาลัย</button>':''}`}${Object.keys(k.gr||{}).filter(l=>GRADE[l]).map(l=>`<button class="btn btn-w" data-gp="${l}">📸 ${award(k.gr[l].s)[0]} จบ${GRADE[l].th}</button>`).join(' ')}`; }
+    ${uni?(fc?'<button class="btn btn-y" id="fAgain">🎬 ดูประกาศผลอีกครั้ง</button> ':''):`<button class="btn btn-y" id="fCare">🍼 ดูแลลูก</button>${gradeReady()?` <button class="btn btn-g" id="fGrade">📝 สอบจบ${GRADE[k.lv].th} (${ASKS} ข้อ)</button>`:gradeFull(k)?'<br><b>พร้อมสอบจบชั้นแล้ว · สมัครเรียนที่โรงเรียนในเมืองก่อนนะ 🏫</b>':''}${ready2exam()?' <button class="btn btn-g" id="fExam">🎓 ประกาศผล: ลูกสอบติดคณะอะไร</button>':''}`}${Object.keys(k.gr||{}).filter(l=>GRADE[l]).map(l=>`<button class="btn btn-w" data-gp="${l}">📸 ${award(k.gr[l].s)[0]} จบ${GRADE[l].th}</button>`).join(' ')}`; }
 function panel(){ const f=F(), sp=spouse(), k=kid(), house=f&&f.house;
   const btn=(id,t,on)=>`<button class="btn btn-y" id="${id}" ${on?'':'disabled style="opacity:.55"'}>${t}</button>`;
   let h=`<div class="topbar"><span class="pill">👨‍👩‍👧 ครอบครัว · My Family</span><span class="pill" style="background:#ffb21e;color:#5a3000">🪙 ${S().coins}</span><button class="btn btn-w" id="xClose">✕ ปิด</button></div>`;
@@ -2499,7 +2508,7 @@ function panel(){ const f=F(), sp=spouse(), k=kid(), house=f&&f.house;
   h+=step('👶','Baby','ลูก',!!k, k?kidCard():need(babyNeed())+btn('fBaby','👶 วางแผนมีลูก',all(babyNeed())));
   A.gmodal(h);
   const on=(i,fn)=>{ const e=$(i); if(e) e.onclick=()=>{ A.sfx('click'); fn(); }; };
-  on('xClose',()=>A.closeModal()); on('fWed',propose); on('fPic',()=>photo(false)); on('fHouse',buyHouse); on('fHome',()=>{ A.closeModal(); A.goHome(); }); on('fBaby',ready); on('fCare',()=>care()); on('fBack',takeBack); on('fExam',exam); on('fGrade',grade); A.CARD.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{ A.sfx('click'); gradePhoto(+b.dataset.gp,false); }); on('fLove',()=>A.love()); }
+  on('xClose',()=>A.closeModal()); on('fWed',propose); on('fPic',()=>photo(false)); on('fHouse',buyHouse); on('fHome',()=>{ A.closeModal(); A.goHome(); }); on('fBaby',ready); on('fCare',()=>care()); on('fBack',takeBack); on('fExam',reveal); on('fAgain',againFac); on('fGrade',grade); A.CARD.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{ A.sfx('click'); gradePhoto(+b.dataset.gp,false); }); on('fLove',()=>A.love()); }
 
 /* ---- story screens (same full-screen stage as graduation) ---- */
 let EL=null;
@@ -2596,7 +2605,7 @@ function outing(back){ const k=home(); if(!k||k.lv<2||k.lv>=UNI) return;
       cheer(`${esc(k.name)} had a great day!`,`${first?(right?'❤️ +8 · ได้ 8 XP':'❤️ -3'):'วันนี้พาไปเที่ยวแล้ว ฝึกต่อได้'}${msg?`<br><b>${msg}</b>`:''}`,msg?panel:back); }); }); }
 /* 🎨 choose a special lesson: the friend from that faculty teaches it, CERT lessons earn a certificate */
 function courses(back){ const k=home(); if(!k||!k.school||k.lv<2||k.lv>=UNI) return; const C=k.course||{}, fin=doneToday('course');
-  A.gmodal(`<div class="topbar"><span class="pill">🎨 เรียนพิเศษที่โรงเรียน · Special lessons</span><button class="btn btn-w" id="xClose">✕ ปิด</button></div><p class="center" style="font-size:13px">ให้ <b class="en">${esc(k.name)}</b> เรียนอะไรดี · ค่าเรียนครั้งละ 🪙 ${FEE} · ${fin?'วันนี้เรียนแล้ว ฝึกต่อได้ฟรี':'นับวันละ 1 ครั้ง'}<br>เรียนครบ ${CERT} ครั้งได้ใบประกาศ 🏅 · ใบประกาศช่วยเพิ่มโอกาสสอบติดคณะนั้น</p>
+  A.gmodal(`<div class="topbar"><span class="pill">🎨 เรียนพิเศษที่โรงเรียน · Special lessons</span><button class="btn btn-w" id="xClose">✕ ปิด</button></div><p class="center" style="font-size:13px">ให้ <b class="en">${esc(k.name)}</b> เรียนอะไรดี · ค่าเรียนครั้งละ 🪙 ${FEE} · ${fin?'วันนี้เรียนแล้ว ฝึกต่อได้ฟรี':'นับวันละ 1 ครั้ง'}<br>เรียนครบ ${CERT} ครั้งได้ใบประกาศ 🏅 · ใบประกาศทำให้ลูกเหมาะกับคณะนั้นมากขึ้น</p>
     <div class="vnans">${Object.keys(COURSE).filter(tutor).map(f=>{ const [ic,en,th]=COURSE[f], n=C[f]||0; return `<button class="btn btn-w" data-c="${f}"><span>${ic} <span class="en">${en}</span><br><small>${th} · ครู${esc(tutor(f).th)} · ${n>=CERT?'🏅 ได้ใบประกาศแล้ว':`${n}/${CERT}`} · ${fin?'ฝึกฟรี':`🪙 ${FEE}`}</small></span></button>`; }).join('')}</div>`);
   $('xClose').onclick=back;
   A.CARD.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ const f=b.dataset.c, [ic,en,th,q]=COURSE[f], T=tutor(f); if(!doneToday('course')&&S().coins<FEE){ A.sfx('no'); return A.toast(`🪙 ค่าเรียน ${FEE} เหรียญ ยังไม่พอ`,2200); } A.sfx('click');
@@ -2628,11 +2637,39 @@ function tripDone(){ const k=home(); if(!k||k.lv>=UNI||doneToday('abroad')) retu
 function takeBack(){ const k=kid(); if(!k||!k.away) return; const Q=ACT.filter(a=>a.ages.includes(k.lv)&&!a.school).flatMap(a=>a.q);
   quiz(Q,'💗 แบบฝึกการเป็นพ่อแม่',right=>{ if(!k.away) return; if(right<2) return cheer('Let\'s try again.','ตอบให้เหมาะสมอย่างน้อย 2 ข้อ',panel);
     k.away=false; k.bond=50; k.bd=A.today(); A.save(); A.moved(); cheer(`Welcome home, ${esc(k.name)}!`,'ได้รับลูกกลับบ้านแล้ว ดูแลให้ดีนะ',panel); }); }
-/* ---- university entrance: a random faculty, weighted by the family's life ---- */
-const ready2exam=()=>{ const k=home(); return !!k&&k.lv===UNI-1&&k.school&&!!(k.gr||{})[k.lv]&&k.pts>=GOALS[k.lv]&&k.bond>=GROW_HEART; };
-function pickFac(){ const k=kid(), sp=married()?F().sp:'', H=S().hearts||{};
-  const w=(window.FAC||[]).map(f=>[f.k,1+(k.lean&&k.lean[f.k]||0)+Object.keys(k.course||{}).reduce((n,c)=>n+(COURSE[c]&&k.course[c]>=CERT&&(COURSE[c][4]||c)===f.k?8:0),0)+(f.k===sp?6:0)+(f.k===S().myFac?6:0)+(H[f.k]||0)/2]);
-  let r=Math.random()*w.reduce((a,x)=>a+x[1],0); for(const [key,v] of w){ r-=v; if(r<=0) return key; } return w[0][0]; }
+/* ---- 🎓 after high school: the faculty that suits the child best. No luck: points from the activities, certificates, our close friends, our partner and our own faculty; the highest total wins ---- */
+const ready2exam=()=>{ const k=home(); return !!k&&k.lv===UNI-1&&!!(k.gr||{})[k.lv]; };
+function facScores(){ const k=kid(), sp=married()?F().sp:'', H=S().hearts||{}, C=k.course||{};
+  return A.shuf((window.FAC||[]).slice()).map(f=>{ const cert=Object.keys(C).filter(c=>COURSE[c]&&C[c]>=CERT&&(COURSE[c][4]||c)===f.k), W=[[(k.lean||{})[f.k]||0,'🎨 กิจกรรมที่พาลูกทำ'],[cert.length*8,`🏅 ใบประกาศ${cert.map(c=>COURSE[c][2]).join(' ')}`],[(H[f.k]||0)/2,`🤝 สนิทกับเพื่อนคณะนี้ (${esc(f.th)})`],[f.k===sp?6:0,'💍 คู่ชีวิตเรียนคณะนี้'],[f.k===S().myFac?6:0,'🎓 คณะเดียวกับเรา']].filter(x=>x[0]>0); return {f,n:W.reduce((a,x)=>a+x[0],0),W:W.sort((a,b)=>b[0]-a[0])}; });
+}
+const pickFac=()=>facScores().reduce((a,x)=>x.n>a.n?x:a);
+/* saved first, then announced on the full screen, so closing the page can't change the result */
+function reveal(){ if(!ready2exam()) return panel(); const k=kid(), R=pickFac(); k.lv=UNI; k.fac=R.f.k; A.save(); A.moved(); announce(R,true); }
+const againFac=()=>{ const k=kid(), R=k&&facScores().find(x=>x.f.k===k.fac); if(R) announce(R); };
+/* 🥁 like an award show: closed curtain, dim light, moving spotlights, a drum roll that gets faster, 3-2-1, one dark silent moment, then curtain, fireworks and the result card */
+function announce(R,fresh){ const k=kid(), f=R.f, all12=A.shuf((window.FAC||[]).slice()), n=esc(k.name); A.closeModal();
+  scene('t_grad_stage',`<div class="rv"><div class="rvrays"></div><canvas class="rvfw"></canvas><div class="rvcast"></div><div class="rvcur l"></div><div class="rvcur r"></div><div class="rvdark"></div><i class="rvsp a"></i><i class="rvsp b"></i><i class="rvsp c"></i><div class="rvtx"></div><button class="btn btn-w rvskip">ข้าม ▶▶</button><div class="rvflash"></div></div>`);
+  const rv=EL.querySelector('.rv'), tx=rv.querySelector('.rvtx'), T=[], live=()=>rv.isConnected, at=(ms,fn)=>T.push(setTimeout(()=>{ if(live()) fn(); },ms)), put=(h,c)=>{ tx.className='rvtx '+(c||''); void tx.offsetWidth; tx.innerHTML=h; };
+  let done=false, t0=Date.now();
+  const roll=()=>{ if(!live()||done) return; const e=Date.now()-t0; if(e>9000) return; if(e>1500&&e<5400){ A.sfx('drum'); T.push(setTimeout(roll,Math.max(65,210-(e-1500)*.05))); } else if(e<=1500) T.push(setTimeout(roll,100)); }; roll();
+  put(`<b><span class="en">${n}</span> เรียนจบ ม.6 แล้ว!</b><span class="en">${n} has finished high school.</span>`,'pop'); A.sfx('boom'); if(S().auto) A.say(`${k.name} has finished high school. And the result is…`);
+  at(1500,()=>{ put(`<b>ผลสอบเข้ามหาวิทยาลัย…</b><span class="en">And the result is…</span><em></em>`,'pop'); let i=0; const em=tx.querySelector('em'), go=()=>{ if(!live()||done||!em.isConnected) return; const x=all12[i++%all12.length]; em.textContent=`${x.ic} ${x.fth}?`; T.push(setTimeout(go,170)); }; go(); });
+  at(4300,()=>{ rv.classList.add('peek'); A.sfx('boom'); }); at(4900,()=>rv.classList.remove('peek'));   // the curtain teases us
+  [3,2,1].forEach((c,i)=>at(5400+i*950,()=>{ put(`<strong>${c}</strong>`,'cnt'); rv.classList.remove('shake'); void rv.offsetWidth; rv.classList.add('shake'); A.sfx('boom'); }));
+  at(8250,()=>{ put(''); rv.classList.add('black'); });
+  at(9000,show);
+  rv.querySelector('.rvskip').onclick=()=>show();
+  function show(){ if(done||!live()) return; done=true; T.forEach(clearTimeout); tx.remove(); rv.querySelector('.rvskip').remove(); rv.classList.remove('black','shake','peek'); rv.classList.add('open'); A.sfx('fanfare');
+    const im=(key,c)=>A.IMG[key]?`<img class="${c}" src="${A.IMG[key]}" alt="">`:'', sp=spouse(); rv.querySelector('.rvcast').innerHTML=`<img class="p1" src="${A.IMG[A.me()]||A.myImg()}" alt="">${sp?im(sp.k,'p2'):''}${im(A.lek(),'d1')}${im('happy','d2')}`;
+    fireworks(rv.querySelector('.rvfw'));
+    const en=`${k.name} got into the Faculty of ${f.fac} at Sirinantha University!`, box=document.createElement('div'); box.className='fcard win';
+    box.innerHTML=`<small>🎉 จบ ม.6 แล้ว! <span class="en">${n}</span> สอบติด</small><img src="${A.IMG[kidKey()]||''}" alt=""><div class="fic">${f.ic}</div><div class="fnm">${esc(f.fth)}</div><div class="funi">มหาวิทยาลัยสิรินันทา</div><div class="en fen">${esc(en)}</div>${R.W.length?`<div class="fwhy"><b>เพราะ</b>${R.W.slice(0,3).map(x=>`<span>${x[1]}</span>`).join('')}</div>`:''}<button class="btn btn-y" id="fcOk">ยินดีด้วย! ▶</button>`;
+    const big=document.createElement('div'); big.className='rvbig'; big.textContent='สอบติด!'; rv.appendChild(big);
+    const hold=document.createElement('div'); hold.className='rvhold'; hold.appendChild(box); rv.appendChild(hold); $('fcOk').onclick=()=>{ A.sfx('click'); off(); panel(); if(fresh) A.addXP(150); };   // the points come last, a level-up must not cover the show
+    if(S().auto) setTimeout(()=>{ if(live()) A.say(en); },2300); } }
+function fireworks(c){ const x=c.getContext('2d'), P=[], C=['#ffd23f','#ff5a5a','#5fe0b0','#5ec2ff','#ff9b3d','#fff3c4']; let last=0, n=0; const fit=()=>{ if(c.width!==c.clientWidth||c.height!==c.clientHeight){ c.width=c.clientWidth; c.height=c.clientHeight; } };
+  const boom=()=>{ const X=c.width*(.08+Math.random()*.84), Y=c.height*(.06+Math.random()*(n<7?.42:.14)), col=C[n%C.length], m=Math.min(c.width,c.height)/300; for(let i=0;i<46;i++){ const a=i/46*6.283, v=(1.4+Math.random()*2.2)*m; P.push({x:X,y:Y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%4?col:'#fff'}); } if(n<8) A.sfx('pop'); n++; };
+  const step=t=>{ if(!c.isConnected) return; fit(); if(t-last>(n<13?300:2200)&&P.length<420){ last=t; boom(); } x.clearRect(0,0,c.width,c.height); for(let i=P.length-1;i>=0;i--){ const p=P[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=.03; p.vx*=.985; p.vy*=.985; p.l-=.013; if(p.l<=0){ P.splice(i,1); continue; } x.globalAlpha=p.l; x.fillStyle=p.c; x.beginPath(); x.arc(p.x,p.y,2.6*p.l+.8,0,6.283); x.fill(); } x.globalAlpha=1; requestAnimationFrame(step); }; requestAnimationFrame(step); }
 const EXAM=[['She ___ to school every day.','เติมคำ','goes','go','going'],['I have lived here ___ 2020.','เติมคำ','since','for','at'],['If it rains, we ___ at home.','เติมคำ','will stay','stayed','staying'],
  ['Which word means "very happy"?','คำไหนแปลว่าดีใจมาก','delighted','exhausted','worried'],['"Could you repeat that, please?" means…','ประโยคนี้หมายถึง','Say it again, please.','Stop talking, please.','Write your name, please.'],
  ['This book is ___ than that one.','เติมคำ','more interesting','most interesting','interestinger'],['Why do you want to study here?','ทำไมอยากเรียนที่นี่','Because I want to learn and help others.','Because here is a Monday.','Yes, I am studying why.']];
@@ -2654,7 +2691,7 @@ function ceremony(l){ const k=kid(), D=GRADE[l], w=award(k.gr[l].s), sp=spouse()
     [k.name,'Thank you for always helping me. I love you!','ขอบคุณที่ช่วยหนูมาตลอด รักนะ']],()=>gradePhoto(l,true)); }
 async function gradePhoto(l,fresh){ const k=kid(), sp=spouse(), g=k&&(k.gr||{})[l], D=GRADE[l]; if(!g||!sp) return panel(); A.closeModal(); const w=award(g.s), W=1200,H=900,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
   scene('t_grad_stage',`<div class="gph"><div class="gfr"></div><div class="row" style="justify-content:center"><button class="btn btn-w" id="gSv" disabled>⬇️ บันทึกรูป</button><button class="btn btn-y" id="gOk">${fresh?'▶ ไปต่อ':'✕ ปิด'}</button></div></div>`);
-  $('gOk').onclick=()=>{ A.sfx('click'); off(); panel(); };
+  $('gOk').onclick=()=>{ A.sfx('click'); off(); fresh&&ready2exam()?reveal():panel(); };
   $('gSv').onclick=()=>{ const a=document.createElement('a'); a.download='graduation.png'; a.href=c.toDataURL('image/png'); a.click(); };
   try{ await document.fonts.load('600 40px Mitr'); }catch(e){}
   const [bg,me,you,ch,d1,d2]=await Promise.all([A.IMG.t_grad_stage,A.IMG[A.me()]||A.myImg(),A.IMG[sp.k],gradeArt(l),A.IMG.happy,A.IMG[A.lek()]].map(load));
@@ -2665,12 +2702,6 @@ async function gradePhoto(l,fresh){ const k=kid(), sp=spouse(), g=k&&(k.gr||{})[
   x.fillStyle='#ffd23f'; x.strokeStyle='#fff'; x.lineWidth=6; x.beginPath(); x.roundRect?x.roundRect(px+pw*.5-230,py+18,460,70,35):x.rect(px+pw*.5-230,py+18,460,70); x.fill(); x.stroke(); x.fillStyle='#5a3000'; x.font='600 38px Mitr, sans-serif'; x.fillText(`${w[0]} ${w[1]}`,px+pw*.5,py+66,430); x.restore();
   x.textAlign='center'; x.fillStyle='#173b33'; x.font='600 40px Fredoka, Mitr, sans-serif'; x.fillText(`${k.name} · ${D.en} Graduation · ${w[2]}`,W/2,H-78,W-80); x.font='500 28px Mitr, sans-serif'; x.fillStyle='#8a4b12'; x.fillText(`จบชั้น${D.th} · ${g.s}/${ASKS} คะแนน · ทุนการศึกษา ${D.pay} เหรียญ · ${new Date(g.d).toLocaleDateString('th-TH')}`,W/2,H-34,W-80);
   const fr=EL&&EL.querySelector('.gfr'); if(fr){ c.setAttribute('role','img'); c.setAttribute('aria-label','รูปจบการศึกษาของลูก'); fr.appendChild(c); $('gSv').disabled=false; if(fresh){ A.sfx('win'); A.confetti(260); } } }
-function exam(){ if(!ready2exam()||doneToday('exam')) return A.toast('วันนี้สอบไปแล้ว พรุ่งนี้ลองใหม่นะ',2600);
-  quiz(EXAM,'📝 สอบเข้ามหาวิทยาลัย',right=>{ if(!ready2exam()||doneToday('exam')) return; const k=kid(); mark('exam');
-    if(right<2){ A.save(); return cheer('Don\'t give up!',`${esc(k.name)} ได้ ${right}/3 · พรุ่งนี้มาสอบใหม่ด้วยกันนะ`,panel); }
-    k.lv=UNI; k.fac=pickFac(); A.save(); A.moved(); A.addXP(150); const f=friend(k.fac);
-    cheer(`${esc(k.name)} passed the entrance exam!`,`🎓 ได้เรียน <b>${f.fth}</b> (${f.fac})<br>เลี้ยงลูกจนเติบโตสำเร็จ ได้ 150 XP`,panel); }); }
-
 const vaxDue=()=>!!home()&&age()<UNI&&!(kid().vax||{})[age()];
 function clinic(){ const k=home(); if(!k||k.lv>=UNI) return; const n=age();
   quiz(VAX,'💉 ตรวจสุขภาพและฉีดวัคซีน',right=>{ if(!home()) return; const first=vaxDue()&&right>=2; if(first){ (k.vax=k.vax||{})[n]=1; A.save(); A.addXP(20); }
@@ -2693,8 +2724,8 @@ Object.assign(window.CQ_IMG,{"sl_mali": "data:image/webp;base64,UklGRu4hAABXRUJQ
 </script>
 <script>
 /* 😴 Sleep: energy (S.en 0-100) drops with everything we do; every full charge pays: 50 coins when really tired, 5-25 for a nap (more for a longer charge).
-   The people in bed are the existing characters with closed eyes (sleepart.js): heads on the pillows, bodies under the painted blanket. */
-(function(){ let A=null, EL=null, timer=0, pics={}; const $=id=>document.getElementById(id), S=()=>A.S;
+   The scene is our own 3D room (bedOn in game.js): the characters lie in the bed that stands there, with closed eyes (sleepart.js). */
+(function(){ let A=null, EL=null, timer=0; const $=id=>document.getElementById(id), S=()=>A.S;
 /* colours of the battery: green = fine, yellow = getting sleepy (sleep pays coins), red = go to bed */
 const tone=v=>v>50?'#2fb457':v>30?'#ffc21a':'#e8412f';
 const NIGHT=10, PAY=50, NAP=5, TIRED=50, LOW=30;
@@ -2702,42 +2733,18 @@ const en=()=>S().en===undefined?100:S().en;
 /* n = tiredness of one activity; warns once when it gets low */
 function drain(n){ const a=en(), b=Math.max(0,a-n); S().en=b; if(a>LOW&&b<=LOW) setTimeout(()=>A.toast(`🥱 <span class="en">I'm tired. I need some sleep.</span><br><small>พลังงานเหลือ ${Math.round(b)}% · กลับบ้านไปกด 😴 นอนพัก ได้ 🪙 ${PAY}</small>`,4200),1800); }
 const TALK=[['Good night. Sweet dreams!','ราตรีสวัสดิ์ ฝันดีนะ'],['I am going to bed early tonight.','คืนนี้จะเข้านอนเร็ว'],['Sleep is good for your health.','การนอนดีต่อสุขภาพ'],['Turn off the light, please.','ช่วยปิดไฟหน่อยนะ'],['I need eight hours of sleep.','ฉันต้องนอนให้ได้แปดชั่วโมง']];
-const load=k=>pics[k]?Promise.resolve(pics[k]):new Promise(r=>{ const s=A.IMG[k]; if(!s) return r(null); const i=new Image(); i.onload=()=>r(pics[k]=i); i.onerror=()=>r(null); i.src=s; });
-/* one sleeping head: d = wanted distance between the eyes, (x,y) = middle of the eyes */
-function head(c,k,x,y,d,tilt){ const i=pics[k], m=(window.CQ_SL||{})[k]; if(!i||!m) return; const z=d/m[4]; c.save(); c.translate(x,y); c.rotate(tilt||0); c.drawImage(i,-m[2]*z,-m[3]*z,m[0]*z,m[1]*z); c.restore(); }
-/* the part of the bed picture that lies over the bodies: everything under the folded sheet */
-function cover(c){ c.beginPath(); c.moveTo(0,250); c.lineTo(176,250); c.quadraticCurveTo(200,224,250,220); c.quadraticCurveTo(400,206,556,220); c.quadraticCurveTo(604,224,630,250); c.lineTo(800,250); c.lineTo(800,520); c.lineTo(0,520); c.closePath(); }
-function mound(c,x,t){ const g=c.createRadialGradient(x-14,318,6,x,336,92); g.addColorStop(0,`rgba(255,255,255,${.34+.05*t})`); g.addColorStop(.55,'rgba(255,240,225,.14)'); g.addColorStop(.8,'rgba(150,70,40,.13)'); g.addColorStop(1,'rgba(150,70,40,0)'); c.save(); c.scale(1,1.02+.012*t); c.fillStyle=g; c.fillRect(x-95,232,190,205); c.restore(); }
-/* bed picture is 800x513; heads = [picture, x] */
-function bed(c,x,y,z,heads,t,small){ const b=pics.prop_bed; if(!b) return; const zx=small?z*.78:z; c.save(); c.translate(x,y); c.scale(zx,z);
-  if(small){ c.beginPath(); [[183,0],[617,0],[617,235],[640,300],[660,380],[684,440],[684,513],[116,513],[116,440],[140,380],[160,300],[183,235]].forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p)); c.closePath(); c.clip(); }   // the child's bed has no bedside tables
-  const pic=()=>c.drawImage(b,0,0); pic();
-  if(small){ c.drawImage(b,216,122,184,106,300,122,200,106); }
-  heads.forEach(([k,hx,tilt],i)=>{ c.save(); c.translate(hx,(small?158:170)+Math.sin(t*1.5+i)*1.2); c.scale(small?z/zx:1,1); head(c,k,0,0,small?68:58,tilt); c.restore(); });
-  c.save(); cover(c); c.clip(); pic(); heads.forEach(([k,hx],i)=>mound(c,hx,Math.sin(t*1.5+i))); c.restore(); c.restore(); }
-function rr(c,x,y,w,h,r,f){ c.fillStyle=f; c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); c.fill(); }
-/* the baby's own crib, 360 wide */
-function crib(c,x,y,z,k,t){ c.save(); c.translate(x,y); c.scale(z,z); rr(c,0,0,360,150,34,'#f3dfc2'); rr(c,14,14,332,150,24,'#8fcbd6'); rr(c,10,120,340,150,16,'#fff6e6');
-  rr(c,70,52,220,104,30,'#dff1ec'); rr(c,78,58,204,92,26,'#fffaf0'); head(c,k,180,112+Math.sin(t*1.7)*1.1,62,.05);
-  c.save(); c.translate(0,Math.sin(t*1.7)*1.4); rr(c,34,160,292,110,30,'#ffb08c'); rr(c,34,156,292,30,14,'#fff6e6'); c.fillStyle='#8fcbd6'; c.fillRect(48,176,264,5); c.restore();
-  for(let i=0;i<9;i++) rr(c,26+i*37,206,12,92,6,'#f3dfc2'); rr(c,4,196,352,20,10,'#ecd2ad'); rr(c,4,288,352,22,10,'#ecd2ad'); [[0,60],[340,60]].forEach(([a,b])=>rr(c,a,b,20,270,10,'#e6c89e')); [[10,54],[350,54]].forEach(([a,b])=>{ c.fillStyle='#ffb08c'; c.beginPath(); c.arc(a,b,13,0,7); c.fill(); }); c.restore(); }
-async function sleep(){ if(EL) return; const from=Math.round(en()), tired=from<=TIRED, pay=tired?PAY:Math.max(NAP,Math.round((100-from)/2)); A.payCoins('sleep',pay,Infinity); S().en=100; A.save(); A.hud();
-  const me='sl_'+A.me(), sp=A.spouse()?'sl_'+A.spouse():'', kid=A.kid()?'sl_'+A.kid():'', baby=A.baby(), [say,th]=TALK[Math.floor(Math.random()*TALK.length)];
-  EL=document.createElement('div'); EL.id='sleepS'; EL.innerHTML=`<div class="wall"><img src="${A.IMG.t_home_bedroom||''}" alt=""></div><canvas role="img" aria-label="นอนหลับบนเตียง"></canvas><div class="dark"></div><div class="zz"><i>Z</i><i>z</i><i>z</i></div>
+function sleep(pick){ if(EL) return; const bed=A.bedOn(pick); if(!bed) return; const from=Math.round(en()), tired=from<=TIRED, pay=tired?PAY:Math.max(NAP,Math.round((100-from)/2)); A.payCoins('sleep',pay,Infinity); S().en=100; A.save(); A.hud();
+  const [say,th]=TALK[Math.floor(Math.random()*TALK.length)];
+  EL=document.createElement('div'); EL.id='sleepS'; EL.innerHTML=`<div class="dark"></div><div class="zz"><i>Z</i><i>z</i><i>z</i></div>
    <div class="sbx"><div class="sen">🔋 <b id="slN">${from}/100</b><span class="bar"><i id="slB" style="width:${from}%"></i></span><b id="slC">⏰ ${NIGHT}</b></div><div id="slT"><span class="en">${say}</span><small>${th}</small></div><button class="btn btn-y" id="slOk" style="visibility:hidden">☀️ ตื่นนอน</button></div>`;
-  document.body.appendChild(EL); A.pause(true); A.clearKeys(); A.sfx('ok'); if(S().auto) A.say(say); const box=EL;
-  await Promise.all(['prop_bed',me,sp,kid].filter(Boolean).map(load)); if(EL!==box) return;
-  const cv=box.querySelector('canvas'), c=cv.getContext('2d'), t0=performance.now();
-  let up=false, wake; const charge=p=>{ const v=Math.round(from+(100-from)*p); $('slN').textContent=v+'/100'; const b=$('slB'); b.style.width=v+'%'; b.style.background=tone(v); };
-  const draw=()=>{ if(!up){ const e=(performance.now()-t0)/1000; if(e>=NIGHT){ up=true; wake(); } else { charge(e/NIGHT); $('slC').textContent=`⏰ ${Math.ceil(NIGHT-e)}`; } }
-    const tall=innerWidth<innerHeight, W=tall?900:kid?1330:900, H=tall?(kid?1070:640):650; if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } const t=(performance.now()-t0)/1000; c.clearRect(0,0,W,H);
-    const shade=(x,y,w)=>{ c.fillStyle='rgba(60,30,20,.25)'; c.beginPath(); c.ellipse(x,y,w,20,0,0,7); c.fill(); };
-    shade(450,565,330); bed(c,20,20,1.075,sp?[[me,310,.05],[sp,490,-.05]]:[[me,310,.05]],t);
-    if(kid){ const x=tall?(baby?290:190):930, y=tall?(baby?660:610):(baby?270:165); if(baby){ shade(x+170,y+318,190); crib(c,x,y,.95,kid,t); } else { const z=.88, bx=x-(tall?20:75); shade(bx+400*z*.78,y+496*z,210); bed(c,bx,y,z,[[kid,400,.04]],t,true); } } };
-  wake=()=>{ if(EL!==box) return; box.classList.add('morning'); charge(1); $('slC').textContent='⚡ เต็มแล้ว'; const w=tired?['Good morning! I feel fresh.','อรุณสวัสดิ์ สดชื่นแล้ว']:['That was a nice nap.','ได้พักสบาย ๆ'];
-    $('slT').innerHTML=`<span class="en">${w[0]}</span><small>${w[1]} · ${tired?'ดูแลสุขภาพดีมาก':'พักสั้น ๆ ก็ดี'} <b>+🪙 ${pay}</b>${tired?'':`<br>ถ้านอนตอนพลังงานเหลือไม่เกิน ${TIRED}% จะได้ 🪙 ${PAY}`}</small>`; $('slT').insertAdjacentHTML('afterbegin','<b class="full">😊 นอนพอแล้ว พลังงานเต็ม 100</b>'); $('slOk').style.visibility=''; A.sfx('coin'); if(tired) A.confetti(70); if(S().auto) A.say(w[0]); };
+  document.body.appendChild(EL); document.body.classList.add('sleeping'); A.pause(true); A.clearKeys(); A.sfx('ok'); if(S().auto) A.say(say);
+  const box=EL, zz=box.querySelector('.zz'), t0=performance.now(); let up=false;
+  const charge=p=>{ const v=Math.round(from+(100-from)*p); $('slN').textContent=v+'/100'; const b=$('slB'); b.style.width=v+'%'; b.style.background=tone(v); };
+  const wake=()=>{ box.classList.add('morning'); charge(1); $('slC').textContent='⚡ เต็มแล้ว'; const w=tired?['Good morning! I feel fresh.','อรุณสวัสดิ์ สดชื่นแล้ว']:['That was a nice nap.','ได้พักสบาย ๆ'];
+    $('slT').innerHTML=`<b class="full">😊 นอนพอแล้ว พลังงานเต็ม 100</b><span class="en">${w[0]}</span><small>${w[1]} · ${tired?'ดูแลสุขภาพดีมาก':'พักสั้น ๆ ก็ดี'} <b>+🪙 ${pay}</b>${tired?'':`<br>ถ้านอนตอนพลังงานเหลือไม่เกิน ${TIRED}% จะได้ 🪙 ${PAY}`}</small>`; $('slOk').style.visibility=''; A.sfx('coin'); if(tired) A.confetti(70); if(S().auto) A.say(w[0]); };
+  const draw=()=>{ const [x,y]=bed.zz(); zz.style.left=x+'px'; zz.style.top=y+'px'; if(up) return; const e=(performance.now()-t0)/1000; if(e>=NIGHT){ up=true; wake(); } else { charge(e/NIGHT); $('slC').textContent=`⏰ ${Math.ceil(NIGHT-e)}`; } };
   timer=setInterval(draw,80); draw();
-  $('slOk').onclick=()=>{ clearInterval(timer); if(EL) EL.remove(); EL=null; A.pause(false); A.sfx('click'); A.hud(); }; }
+  $('slOk').onclick=()=>{ clearInterval(timer); if(EL) EL.remove(); EL=null; document.body.classList.remove('sleeping'); A.bedOff(); A.pause(false); A.sfx('click'); A.hud(); }; }
 window.SLEEP={init(a){ A=a; return {tone,drain,sleep,energy:()=>Math.round(en())}; }};
 })();
 
@@ -3137,12 +3144,17 @@ function tone(f, t0, dur, type='triangle', vol=.25, dest){
   g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(vol,t0+.02); g.gain.exponentialRampToValueAtTime(.001,t0+dur);
   o.connect(g); g.connect(dest||master); o.start(t0); o.stop(t0+dur+.05);
 }
+function noise(t,dur,vol,fq){ const n=Math.ceil(AC.sampleRate*dur), b=AC.createBuffer(1,n,AC.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n)**2; const s=AC.createBufferSource(), f=AC.createBiquadFilter(), g=AC.createGain(); s.buffer=b; f.type='lowpass'; f.frequency.value=fq; g.gain.value=vol*2; s.connect(f); f.connect(g); g.connect(master); s.start(t); }
 function sfx(kind){
   if (!audio() || !S.music) return; const t=AC.currentTime;
   if (kind==='coin'){ tone(988,t,.09,'square',.12); tone(1319,t+.08,.18,'square',.12); }
   if (kind==='ok'){ [523,659,784,1047].forEach((f,i)=>tone(f,t+i*.08,.25,'triangle',.22)); }
   if (kind==='no'){ tone(220,t,.25,'sawtooth',.12); tone(185,t+.18,.3,'sawtooth',.12); }
   if (kind==='click'){ tone(660,t,.06,'sine',.15); }
+  if (kind==='drum') noise(t,.07,.16,900);
+  if (kind==='boom'){ const o=AC.createOscillator(), v=AC.createGain(); o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(48,t+.35); v.gain.setValueAtTime(.7,t); v.gain.exponentialRampToValueAtTime(.001,t+.6); o.connect(v); v.connect(master); o.start(t); o.stop(t+.65); noise(t,.12,.22,500); }
+  if (kind==='pop') noise(t,.35,.1,700);
+  if (kind==='fanfare'){ noise(t,1.1,.16,5000); [[392,0,.16],[392,.17,.1],[392,.29,.1],[523,.41,.45],[659,.88,.2],[784,1.1,1.1]].forEach(([f,d,l])=>[1,1.25,1.5].forEach((m,i)=>tone(f*m,t+d,l+.12,'sawtooth',i?.05:.1))); [1047,1319,1568,2093].forEach((f,i)=>tone(f,t+1.2+i*.09,.6,'triangle',.14)); }
   if (kind==='win'){ [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,t+i*.11,.3,'triangle',.22)); }
 }
 function startMusic(){
@@ -4060,7 +4072,8 @@ function capSprite(n){ const cv=document.createElement('canvas'); cv.width=384; 
 const capDrop=s=>{ if(s){ s.parent&&s.parent.remove(s); s.material.map.dispose(); s.material.dispose(); } };
 let CAP=null, capN=0;
 function capStep(){ const n=capsOf(); if(n!==capN){ capDrop(CAP); CAP=null; capN=n; if(n){ CAP=capSprite(n); scene.add(CAP); } }
-  if(!CAP) return; CAP.visible=mode==='play'&&GM.mode!=='duo'&&!race; CAP.position.set(P.x,AURA.tag?7.1:6,P.z-1); }
+  if(!CAP) return; const inR=mode==='room', sc=inR?roomScene:scene; if(CAP.parent!==sc) sc.add(CAP); if(inR){ const b=BAT.s; CAP.visible=!!(room&&room.player&&!room.bed); if(CAP.visible) b&&b.visible?CAP.position.set(b.position.x,b.position.y+1,b.position.z):CAP.position.set(room.player.position.x,5.3,room.player.position.z); return; }   // at home the caps stand above the battery
+  CAP.visible=mode==='play'&&GM.mode!=='duo'&&!race; CAP.position.set(P.x,AURA.tag?7.1:6,P.z-1); }
 function auraSet(lv){ AURA.lv=lv; [AURA.ring,AURA.tag,AURA.beam].forEach(o=>{ if(o){ scene.remove(o); if(o.material.map) o.material.map.dispose(); o.material.dispose(); if(o.geometry&&!o.isSprite) o.geometry.dispose(); } }); AURA.ring=AURA.tag=AURA.beam=null;
   const r=rankOf(lv), c=r[3]; if(!c) return;
   AURA.ring=new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshBasicMaterial({map:auraTex(c),transparent:true,depthWrite:false})); AURA.ring.rotation.x=-Math.PI/2; AURA.ring.scale.setScalar(4+Math.min(lv,12)*.15); scene.add(AURA.ring);
@@ -5411,7 +5424,7 @@ const roomScene=new THREE.Scene(), roomCam=new THREE.PerspectiveCamera(38,1,.5,2
 function FM(id){ // furniture models (front faces +z)
   const g=new THREE.Group();
   ({
-   bed(){ g.add(box(3.2,.5,5,0xc98a4b,0,.45,0)); g.add(box(3,.4,4.7,0xffffff,0,.9,0)); g.add(box(3.06,.42,3,0xff9fc3,0,.98,.85)); g.add(box(1.8,.35,.9,0xffffff,0,1.28,-1.75)); g.add(box(3.2,2.1,.3,0xc98a4b,0,1.25,-2.42)); g.add(sph(.25,0xffd23f,.9,1.3,-1.6)); },
+   bed(){ g.add(box(3.2,.5,5,0xc98a4b,0,.45,0)); g.add(box(3,.4,4.7,0xffffff,0,.9,0)); g.add(box(3.06,.42,3.05,0xff9fc3,0,.98,.86)); g.add(box(1.8,.35,.9,0xffffff,0,1.28,-1.75)); g.add(box(3.2,2.1,.3,0xc98a4b,0,1.25,-2.42)); g.add(sph(.25,0xffd23f,.9,1.3,-1.6)); },
    desk(){ g.add(box(3,.18,1.5,0xf4d6a0,0,1.55,0)); [[-1.35,-.6],[1.35,-.6],[-1.35,.6],[1.35,.6]].forEach(([x,z])=>g.add(box(.14,1.5,.14,0xc98a4b,x,.75,z))); g.add(box(.9,1,1.3,0xffb3c8,.95,.95,0)); g.add(box(1,.05,.65,0x666666,-.5,1.67,.15)); const sc=box(1,.65,.05,0x333333,-.5,2,-.2); sc.rotation.x=-.2; g.add(sc); g.add(cyl(.12,.12,.25,0xff7a3d,.9,1.77,.3,10)); },
    chair(){ g.add(box(1.1,.15,1.1,0x7fd3ff,0,.95,0)); g.add(box(1.1,1.1,.15,0x7fd3ff,0,1.55,-.5)); g.add(cyl(.08,.08,.9,0x888888,0,.45,0,8)); g.add(cyl(.5,.5,.08,0x888888,0,.05,0,14)); },
    shelf(){ g.add(box(2.6,.15,.9,0xffffff,0,.08,0)); [1.3,2.5,3.7].forEach(y=>g.add(box(2.6,.12,.9,0xffffff,0,y,0))); g.add(box(.12,4,.9,0xffffff,-1.24,2,0)); g.add(box(.12,4,.9,0xffffff,1.24,2,0)); g.add(box(2.6,4,.08,0xf3e6ff,0,2,-.42));
@@ -5502,7 +5515,7 @@ const lawnTex=()=>ctex(1024,1024,(x,w,h)=>{ x.fillStyle='#96d672'; x.fillRect(0,
   x.fillStyle='#e8dcc8'; for(let i=0;i<6;i++){ x.beginPath(); x.ellipse(140+i*30,1000-i*130,70,45,0,0,7); x.fill(); }
   for(let i=0;i<60;i++){ const a=Math.random()*w, b=Math.random()*h; x.fillStyle=['#fff','#ffd23f','#ff9fc3'][i%3]; x.beginPath(); x.arc(a,b,7,0,7); x.fill(); } },'lawn');
 function fenceModel(){ const g=new THREE.Group(); for(let i=0;i<19;i++) g.add(box(.18,1.5,.45,0xffffff,-7.1,.75,-6.6+i*.74)); g.add(box(.12,.18,14,0xffffff,-7.02,1.15,0)); g.add(box(.12,.18,14,0xffffff,-7.02,.5,0)); return g; }
-function setArea(k,talk){ if(!AREAS[k]||inCondo) return; area=k; room.me=null; selectItem(null); refreshRoom(); if(talk){ const a=AREAS[k], en=`This is our ${a.en.toLowerCase()}.`; sfx('click'); toast(`${a.ic} <span class="en">${en}</span><br><small>นี่คือ${a.th}ของเรา · ลากเฟอร์นิเจอร์เพื่อย้ายที่ได้</small>`,2600); if(S.auto) say(en); } }
+function setArea(k,talk){ if(!AREAS[k]||inCondo) return; standUp(); area=k; room.me=null; selectItem(null); refreshRoom(); if(talk){ const a=AREAS[k], en=`This is our ${a.en.toLowerCase()}.`; sfx('click'); toast(`${a.ic} <span class="en">${en}</span><br><small>นี่คือ${a.th}ของเรา · ลากเฟอร์นิเจอร์เพื่อย้ายที่ได้</small>`,2600); if(S.auto) say(en); } }
 function houseDress(){ const h=painted(), a=AREAS[area], out=h&&area==='garden';
   room.wallsI[0].material[4]=h&&has('t_home_'+area)?room.bm:room.wm;
   if(h&&has('t_home_'+area)){ room.bm.map=paintedWall('t_home_'+area); room.bm.needsUpdate=true; }
@@ -5535,7 +5548,7 @@ function buildRoom(){
   const sel=new THREE.Mesh(new THREE.RingGeometry(1.6,1.9,40), new THREE.MeshBasicMaterial({color:0xff5fa2,transparent:true,opacity:.9})); sel.rotation.x=-Math.PI/2; sel.position.y=.08; sel.visible=false; roomScene.add(sel); room.selRing=sel;
 }
 function refreshRoom(){
-  if (!room) return;
+  if (!room) return; standUp();
   room.wm.map=wallTex(curColor('wall',L.WALLS)); room.wm.needsUpdate=true; room.fl.material.map=floorTex(curColor('floor',L.FLOORS)); room.fl.material.needsUpdate=true;
   L.FURN.forEach(f=>{ const want=S.room.own[f.id] && S.room.on[f.id] && here(f.id);
     if (want && !room.items[f.id]){ const o=FM(f.id); room.items[f.id]=o; roomScene.add(o); }
@@ -5564,11 +5577,12 @@ const babyHome=()=>!!room&&!inCondo&&myHouse()&&!!FAM&&!!FAM.kidKey()&&FAM.kidSt
 const spotOK=s=>!!s&&(s.on==='arms'||!!AREAS[s.a]&&s.a!=='condo'&&(s.on==='floor'||s.on==='crib'&&(s.a==='living'||s.a==='bedroom')||s.on==='prop'&&!!PROPLAY[s.a]||!!SOFT[s.on]&&!!S.room.own[s.on]&&!!S.room.on[s.on]&&areaOf(s.on)===s.a));
 const babySpot=()=>{ const s=S.fam.kid.spot; return spotOK(s)?s:{a:'living',on:'crib'}; };
 const babyHere=()=>{ const s=babySpot(); return s.on==='arms'||s.a===area; };
+const LAPSEAT={living:'@sofa',kitchen:'@dining',garden:'@swing'};
 function babyBar(){ const b=$('rBaby'); if(!b) return; const on=babyHome()&&!room.sel; b.classList.toggle('hide',!on); if(!on) return;
   const n=esc(FAM.kidName()), s=babySpot(), lay=PROPLAY[area], bt=(a,t,c)=>`<button class="btn ${c||'btn-w'}" data-b="${a}">${t}</button>`;
-  b.innerHTML=s.on==='arms'?`<small>🤱 อุ้ม <span class="en">${n}</span> อยู่ · แตะพื้นเพื่อเดิน</small><div>${lay&&layOn()?bt('prop',`${lay.ic} วางบน${lay.th}`):''}${room.crib?bt('crib','👶 วางในเปล'):''}${bt('floor','👇 วางตรงนี้')}</div>`
+  b.innerHTML=s.on==='arms'?`<small>🤱 อุ้ม <span class="en">${n}</span> อยู่ · แตะพื้นเพื่อเดิน</small><div>${lay&&layOn()?bt('prop',`${lay.ic} วางบน${lay.th}`):''}${room.crib?bt('crib','👶 วางในเปล'):''}${bt('floor','👇 วางตรงนี้')}${LAPSEAT[area]&&!room.sit?bt('sit','🪑 นั่งอุ้มลูก'):''}</div>`
     :s.a===area?`<div>${bt('arms',`🤱 อุ้ม <span class="en">${n}</span>`,'btn-y')}</div>`:`<div>${bt('find',`👶 <span class="en">${n}</span> อยู่${AREAS[s.a].th} · ไปหาลูก`)}</div>`;
-  b.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{ const k=x.dataset.b; if(!babyHome()) return; if(k==='find') return setArea(babySpot().a,true); if(k==='arms') return babyUp(); babyDown(k==='floor'?{on:k}:k==='prop'?{on:k,x:0,z:PROPLAY[area].z[0]}:{on:k}); }); }
+  b.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{ const k=x.dataset.b; if(!babyHome()) return; if(k==='find') return setArea(babySpot().a,true); if(k==='arms') return babyUp(); if(k==='sit') return sitGo(LAPSEAT[area]); babyDown(k==='floor'?{on:k}:k==='prop'?{on:k,x:0,z:PROPLAY[area].z[0]}:{on:k}); }); }
 function babySay(en,th){ toast(`<span class="en">${en}</span><br><small>${th}</small>`,2400); if(S.auto) say(en.replace(/^[^A-Za-z]+/,'')); }
 function babyUp(){ if(!babyHome()||!babyHere()||babySpot().on==='arms') return; if(!room.kid) return; const m=room.kid.position; walkTo(m.x-1,m.z+.6,()=>{ S.fam.kid.spot={on:'arms'}; save(); sfx('ok'); babyBar(); babySay('🤱 Come here, baby!','มานี่มา · แตะเตียง โซฟา หรือเปลเพื่อวางลูก'); }); }
 function babyDown(s){ if(!babyHome()||babySpot().on!=='arms') return; const a=area, p=room.player.position, pr=layOn(), it=room.items[s.on]&&room.items[s.on].position;
@@ -5577,7 +5591,7 @@ function babyDown(s){ if(!babyHome()||babySpot().on!=='arms') return; const a=ar
   const put=()=>{ if(area!==a||!babyHome()||babySpot().on!=='arms') return; if(s.on==='floor'){ s.x=Math.max(-6,Math.min(6,p.x+Math.cos(roomAz)*1.5+Math.sin(roomAz)*.5)); s.z=Math.max(-6,Math.min(6.2,p.z-Math.sin(roomAz)*1.5+Math.cos(roomAz)*.5)); }
     S.fam.kid.spot={...s,a}; save(); sfx('ok'); babyBar(); const l=PROPLAY[a], w=s.on==='prop'?[l.en,'บน'+l.th]:s.on==='crib'?['in the crib','ในเปล']:s.on==='floor'?['here','ตรงนี้']:SOFT[s.on]?[`on the ${s.on}`,'บน'+L.FURN.find(f=>f.id===s.on).th]:['here','ตรงนี้']; babySay(`👶 Lie down ${w[0]}, sweetie.`,`วางลูก${w[1]}แล้วนะ`); };
   if(go) walkTo(go[0],go[1],put); else put(); }
-function walkTo(x,z,then){ room.go={x:Math.max(-6,Math.min(6,x)),z:Math.max(-5.6,Math.min(6,z)),then,n:0}; }
+function walkTo(x,z,then){ standUp(); room.go={x:Math.max(-6,Math.min(6,x)),z:Math.max(-5.6,Math.min(6,z)),then,n:0}; }
 /* what lies under the finger while we carry the baby */
 function layAt(){ const it=ray.intersectObjects(Object.values(room.items),true).find(h=>SOFT[h.object.userData.fid]); if(it) return {on:it.object.userData.fid};
   if(room.crib&&ray.intersectObject(room.crib,true).length) return {on:'crib'};
@@ -5586,13 +5600,33 @@ const babyV=new THREE.Vector3();
 function babyStep(){ const m=room.kid, u=m.userData, s=babySpot(), arms=s.on==='arms', back=arms&&room.player.userData.view==='_b'; m.visible=babyHere(); if(!m.visible) return;
   m.rotation.y=roomAz; m.children.forEach(c=>{ if(c!==u.card) c.visible=s.on==='floor'; }); m.scale.setScalar(arms?1.32/u.card.userData.h:1);
   const fx=Math.sin(roomAz), fz=Math.cos(roomAz), p=babyV;
-  if(arms){ p.copy(room.player.position); p.x+=fz*.45+fx*.25; p.z+=-fx*.45+fz*.25; p.y+=1.06; if(back){ p.x+=fx*-.75-fz*.1; p.z+=fz*-.75+fx*.1; p.y+=.55; } }   // seen from behind she looks over our shoulder
+  if(arms&&room.player.userData.sit){ const a=room.player.userData.sit.q.r; p.copy(room.player.position); p.x+=Math.sin(a)*.8; p.z+=Math.cos(a)*.8; p.y+=.35; }   // on our lap
+  else if(arms){ p.copy(room.player.position); p.x+=fz*.45+fx*.25; p.z+=-fx*.45+fz*.25; p.y+=1.06; if(back){ p.x+=fx*-.75-fz*.1; p.z+=fz*-.75+fx*.1; p.y+=.55; } }   // seen from behind she looks over our shoulder
   else if(s.on==='prop'&&layOn()){ const o=layOn(), l=PROPLAY[area]; o.updateMatrixWorld(true); p.set(Math.max(-l.x,Math.min(l.x,s.x||0)),o.userData.lie,Math.max(l.z[0],Math.min(l.z[1],s.z||0))); o.localToWorld(p); }
   else if(s.on==='crib'&&room.crib){ p.copy(room.crib.position); p.y=1; }
   else if(room.items[s.on]){ const o=room.items[s.on]; if(!(o.userData.lie>0)){ ray.set(babyV.set(o.position.x,9,o.position.z).clone(),new THREE.Vector3(0,-1,0)); const h=ray.intersectObject(o,true)[0]; o.userData.lie=h?h.point.y+.02:.6; } p.set(o.position.x,o.userData.lie,o.position.z); }
   else p.set(s.x||0,0,s.z||2);
   u.card.rotation.x=TILT; m.position.copy(p); u.card.scale.y=u.sy*(1+Math.sin(T*3)*.03); }
 
+/* 🪑 use the furniture: sit on the sofa, a chair, the beanbag or the swing. The standing picture is folded at the hips and the knees, so our own character really sits on the seat. */
+const BEDID={'@bed':1,bed:1}, HSEAT={'@sofa':{x:[-1.15,1.15,0],y:1.6,z:.45,s:.86}, '@swing':{x:[0],y:1.42,z:-.05,s:.8}, sofa:{x:[-.8,.8],y:1.2,z:.12,s:.78}, chair:{x:[0],y:1.04,z:-.1,s:.8}, beanbag:{x:[0],y:.98,z:-.05,s:.8}},
+  CHAIR={x:[0],y:1.3,z:-.15,s:.78}, SITSAY={'@sofa':["Let's sit on the sofa.",'มานั่งโซฟากัน'],sofa:["Let's sit on the sofa.",'มานั่งโซฟากัน'],'@swing':['I love this swing!','ชอบชิงช้านี้จัง'],beanbag:['This beanbag is so soft.','บีนแบ็กนุ่มมาก'],chair:['I will sit down and study.','นั่งลงอ่านหนังสือกัน']};
+function seatsOf(id){ if(!id||!room) return []; const P=room.props||{}, one=(o,d)=>o&&d?d.x.map(x=>{ const a=o.rotation.y, c=Math.cos(a), n=Math.sin(a); return {x:o.position.x+x*c+d.z*n,z:o.position.z-x*n+d.z*c,y:d.y,r:a,s:d.s}; }):[];
+  if(id==='@dining'||/^@chair/.test(id)){ const L=['@chair1','@chair2','@chair3','@chair4'].filter(k=>P[k]); if(id!=='@dining') L.sort((a,b)=>(b===id)-(a===id)); return L.flatMap(k=>one(P[k],CHAIR)); }
+  return one(id[0]==='@'?P[id]:room.items[id],HSEAT[id]); }
+const SGEO={};
+function sitMesh(k,h){ const [w0,h0]=IMGS[k], key=w0+'x'+h0; const g=SGEO[key]=SGEO[key]||(()=>{ const w=w0/h0/2, R=[[1,.63,-.09],[.385,.03,0],[.35,.045,.035],[.22,.035,.175],[.19,.008,.205],[.16,-.03,.212],[0,-.175,.2]], p=[], uv=[], ix=[]; R.forEach(([v,y,z],i)=>{ p.push(-w,y,z,w,y,z); uv.push(0,v,1,v); if(i) ix.push(i*2-2,i*2,i*2-1,i*2-1,i*2,i*2+1); }); const q=new THREE.BufferGeometry(); q.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); q.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); q.setIndex(ix); q.computeVertexNormals(); return q; })();
+  const m=new THREE.Mesh(g,cardMat(k)); m.scale.setScalar(h); return m; }
+function sitGo(id){ const L=seatsOf(id); if(!L.length) return; selectItem(null); const a=L[0]; walkTo(a.x+Math.sin(a.r)*1.7,a.z+Math.cos(a.r)*1.7,()=>{ const S2=seatsOf(id); if(!S2.length||room.bed) return; const kid=room.kid&&FAM&&FAM.kidStage()!==1?room.kid:null, who=[room.player,room.sp,kid,room.mate].filter(m=>m&&m.userData.sprite).slice(0,S2.length);
+    room.sit=who.map((m,i)=>{ const u=m.userData, q=S2[i], c=u.card; m.children.forEach(x=>{ x.visible=false; }); u.sit={q,h:c.userData.h*q.s,k:''}; m.position.set(q.x,q.y,q.z); return m; }); sitStep(); sitBar(); babyBar(); sfx('ok');
+    const eat=id==='@dining'||/^@chair/.test(id), t=eat?(who.length>1?["Dinner is ready. Let's eat together!",'อาหารเสร็จแล้ว มากินข้าวด้วยกัน']:['It is time to eat.','ได้เวลากินข้าวแล้ว']):SITSAY[id]; if(t){ toast(`🪑 <span class="en">${t[0]}</span><br><small>${t[1]}</small>`,2600); if(S.auto) say(t[0]); } }); }
+/* every seated person faces the way of the seat, turned a little to the camera; from behind we see the back picture */
+function sitStep(){ const wr=a=>Math.atan2(Math.sin(a),Math.cos(a)); room.sit.forEach(m=>{ const u=m.userData, t=u.sit, q=t.q, d=wr(roomAz-q.r), back=Math.abs(d)>1.8&&has(u.base+'_b'), k=back?u.base+'_b':u.base, e=back?wr(d-Math.PI):d, th=roomAz-Math.max(-.3,Math.min(.3,e)), f=wr(q.r-th), sn=Math.sin(f), cs=Math.cos(f), h=t.h, sh=Math.abs(sn)*.22;
+    m.position.set(q.x+Math.sin(q.r)*sh,q.y,q.z+Math.cos(q.r)*sh); m.rotation.y=th;
+    if(t.k!==k){ if(t.m) m.remove(t.m); t.k=k; t.m=sitMesh(k,h); t.m.matrixAutoUpdate=false; m.add(t.m); }
+    t.m.matrix.set(h,0,h*sn,0, 0,h*(1+Math.sin(T*2.2+q.x)*.01),0,0, 0,0,h*cs,0, 0,0,0,1); t.m.matrixWorldNeedsUpdate=true; }); }   // the body looks at us, the legs follow the seat
+function standUp(){ if(!room||!room.sit) return; const L=room.sit; room.sit=null; L.forEach(m=>{ const u=m.userData, q=u.sit.q; if(u.sit.m) m.remove(u.sit.m); u.sit=null; m.children.forEach(x=>{ x.visible=true; }); m.position.set(Math.max(-6,Math.min(6,q.x+Math.sin(q.r)*1.7)),0,Math.max(-5.6,Math.min(6,q.z+Math.cos(q.r)*1.7))); }); const p=room.player.position; room.me=[p.x,p.z]; sitBar(); }
+function sitBar(){ const b=$('rSit'); if(b) b.classList.toggle('hide',!room||!room.sit||!!room.sel); $('roomHud').classList.toggle('sat',!!(room&&room.sit)); }
 function cribModel(){ const g=new THREE.Group(); g.add(box(2.6,.35,1.6,0xfff0f5,0,.8,0)); [-1.3,1.3].forEach(x=>[-.8,.8].forEach(z=>g.add(box(.16,1.9,.16,0xffffff,x,.95,z))));
   [-.8,.8].forEach(z=>{ g.add(box(2.6,.12,.12,0xffffff,0,1.75,z)); for(let i=1;i<7;i++) g.add(box(.08,.8,.08,0xffffff,-1.3+i*.37,1.35,z)); }); g.add(box(.7,.18,1,0xbfe3ff,-.8,1.05,0)); g.add(sph(.2,0xffd23f,.7,1.15,0)); g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; } }); return g; }
 function enterRoom(){
@@ -5617,7 +5651,7 @@ function enterCondo(){
 /* 📷 pictures of a decorated room (ours or a friend's, from battle.js). Our own room is put back before anything else can run, and nothing is saved in between. */
 function drawHome(D){ if(!room) buildRoom(); const keep=[S.room,area,inCondo,roomAz,roomEl,roomZoom,room.me,room.sel], vp=renderer.getViewport(new THREE.Vector4()), out=[], W=Math.min(480,innerWidth), H=Math.round(W*.75), pr=renderer.getPixelRatio();
   try{ guestHome=D.h; S.room=D.R; inCondo=false; room.sel=null; roomAz=D.h?.32:.6947; roomEl=D.h?.5:.6; roomZoom=1;
-    for(const a of D.h?['living','bedroom','kitchen','garden']:['living']){ area=a; refreshRoom(); [room.player,room.mate,room.sp,room.kid,room.crib,...roomDogs].forEach(o=>{ if(o) o.visible=false; }); room.selRing.visible=false; if(BAT.s) BAT.s.visible=false;
+    for(const a of D.h?['living','bedroom','kitchen','garden']:['living']){ area=a; refreshRoom(); [room.player,room.mate,room.sp,room.kid,room.crib,...roomDogs].forEach(o=>{ if(o) o.visible=false; }); room.selRing.visible=false; if(BAT.s) BAT.s.visible=false; if(CAP) CAP.visible=false;
       const c=20.5, ce=Math.cos(roomEl); roomCam.aspect=W/H; roomCam.updateProjectionMatrix(); roomCam.position.set(c*ce*Math.sin(roomAz),c*Math.sin(roomEl),c*ce*Math.cos(roomAz)); roomCam.lookAt(0,1.6,0); room.wallsI.forEach(w=>w.visible=true); if(D.h&&a==='garden') room.wallsI[1].visible=false; if(room.win) room.win.visible=!D.h; if(room.door) room.door.visible=!D.h||a==='living';
       renderer.setViewport(0,0,W,H); renderer.render(roomScene,roomCam); const k=document.createElement('canvas'); k.width=W*pr; k.height=H*pr; k.getContext('2d').drawImage(canvas,0,canvas.height-H*pr,W*pr,H*pr,0,0,W*pr,H*pr);
       const n=AREAS[a]; out.push({src:k.toDataURL('image/jpeg',.85),ic:D.h?n.ic:'🏠',en:D.h?n.en:'Dorm room',th:D.h?n.th:'หอพัก'}); }
@@ -5625,7 +5659,7 @@ function drawHome(D){ if(!room) buildRoom(); const keep=[S.room,area,inCondo,roo
   return out; }
 /* the first pass only loads the pictures, the second one is kept */
 async function roomShots(D){ drawHome(D); await new Promise(r=>setTimeout(r,900)); return drawHome(D); }
-function exitRoom(){
+function exitRoom(){ standUp();
   if (inCondo){ inCondo=false; area='living'; mode='play'; $('roomHud').classList.add('hide'); $('hud').classList.remove('hide'); selectItem(null); P.vx=P.vz=0; hud(); CONDO.open(); return; }
   mode='play'; $('roomHud').classList.add('hide'); $('hud').classList.remove('hide'); selectItem(null);
   if(!myHouse()) dormCam=[roomAz,roomEl,roomZoom]; P.x=HOME.x; P.z=HOME.z+4; P.cool.home=true; P.ry=0; hud();
@@ -5638,8 +5672,9 @@ function batDraw(e){ const c=BAT.x; c.clearRect(0,0,256,96); const rr=(x,y,w,h,r
   c.font='700 42px Fredoka, sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.lineWidth=9; c.lineJoin='round'; c.strokeStyle='#fff'; c.fillStyle='#173b33'; const t=`${e}/100`; c.strokeText(t,119,51); c.fillText(t,119,51); BAT.tx.needsUpdate=true; }
 function batStep(){ if(!REST) return; if(!BAT.s){ const k=document.createElement('canvas'); k.width=256; k.height=96; BAT.x=k.getContext('2d'); BAT.tx=new THREE.CanvasTexture(k); BAT.tx.colorSpace=THREE.SRGBColorSpace; BAT.s=new THREE.Sprite(new THREE.SpriteMaterial({map:BAT.tx,depthTest:false,transparent:true})); BAT.s.renderOrder=13; }
   const s=BAT.s, e=REST.energy(), inR=mode==='room'; if(e!==BAT.e){ BAT.e=e; batDraw(e); } const sc=inR?roomScene:scene; if(s.parent!==sc) sc.add(s);
-  if(inR){ s.visible=!!(room&&room.player); if(!s.visible) return; const p=room.player.position; s.position.set(p.x,p.y+(FAM&&FAM.kidStage()===1&&room.kid&&room.kid.visible&&room.kid.position.y>1.5?5.7:5.1),p.z); }
-  else { s.visible=mode==='play'&&GM.mode!=='duo'&&!race&&!!P.obj&&P.obj.visible; if(!s.visible) return; let y=5.1; if(P.tag&&P.tag.visible) y=7; if(LOVE.hp&&LOVE.hp.visible&&LOVE.hp.parent===P.obj) y=Math.max(y,LOVE.hp.position.y+1.1); if(CAP&&CAP.visible) y=Math.max(y,CAP.position.y+1); s.position.set(P.x,P.obj.position.y+y,P.z);
+  if(inR){ s.visible=!!(room&&room.player&&!room.bed); if(!s.visible) return; const p=room.player.position, st=room.player.userData.sit; s.position.set(p.x,p.y+(st?st.h*.66+.75:FAM&&FAM.kidStage()===1&&room.kid&&room.kid.visible&&room.kid.position.y>1.5?5.7:5.1),p.z); }
+  else { s.visible=mode==='play'&&GM.mode!=='duo'&&!race&&!!P.obj&&P.obj.visible; if(!s.visible) return; let y=5.1; if(P.tag&&P.tag.visible) y=7; if(LOVE.hp&&LOVE.hp.visible&&LOVE.hp.parent===P.obj) y=Math.max(y,LOVE.hp.position.y+1.1); const up=CAP&&CAP.visible||AURA.tag&&AURA.tag.visible; if(up) y=Math.max(y,(CAP&&CAP.visible?CAP.position.y:AURA.tag.position.y)+1.05); s.position.set(P.x,P.obj.position.y+y,P.z-(up?1:0));   // same depth as the caps, so the battery never covers them
+  
     const d=Math.hypot(P.x-BAT.px,P.z-BAT.pz); if(d>1){ BAT.px=P.x; BAT.pz=P.z; if(d<12) REST.drain(d/90); } }   // walking about tires us slowly
   const k=e<=30?1+.08*Math.sin(T*6):1; s.scale.set(2.5*k,.94*k,1); }
 function enShow(){ if(!REST) return; const e=REST.energy(), t=`${e<=30?'🪫':'🔋'} ${e}%`; ['pEn','rEn'].forEach(i=>{ const x=$(i); if(x&&x.textContent!==t) x.textContent=t; }); }
@@ -5655,11 +5690,11 @@ const half2=(o,r)=>{ const u=o.userData, c=Math.abs(Math.cos(r)), n=Math.abs(Mat
 /* push a person or a dog out of the house furniture */
 function stepOut(m){ if(!m||!m.visible) return; const p=m.position; for(const o of Object.values(room.props||{})){ const u=o.userData, a=o.rotation.y, c=Math.cos(a), n=Math.sin(a), dx=p.x-o.position.x, dz=p.z-o.position.z, x=dx*c-dz*n, z=dx*n+dz*c, w=u.w/2+.3, d=u.d/2+.3; if(Math.abs(x)>=w||Math.abs(z)>=d) continue; const ex=w-Math.abs(x), ez=d-Math.abs(z); let nx=x, nz=z; if(ex<ez) nx=(x<0?-1:1)*w; else nz=(z<0?-1:1)*d; let X=o.position.x+nx*c+nz*n, Z=o.position.z-nx*n+nz*c; if(Math.abs(X)>6.7||Math.abs(Z)>6.7){ X=o.position.x+(x*c+d*n); Z=o.position.z+(-x*n+d*c); } p.x=X; p.z=Z; } }
 const fixed=id=>id==='@crib'?room.crib:(room.props||{})[id]||null;
-function fixPut(id,x,z,a){ const o=fixed(id); if(!o) return; if(a===undefined) a=o.rotation.y; const crib=id==='@crib', [hx,hz]=crib?[1.4,1.4]:half2(o,a), mx=Math.max(0,6.95-hx), mz=Math.max(0,6.95-hz); x=Math.max(-mx,Math.min(mx,x)); z=Math.max(-mz,Math.min(mz,z)); o.position.set(x,0,z); o.rotation.y=a; if(crib) (S.room.prop=S.room.prop||{})['crib_'+area]=[x,z,a]; else (S.room.fix=S.room.fix||{})[area+'.'+id.slice(1)]=[x,z,a]; }
+function fixPut(id,x,z,a){ const o=fixed(id); if(!o) return; standUp(); if(a===undefined) a=o.rotation.y; const crib=id==='@crib', [hx,hz]=crib?[1.4,1.4]:half2(o,a), mx=Math.max(0,6.95-hx), mz=Math.max(0,6.95-hz); x=Math.max(-mx,Math.min(mx,x)); z=Math.max(-mz,Math.min(mz,z)); o.position.set(x,0,z); o.rotation.y=a; if(crib) (S.room.prop=S.room.prop||{})['crib_'+area]=[x,z,a]; else (S.room.fix=S.room.fix||{})[area+'.'+id.slice(1)]=[x,z,a]; }
 function selectItem(id){
   if (!room) return; if(id&&id[0]==='@'&&!fixed(id)) id=null; room.sel=id; const hs=id&&id[0]==='@'&&id!=='@crib'&&H3().SET[area].find(q=>'@'+q[0]===id), h=hs?[hs[4],hs[2],hs[3]]:['👶','Crib','เปลลูก'], f=id&&(id[0]==='@'?{ic:h[0],en:h[1],th:h[2],price:0}:L.FURN.find(x=>x.id===id)); ['rStore','rSell'].forEach(i=>$(i).classList.toggle('hide',!!id&&id[0]==='@'));
   $('rAreas').classList.toggle('hide',!myHouse()||inCondo||!!id);
-  $('rEdit').classList.toggle('hide', !id); babyBar(); room.selRing.visible=!!id && !f.wall;
+  $('rEdit').classList.toggle('hide', !id); { const u=$('rUse'), t=id&&(BEDID[id]?'😴 นอน · <span class="en">Sleep</span>':seatsOf(id).length?'🪑 นั่ง · <span class="en">Sit</span>':''); u.classList.toggle('hide',!t); u.innerHTML=t||''; u.dataset.k=id||''; } babyBar(); sitBar(); room.selRing.visible=!!id && !f.wall;
   if (id){ $('rSell').textContent='💰'+half(f.price); $('rName').innerHTML=`${f.ic} <b class="en">${esc(f.en)}</b> · ${f.th}`; if(S.auto) say(f.en); }
 }
 const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), floorPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0), hitP=new THREE.Vector3();
@@ -5693,7 +5728,7 @@ const tapEnd=e=>{ const t=room&&room.tap; if(!t||e.pointerId!==t.id) return; roo
   if(t.up) return babyUp(); if(t.lay) return babyDown(t.lay); roomPointer(e); if(ray.ray.intersectPlane(floorPlane,hitP)&&Math.abs(hitP.x)<7.2&&Math.abs(hitP.z)<7.2) walkTo(hitP.x,hitP.z); };
 const endDrag=e=>{ tapEnd(e); if(room && room.grab){ if(e.pointerId!==room.grab.id) return; room.grab=null; save(); } if(room && room.rot) room.rot=null; if(room && room.drag){ room.drag=false; save(); } };
 canvas.addEventListener('pointerup',endDrag); canvas.addEventListener('pointercancel',endDrag);
-function refreshRoomPos(){ L.FURN.forEach(f=>{ const o=room.items[f.id]; if(o){ const p=S.room.pos[f.id]; o.position.set(p[0],0,p[1]); o.rotation.y=p[2]; } }); }
+function refreshRoomPos(){ standUp(); L.FURN.forEach(f=>{ const o=room.items[f.id]; if(o){ const p=S.room.pos[f.id]; o.position.set(p[0],0,p[1]); o.rotation.y=p[2]; } }); }
 function nudge(dx,dz,rot){ const id=room.sel; if(!id) return; const fx=id[0]==='@'&&fixed(id); if(fx){ fixPut(id,fx.position.x+dx,fx.position.z+dz,rot?(fx.rotation.y+Math.PI/4)%(Math.PI*2):undefined); save(); sfx('click'); return; } const f=L.FURN.find(x=>x.id===id), p=S.room.pos[id];
   if (rot && !f.wall) p[2]=(p[2]+Math.PI/4)%(Math.PI*2);
   if (f.wall){ if(Math.abs(p[2])>.1) p[1]=Math.max(-6,Math.min(6,p[1]+dz+dx)); else p[0]=Math.max(-6,Math.min(6,p[0]+dx+dz)); }
@@ -5708,6 +5743,8 @@ $('rDog').onclick=()=>{ sfx('click'); shop('dog'); };
 $('rFam').onclick=()=>{ sfx('click'); FAM.panel(); };
 $('rMate').onclick=()=>{ const f=mateFace(); if(f) talkFriend({f}); };
 $('rSleep').onclick=()=>{ selectItem(null); REST.sleep(); };
+$('rUse').onclick=()=>{ const id=$('rUse').dataset.k; if(!id) return; sfx('click'); if(BEDID[id]){ selectItem(null); REST.sleep(id); } else sitGo(id); };
+$('rStand').onclick=()=>{ sfx('click'); standUp(); babyBar(); };
 $('rBox').onclick=()=>{ sfx('click'); const st=L.FURN.filter(f=>S.room.own[f.id]);
   gmodal(`<div class="topbar"><span class="pill">📦 กล่องของในห้อง</span><button class="btn btn-w" id="xClose">✕ ปิด</button></div>
    ${st.length?`<div class="shopgrid">${st.map(f=>`<div style="display:flex;flex-direction:column;gap:4px"><button class="si ${S.room.on[f.id]?'own':''}" data-t="${f.id}"><span class="ic2">${f.ic}</span><b class="en">${esc(f.en)}</b><small>${f.th}</small><i>${S.room.on[f.id]?(here(f.id)?'วางอยู่ · กดเพื่อเก็บ':'อยู่'+AREAS[areaOf(f.id)].th+' · กดเพื่อย้ายมาที่นี่'):'กดเพื่อวาง'}</i></button>${sellBtn('furn',f.id)}</div>`).join('')}</div>`:'<div class="fb no center">ยังไม่มีของ ไปซื้อที่ร้านค้าก่อนนะ</div>'}`);
@@ -5715,27 +5752,61 @@ $('rBox').onclick=()=>{ sfx('click'); const st=L.FURN.filter(f=>S.room.own[f.id]
   bindSell(()=>$('rBox').onclick());
   $('xClose').onclick=()=>closeModal(); };
 $('rOut').onclick=()=>{ sfx('click'); exitRoom(); };
-function roomStep(dt){
+/* walls between the camera and the room are not drawn */
+function wallSee(cxp,czp){ if(!room.wallsI) return; const hb=czp<-7.2, hl=cxp<-7.2; room.wallsI[0].visible=!hb; room.wallsI[1].visible=!hl; const h=painted(), out=h&&area==='garden'; room.wallsI[1].visible=!hl&&!out; if(room.win) room.win.visible=!hb&&!h; if(room.door) room.door.visible=!hl&&(!h||area==='living'); if(out) room.fence.visible=!hl;
+  L.FURN.forEach(f=>{ const o=f.wall&&room.items[f.id]; if(o){ const p=S.room.pos[f.id]||f.at; o.visible=!(Math.abs(p[2])>.1?hl:hb); } }); }
+/* 😴 we sleep in our own room, in the bed that stands there (the condo sofa or a mat on the floor when there is no bed).
+   Everything is built in the space of the bed: heads towards -z, feet towards +z, so it follows a bed that was moved or turned.
+   y,z = where the blanket begins, a = how far the head leans back, w = room for the sleepers */
+const BEDS={house:{y:1.62,z:-1.2,a:.9,up:.22,w:4,len:2.9,c:0xff9f7c,see:6}, dorm:{y:1.22,z:-.72,a:1.05,w:3,len:2.7,c:0xff9fc3,see:5}, sofa:{y:1.72,z:-.75,a:1.05,w:1.6,len:2.3,c:0x7fb6de,see:6.4}, mat:{y:.5,z:-.95,a:1.05,w:2.2,len:3,c:0x7fb6de,see:5}};
+function sleepHead(k,H){ const q=(window.CQ_SL||{})[k]; if(!q||!has(k)) return null; const [w,h,ex,ey,d]=q, cut=Math.min(h,ey+d), z=H/(ey+.8*d), g=new THREE.PlaneGeometry(w*z,cut*z), U=g.attributes.uv; g.translate((w/2-ex)*z,cut*z/2,0); for(let i=0;i<U.count;i++) U.setY(i,U.getY(i)>.5?1:1-cut/h); return new THREE.Mesh(g,cardMat(k)); }
+function sleeper(G,k,x,H,B,size){ const m=sleepHead(k,H); if(!m) return; const s=size||1; m.position.set(x,B.y+(B.up||.06),B.z); m.rotation.x=-B.a; G.add(m);
+  const body=sph(1,B.c,x,B.y-.2,B.z+.1+B.len*s/2), fold=sph(1,0xfffaf0,x,B.y+.02,B.z+.16); body.scale.set(1*s,.44*s,B.len*s/2+.2); fold.scale.set(.86*s,.24*s,.34); G.add(body,fold); G.userData.b.push(body); G.userData.h.push(m); }
+function bedOn(pick){ if(!room||mode!=='room'||room.bed) return null; standUp(); if(myHouse()&&!inCondo&&area!=='bedroom') setArea('bedroom'); selectItem(null); room.go=null;
+  const me='sl_'+CH[S.char].img, fam=!inCondo&&myHouse()&&FAM, sp=fam&&FAM.spouseKey(), kk=fam&&FAM.kidKey(), baby=kk&&FAM.kidStage()===1, G=new THREE.Group(); G.userData={b:[],h:[]};
+  const hb=(room.props||{})['@bed'], ib=room.items.bed, so=inCondo&&(room.props||{})['@sofa'], solo=pick==='bed'&&!!hb&&!!ib, o=solo?ib:hb||ib||so, kind=solo?'dorm':hb?'house':ib?'dorm':so?'sofa':'mat', B=BEDS[kind]; let r=o?o.rotation.y:0;
+  if(o) G.position.copy(o.position); else { let best=-1; for(const z of [1,2.5,0]) for(const x of [0,2,-2,4,-4]){ const d=Math.min(5,...Object.entries(room.items).filter(([id])=>!L.FURN.find(f=>f.id===id).wall).map(([,q])=>Math.hypot(q.position.x-x,(q.position.z-z)*.7))); if(d>best+.3){ best=d; G.position.set(x,0,z); } } }
+  if(kind==='sofa'){ G.position.x+=Math.sin(r)*.62; G.position.z+=Math.cos(r)*.62; }
+  G.rotation.y=r+(kind==='sofa'?Math.PI/2:0);
+  if(kind==='mat') G.add(box(2.6,.32,5,0xfff1de,0,.2,0)); if(kind==='mat'||kind==='sofa'){ G.add(box(1.5,.26,.95,0xffffff,0,B.y-.1,B.z-.62)); G.add(box(1.75,.14,B.len+.2,B.c,0,B.y-.06,B.z+B.len/2+.15)); }
+  const own=hb&&ib&&kk&&!baby&&!solo, kid=kk&&!baby&&!own&&!solo, n=solo?1:1+(sp?1:0)+(kid?1:0), H=n>2?1.12:1.3;
+  if(n===1) sleeper(G,me,kind==='house'?-.92:0,H,B); else if(!kid){ sleeper(G,me,-.95,H,B); sleeper(G,'sl_'+sp,.95,H,B); } else if(!sp){ sleeper(G,me,-.95,H,B); sleeper(G,'sl_'+kk,.85,.95,B,.75); } else { sleeper(G,me,-1.32,H,B,.84); sleeper(G,'sl_'+kk,0,.86,B,.6); sleeper(G,'sl_'+sp,1.32,H,B,.84); }
+  let C=null; if(baby&&room.crib&&!solo){ C=new THREE.Group(); C.userData={b:[],h:[]}; C.position.copy(room.crib.position); C.rotation.y=room.crib.rotation.y+Math.PI/2; sleeper(C,'sl_'+kk,0,.72,{y:1.16,z:-.52,a:1,len:1.6,c:0xffc9d8},.72); }
+  if(solo&&sp){ C=new THREE.Group(); C.userData={b:[],h:[]}; C.position.copy(hb.position); C.rotation.y=hb.rotation.y; sleeper(C,'sl_'+sp,.92,1.3,BEDS.house); if(kk&&!baby) sleeper(C,'sl_'+kk,-.85,.95,BEDS.house,.75); }   // we took the second bed
+  if(own){ C=new THREE.Group(); C.userData={b:[],h:[]}; C.position.copy(ib.position); C.rotation.y=ib.rotation.y; sleeper(C,'sl_'+kk,0,1.1,BEDS.dorm,.8); }   // a second bed in the bedroom belongs to the child
+  G.updateMatrixWorld(true); roomScene.add(G); if(C) roomScene.add(C);
+  const at=(x,z)=>G.localToWorld(new THREE.Vector3(x,0,z)), side=B.w/2+1.3, used=[...Object.values(room.items).map(q=>q.position),...(room.crib?[room.crib.position]:[]),...(C?[C.position]:[])];
+  const free=p=>Math.abs(p.x)<6.2&&Math.abs(p.z)<6.2&&used.every(q=>Math.hypot(q.x-p.x,q.z-p.z)>2.6)&&Object.values(room.props||{}).every(q=>Math.hypot(q.position.x-p.x,q.position.z-p.z)>1.6);
+  roomDogs.forEach(d=>{ const p=[[-side,1.6],[side,1.6],[-1.3,4],[1.3,4],[-side-1.5,3.4],[side+1.5,3.4]].map(q=>at(...q)).find(free); d.userData.nap=!!p; if(p){ used.push(p); d.position.set(p.x,0,p.z); } });   // the dogs keep watch beside the bed when there is room
+  room.bed={G,C,B,r,t:0,side:at(-side,1)}; return {zz:()=>{ const v=(G.userData.h[0]||G).getWorldPosition(new THREE.Vector3()); v.y+=1.9; v.project(roomCam); return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight-46]; }}; }
+function bedOff(){ const b=room&&room.bed; if(!b) return; room.bed=null; roomDogs.forEach(d=>{ d.visible=true; }); [b.G,b.C].forEach(g=>{ if(!g) return; roomScene.remove(g); g.traverse(m=>{ if(m.geometry) m.geometry.dispose(); }); }); room.me=[Math.max(-6,Math.min(6,b.side.x)),Math.max(-5.6,Math.min(6,b.side.z))]; refreshRoom(); }
+function bedStep(dt){ const b=room.bed, w=innerWidth, h=innerHeight, as=w/h, low=as>1&&h<=560; b.t+=dt; [room.player,room.mate,room.sp,room.kid,room.selRing].forEach(o=>{ if(o) o.visible=false; });
+  [b.G,b.C].forEach(g=>g&&g.userData.b.forEach((m,i)=>{ const u=m.userData; u.y=u.y||m.scale.y; m.scale.y=u.y*(1+.09*Math.sin(b.t*1.7+i*.8)); }));
+  const p=b.G.position, q=b.C&&b.C.position, gap=q?Math.hypot(q.x-p.x,q.z-p.z):0, az=b.r+.22, el=.95, ce=Math.cos(el), see=b.B.see+gap*.75, D=Math.max(low?16:16.5+gap*.55,see/(.689*as*(low?.62:1))), tx=q?(p.x+q.x)/2:p.x, tz=q?(p.z+q.z)/2:p.z, cx=tx+D*ce*Math.sin(az), cz=tz+D*ce*Math.cos(az);
+  roomCam.aspect=as; roomCam.updateProjectionMatrix(); roomCam.position.set(cx,1+D*Math.sin(el),cz); roomCam.lookAt(tx,1,tz); if(low) roomCam.translateX(D*.689*as*.18); else roomCam.translateY(-D*.07); wallSee(cx,cz);
+  roomDogs.forEach(d=>{ d.visible=d.userData.nap; dogWalk(d,d.position.x,d.position.z,dt*.5,0); if(d.userData.sprite) d.rotation.y=az; }); renderer.render(roomScene,roomCam); }
+function roomStep(dt){ if(room.bed) return bedStep(dt);
   const w=innerWidth,h=innerHeight, k=w<h?1.55:1; roomCam.aspect=w/h; roomCam.updateProjectionMatrix();
-  const D=24.02*k*roomZoom, ce=Math.cos(roomEl), cxp=D*ce*Math.sin(roomAz), czp=D*ce*Math.cos(roomAz); roomCam.position.set(cxp,D*Math.sin(roomEl),czp); roomCam.lookAt(0,1.2,.5);
-  if(room.wallsI){ const hb=czp<-7.2, hl=cxp<-7.2; room.wallsI[0].visible=!hb; room.wallsI[1].visible=!hl; const h=painted(), out=h&&area==='garden'; room.wallsI[1].visible=!hl&&!out; if(room.win) room.win.visible=!hb&&!h; if(room.door) room.door.visible=!hl&&(!h||area==='living'); if(out) room.fence.visible=!hl;
-    L.FURN.forEach(f=>{ const o=f.wall&&room.items[f.id]; if(o){ const p=S.room.pos[f.id]||f.at; o.visible=!(Math.abs(p[2])>.1?hl:hb); } }); }
+  const nr=room.near=room.near||{f:0,x:0,z:0}; nr.f+=((room.sit?1:0)-nr.f)*Math.min(1,dt*3); if(room.sit){ nr.x=nr.z=0; room.sit.forEach(m=>{ nr.x+=m.position.x/room.sit.length; nr.z+=m.position.z/room.sit.length; }); }   // the camera comes closer while we sit
+  const f=nr.f<.002?0:nr.f, D=24.02*k*roomZoom*(1-.38*f), ce=Math.cos(roomEl), tx=nr.x*f, tz=.5+(nr.z-.5)*f, cxp=tx+D*ce*Math.sin(roomAz), czp=tz*f+D*ce*Math.cos(roomAz); roomCam.position.set(cxp,D*Math.sin(roomEl),czp); roomCam.lookAt(tx,1.2+f*.6,tz);
+  wallSee(cxp,czp);
   /* people and dogs walk round the furniture of the house */
-  [room.player,room.mate,room.sp,...roomDogs,FAM&&FAM.kidStage()!==1?room.kid:null].forEach(stepOut);
+  [room.player,room.mate,room.sp,...roomDogs,FAM&&FAM.kidStage()!==1?room.kid:null].forEach(o=>{ if(o&&!o.userData.sit) stepOut(o); });
   [room.player,room.mate,...roomDogs].forEach(o=>{ if(o && o.userData.sprite) o.rotation.y=roomAz; });
-  if (room.mate){ const m=room.mate, u=m.userData; if(T>u.next){ u.next=T+4+Math.random()*5; u.t=[-4.5+Math.random()*7, -3+Math.random()*5]; }
+  if (room.mate&&!room.mate.userData.sit){ const m=room.mate, u=m.userData; if(T>u.next){ u.next=T+4+Math.random()*5; u.t=[-4.5+Math.random()*7, -3+Math.random()*5]; }
     const dx=u.t[0]-m.position.x, dz=u.t[1]-m.position.z, d=Math.hypot(dx,dz); if(d>.1){ m.position.x+=dx/d*dt*1.4; m.position.z+=dz/d*dt*1.4; m.position.y=Math.abs(Math.sin(T*8))*.08; } else m.position.y=0; }
-  if(room.player){ const p=room.player.position, g=room.go; if(room.player.userData.sprite) dogWalk(room.player,g?g.x:p.x,g?g.z:p.z,dt*.8,1); else if(g){ p.x=g.x; p.z=g.z; } room.me=[p.x,p.z]; if(g){ const d=Math.hypot(g.x-p.x,g.z-p.z); if(d<(g.d||99)-.05){ g.d=d; g.s=0; } else g.s=(g.s||0)+dt; }   /* furniture in the way: near enough after a short push */
+  if(room.player){ const p=room.player.position, g=room.go; if(room.player.userData.sit); else if(room.player.userData.sprite) dogWalk(room.player,g?g.x:p.x,g?g.z:p.z,dt*.8,1); else if(g){ p.x=g.x; p.z=g.z; } room.me=[p.x,p.z]; if(g){ const d=Math.hypot(g.x-p.x,g.z-p.z); if(d<(g.d||99)-.05){ g.d=d; g.s=0; } else g.s=(g.s||0)+dt; }   /* furniture in the way: near enough after a short push */
     if(g&&(Math.hypot(g.x-p.x,g.z-p.z)<1.25||g.s>.7||(g.n+=dt)>6)){ room.go=null; if(g.then) g.then(); } }
-  if(room.kid&&room.kid.userData.sprite){ if(FAM.kidStage()===1) babyStep(); else { const p=room.player.position, c=Math.cos(roomAz), n=Math.sin(roomAz); room.kid.rotation.y=roomAz; if(room.sp){ const q=room.sp.position, r=(q.x-p.x)*c-(q.z-p.z)*n, sd=room.side||-1; if(r*sd>0&&Math.abs(r)<4) room.side=-sd; }   // stands on the free side, not behind the other parent
+  if(room.kid&&room.kid.userData.sprite){ if(FAM.kidStage()===1) babyStep(); else if(!room.kid.userData.sit){ const p=room.player.position, c=Math.cos(roomAz), n=Math.sin(roomAz); room.kid.rotation.y=roomAz; if(room.sp){ const q=room.sp.position, r=(q.x-p.x)*c-(q.z-p.z)*n, sd=room.side||-1; if(r*sd>0&&Math.abs(r)<4) room.side=-sd; }   // stands on the free side, not behind the other parent
     const sd=(room.side||-1)*1.9; dogWalk(room.kid,p.x+c*sd+n*.6,p.z-n*sd+c*.6,dt*.7,5); } }
-  [room.sp].forEach(m=>{ if(!m) return; m.rotation.y=roomAz; const u=m.userData;
+  [room.sp].forEach(m=>{ if(!m||m.userData.sit) return; m.rotation.y=roomAz; const u=m.userData;
     if(T>u.next){ u.next=T+4+Math.random()*5; u.t=[-4+Math.random()*7, painted()? Math.random()*4 : -3+Math.random()*5]; }
     const dx=u.t[0]-m.position.x, dz=u.t[1]-m.position.z, d=Math.hypot(dx,dz); if(d>.1){ m.position.x+=dx/d*dt*1.3; m.position.z+=dz/d*dt*1.3; m.position.y=Math.abs(Math.sin(T*8))*.08; } else m.position.y=0; });
   if (room.player && !room.player.userData.sprite){ const p=room.player.userData.P; p.armR.rotation.z=.4+Math.max(0,Math.sin(T*2))*.8; room.player.position.y=Math.abs(Math.sin(T*2))*.05; }
   roomDogs.forEach((d,i)=>{ const u=d.userData; if(T>u.next){ u.next=T+3+Math.random()*4; const bed=room.items.dogbed && S.room.pos.dogbed; u.t = (bed && i===1 && Math.random()<.5) ? [bed[0],bed[1]] : [-4+Math.random()*9, -1+Math.random()*6]; }
     dogWalk(d,u.t[0],u.t[1],dt*.5,i*2); });
   if (room.sel && (room.items[room.sel]||fixed(room.sel))){ const o=room.items[room.sel]||fixed(room.sel); room.selRing.position.x=o.position.x; room.selRing.position.z=o.position.z; room.selRing.material.opacity=.6+Math.sin(T*6)*.3; }
+  if(room.sit) sitStep();
   roomHud();
   renderer.render(roomScene, roomCam);
 }
@@ -5767,7 +5838,7 @@ const initWork=()=>{ WORK=window.CITYWORK.init({today,myName,heart:k=>Math.min(1
 initWork();
 LOVEM=window.LOVEMETER.init({lv:()=>lvOf(S.xp),S,IMG,CARD,esc,save,say,sfx,toast,hud,confetti,addXP,gmodal,closeModal,today,shuf,speakBox,GIFTS:L.GIFTS,shop,moved:()=>{ homeSign(); if(room) refreshRoom(); hud(); }});
 HB=window.BATTLE.init({pieces:()=>H3().SET,S,L,NET,AREAS,CARD,esc,say,sfx,toast,hud,confetti,addXP,payCoins,gmodal,closeModal,myImg,myName,chImg,netSend,myHouse,areaOf,shots:roomShots,card:(...a)=>FR.card(...a),netOn:()=>!!(NET.code&&!NET.stop&&NET.free),modalOpen:()=>U0.open||!!document.getElementById('gradu')||!!document.getElementById('sleepS')});
-REST=window.SLEEP.init({S,IMG,save,say,sfx,toast,hud,confetti,payCoins,me:()=>CH[S.char].img,spouse:()=>myHouse()&&!inCondo&&FAM?FAM.spouseKey():'',kid:()=>myHouse()&&!inCondo&&FAM?FAM.kidKey():'',baby:()=>FAM.kidStage()===1,
+REST=window.SLEEP.init({S,IMG,save,say,sfx,toast,hud,confetti,payCoins,bedOn,bedOff,
   pause:on=>{ paused=on; }, clearKeys:()=>{ for(const k in keys) keys[k]=false; }});
 FAM=window.FAMILY.init({love:()=>LOVEM.panel(),S,IMG,CARD,esc,save,say,sfx,toast,hud,confetti,addXP,gmodal,closeModal,myImg,myName,vnOn,vnSpeak,shuf,today,me:()=>CH[S.char].img, lek:()=>has('lek')?'lek':(L.PETS.find(p=>p.id!=='happy')||{}).id,
   pause:on=>{ paused=on; }, clearKeys:()=>{ for(const k in keys) keys[k]=false; }, moved:()=>{ homeSign(); if(room) refreshRoom(); hud(); }, goHome:()=>{ if(mode==='room'){ refreshRoom(); roomHud(); } else if(mode==='play'&&!inside) enterRoom(); }});
@@ -5797,7 +5868,7 @@ window.PARK.init({S,IMG,CARD,esc,save,say,sfx,toast,hud,confetti,addXP,payCoins,
   busy:()=>!!race||mode!=='play'||U0.open||!!inside||!!document.getElementById('gradu'),
   speakBox, setInside:on=>{ if(on){ inside={id:'park'}; mode='inside'; } else if(inside&&inside.id==='park'){ inside=null; mode='play'; P.vx=P.vz=0; hud(); } }});
 hud();
-window.__cq = {HI, hiPoll, POP, CT, CONDO:()=>CONDO, gate, waitOn, HB:()=>HB, roomShots, FAM:()=>FAM, CR, ST, TR, FR, wear, accCode, cam, levelUpShow, sellItem, sellList, startMission, startFinal, easyQ, jobMenu, addXP, NET, netEnter, partnerTaken, friendsList, VIS, visApply, netGoFree, netApply, netChatIn, netChatSend, netCall, netMenu, netLobby, bank, quiz, WBOX, summary, S, P, walkers, DOORS, goInside, leaveInside, get nearDoor(){return nearDoor;}, pickChar, get camYaw(){return camYaw;}, racers, missions, openMission, scene, GM, US, U0, enterRoom, exitRoom, shop, giveGift, startPlay, dogs, get race(){return race;}, get room(){return room;}, tick:(n=1,dt=1/30)=>{ for(let i=0;i<n;i++) step(dt); }, get mode(){return mode;}, set mode(v){mode=v;}, colliders};
+window.__cq = {pick:selectItem, HI, hiPoll, POP, CT, CONDO:()=>CONDO, gate, waitOn, HB:()=>HB, roomShots, FAM:()=>FAM, CR, ST, TR, FR, wear, accCode, cam, levelUpShow, sellItem, sellList, startMission, startFinal, easyQ, jobMenu, addXP, NET, netEnter, partnerTaken, friendsList, VIS, visApply, netGoFree, netApply, netChatIn, netChatSend, netCall, netMenu, netLobby, bank, quiz, WBOX, summary, S, P, walkers, DOORS, goInside, leaveInside, get nearDoor(){return nearDoor;}, pickChar, get camYaw(){return camYaw;}, racers, missions, openMission, scene, GM, US, U0, enterRoom, exitRoom, shop, giveGift, startPlay, dogs, get race(){return race;}, get room(){return room;}, tick:(n=1,dt=1/30)=>{ for(let i=0;i<n;i++) step(dt); }, get mode(){return mode;}, set mode(v){mode=v;}, colliders};
 
 </script>
 </body>
