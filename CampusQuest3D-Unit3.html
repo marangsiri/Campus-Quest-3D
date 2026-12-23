@@ -6,7 +6,7 @@
 <title>Campus Quest 3D • Unit 3 Sirinantha University</title>
 <script>
 /* same link, always the newest game: if the browser kept an old copy, load the new one before play starts */
-window.CQ_BUILD='23/12/2026 07:27';
+window.CQ_BUILD='23/12/2026 11:49';
 (function(){ if(!/^http/.test(location.protocol)) return; var busy=false;
   function check(){ var sp=document.getElementById('splash'); if(busy||(sp&&sp.classList.contains('hide'))) return; busy=true;
     fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){ busy=false; var lm=r.ok&&r.headers.get('last-modified'); if(!lm) return;
@@ -4002,27 +4002,51 @@ const netNow=()=>Date.now()+NET.off;
 async function netCall(a,p){
   if(!SHEETS_URL) return {ok:false,error:'nourl'};
   const q=new URLSearchParams(Object.assign({action:'room_'+a,id:NET.id},p||{})); const t0=Date.now();
-  try{ const j=await (await fetch(SHEETS_URL+'?'+q)).json(); if(j&&j.now) NET.off=j.now-(t0+Date.now())/2; if(!j) return {ok:false,error:'net'}; if(a!=='leave'&&j.ok&&!j.room) return {ok:false,error:'old'}; return j; }catch(e){ return {ok:false,error:'net'}; }
+  try{ const j=await (await fetch(SHEETS_URL+'?'+q)).json(); if(j&&j.now) NET.off=j.now-(t0+Date.now())/2; if(!j) return {ok:false,error:'net'}; if(a!=='leave'&&a!=='list'&&j.ok&&!j.room) return {ok:false,error:'old'}; return j; }catch(e){ return {ok:false,error:'net'}; }
 }
 const NET_ERR={nourl:'เกมยังไม่ได้เชื่อม Google Sheets',net:'เชื่อมต่ออินเทอร์เน็ตไม่ได้ ลองใหม่อีกครั้ง',noroom:'ไม่พบห้องรหัสนี้ ตรวจรหัสอีกครั้งนะ',full:`ห้องเต็มแล้ว (สูงสุด ${NET_MAX} คน)`,started:'ห้องนี้เริ่มแข่งไปแล้ว รอรอบหน้านะ',alone:'ต้องมีผู้เล่นอย่างน้อย 2 คนจึงเริ่มได้',notin:'คุณไม่ได้อยู่ในห้องนี้แล้ว',host:'เฉพาะเจ้าของห้องที่กดเริ่มได้',old:'ระบบห้องออนไลน์ยังไม่เปิดใช้ ให้ครูกด Deploy สคริปต์ Google เวอร์ชันใหม่ก่อน (Deploy → Manage deployments → New version)'};
 function netMenu(inGame){
-  NET.inGame=inGame; const ch=CH[S.char];
+  NET.inGame=inGame; const ch=CH[S.char], inRoom=!!(NET.code&&!NET.stop), back=lastRooms().find(c=>!inRoom||c!==NET.code), cls=String(student().room||'');
   gmodal(`<div class="topbar"><span class="pill">👫 เล่นกับเพื่อน · Play online</span><button class="btn btn-w" id="xClose">✕ กลับ</button></div>
    <div class="center"><img src="${myImg()}" style="height:90px;object-fit:contain"><div><b class="en">${esc(myName())}</b> · ${esc(ch.name)}</div></div>
-   <div class="center" style="margin:10px 0"><button class="btn btn-y" id="xNew">➕ สร้างห้องใหม่</button></div>
+   ${inRoom?`<div class="center fb ok">ตอนนี้อยู่ห้อง <b>${esc(NET.code)}</b></div>`:''}
+   <div class="center" style="margin:10px 0">${back?`<button class="btn btn-o" id="xBack">↩ กลับห้องเดิม (${esc(back)})</button> `:''}<button class="btn btn-y" id="xNew">➕ สร้างห้องใหม่</button></div>
+   <div class="center" style="font-size:15px;font-weight:700" id="xCount">ห้องที่เปิดอยู่</div>
+   <div class="vlist" id="xList"><div class="center">⏳ กำลังดูรายชื่อห้อง…</div></div>
+   <div class="center" style="margin:4px 0"><button class="chip" id="xRef">🔄 โหลดใหม่</button></div>
    <div class="center" style="font-size:14px;margin:6px 0">หรือใส่รหัสห้องจากเพื่อน</div>
    <div class="center"><input id="xCode" class="inp" maxlength="4" placeholder="รหัส" style="width:170px;text-align:center;font-size:26px;letter-spacing:6px;text-transform:uppercase"> <button class="btn btn-o" id="xJoin">🚪 เข้าห้อง</button></div>
    <div id="xMsg" class="center fb no hide" style="margin-top:10px"></div>`);
   const msg=t=>{ const m=$('xMsg'); m.textContent=t; m.classList.toggle('hide',!t); };
-  $('xClose').onclick=()=>pickMode(inGame);
-  $('xNew').onclick=async()=>{ msg(''); $('xNew').disabled=true; const j=await netCall('create',{name:myName(),ci:S.char,target:GM.target||5}); $('xNew').disabled=false;
-    if(!j.ok) return msg(NET_ERR[j.error]||('เกิดข้อผิดพลาด: '+(j.error||''))); netEnter(j,true); };
+  $('xClose').onclick=()=>{ NET.menuTok++; if(inRoom) closeModal(); else pickMode(inGame); };
+  const fail=j=>msg(NET_ERR[j.error]||('เกิดข้อผิดพลาด: '+(j.error||'')));
+  // one request at a time, and ignore an answer that arrives after the menu was closed
+  let busy=false; const tok=NET.menuTok=(NET.menuTok||0)+1, mark=$('xNew'), lock=on=>{ busy=on; CARD.querySelectorAll('#xNew,#xBack,#xJoin,[data-r]').forEach(b=>b.disabled=on||b.dataset.full==='1'); };
+  const enter=async(code,isBack)=>{ if(busy) return; msg(''); if(inRoom&&code===NET.code) return closeModal(); lock(true); await NET.leaving;
+    const j=await netCall('join',{code,name:myName(),ci:S.char}); const here=tok===NET.menuTok&&mark===$('xNew');
+    if(!here){ if(j.ok&&code!==NET.code) netCall('leave',{code}); return; } lock(false);
+    if(!j.ok){ if(isBack&&j.error==='noroom'){ forgetRoom(code); $('xBack').remove(); return msg('ห้องเดิมปิดไปแล้ว'); } fail(j); return load(); }
+    netEnter(j,j.room.host===NET.id); };
+  $('xNew').onclick=async()=>{ if(busy) return; msg(''); lock(true); const j=await netCall('create',{name:myName(),ci:S.char,target:GM.target||5,cls}); const here=tok===NET.menuTok&&mark===$('xNew');
+    if(!here){ if(j.ok) netCall('leave',{code:j.room.code}); return; } lock(false); if(!j.ok) return fail(j); netEnter(j,true); };
+  if(back) $('xBack').onclick=()=>enter(back,true);
+  const load=async()=>{ const box=$('xList'); if(!box) return; if(!cls){ box.innerHTML='<div class="center" style="font-size:13px">กรอกชั้นที่หน้าแรกก่อน จึงจะเห็นห้องของชั้นเรา</div>'; return; }
+    const j=await netCall('list',{cls}); if(mark!==$('xNew')) return;
+    if(!j.ok||!j.list){ box.innerHTML=`<div class="center" style="font-size:13px">${j.error==='net'?NET_ERR.net:'ยังดูรายชื่อห้องไม่ได้ ใช้รหัสห้องไปก่อนนะ'}</div>`; return; }
+    $('xCount').textContent=`ห้องที่เปิดอยู่ของชั้นเรา: ${j.list.length} ห้อง`;
+    box.innerHTML=j.list.length?j.list.map(r=>{ const mine=inRoom&&r.code===NET.code, full=!mine&&r.n>=r.max, no=mine||full||r.racing;
+      return `<div class="vi" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b class="en">${esc(r.code)}</b> · ${esc(r.host)}<div class="d">👥 ${r.n}/${r.max}${r.racing?' · 🏁 กำลังแข่ง':''}</div></div><button class="btn btn-y" data-r="${esc(r.code)}" data-full="${no?1:0}" ${no?'disabled style="opacity:.5"':''}>${mine?'อยู่ห้องนี้':full?'เต็ม':r.racing?'รอก่อน':'เข้า'}</button></div>`; }).join('')
+      :'<div class="center" style="font-size:13px">ยังไม่มีห้องเปิด สร้างห้องใหม่ได้เลย</div>';
+    box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>enter(b.dataset.r)); if(busy) lock(true); };
+  $('xRef').onclick=load; load();
   $('xJoin').onclick=async()=>{ msg(''); const code=($('xCode').value||'').toUpperCase().replace(/[^A-Z0-9]/g,''); if(code.length!==4) return msg('ใส่รหัส 4 ตัวให้ครบนะ');
-    $('xJoin').disabled=true; const j=await netCall('join',{code,name:myName(),ci:S.char}); $('xJoin').disabled=false;
-    if(!j.ok) return msg(NET_ERR[j.error]||('เกิดข้อผิดพลาด: '+(j.error||''))); netEnter(j,false); };
+    enter(code); };
 }
-function netEnter(j,host){ if(NET.code && NET.code!==j.room.code) netLeave(); NET.gen++; NET.busy=false; NET.code=j.room.code; NET.host=host; NET.round=j.room.round||0; NET.st=j; NET.stop=false; NET.playing=false; NET.fail=0; clearTimeout(NET.tm); NET.tm=setTimeout(netTick,1500); netGoFree(); }
-function netLeave(){ if(NET.code && !NET.stop){ netCall('leave',{code:NET.code}); } NET.stop=true; NET.free=false; if(typeof visClear==='function') visClear(); NET.playing=false; NET.busy=false; NET.gen++; clearTimeout(NET.tm); NET.code=''; NET.mySay=''; NET.mySayN=0; NCHAT.seen={}; }
+function netEnter(j,host){ if(NET.code && NET.code!==j.room.code) netLeave(); NET.gen++; NET.busy=false; NET.code=j.room.code; rememberRoom(NET.code); NET.host=host; NET.round=j.room.round||0; NET.st=j; NET.stop=false; NET.playing=false; NET.fail=0; clearTimeout(NET.tm); NET.tm=setTimeout(netTick,1500); netGoFree(); }
+const lastRooms=()=>{ try{ return JSON.parse(localStorage.getItem('cq-rooms'))||[]; }catch(e){ return []; } };
+const rememberRoom=c=>{ try{ localStorage.setItem('cq-rooms',JSON.stringify([c,...lastRooms().filter(x=>x!==c)].slice(0,2))); }catch(e){} };
+const forgetRoom=c=>{ try{ localStorage.setItem('cq-rooms',JSON.stringify(lastRooms().filter(x=>x!==c))); }catch(e){} };
+function netLeave(){ if(NET.code && !NET.stop){ NET.leaving=netCall('leave',{code:NET.code}); } NET.stop=true; NET.free=false; if(typeof visClear==='function') visClear(); NET.playing=false; NET.busy=false; NET.gen++; clearTimeout(NET.tm); NET.code=''; NET.mySay=''; NET.mySayN=0; NCHAT.seen={}; }
 function netBail(t){ const wasPlaying=NET.playing; netLeave(); US.forEach(u=>closeModal(u)); if(race){ race.over=true; } toast(`🌐 ${t}`,4000); gmodal(`<div class="big">🌐</div><h2>ออกจากห้องแล้ว<small>${esc(t)}</small></h2><div class="row" style="justify-content:center"><button class="btn btn-w" id="xSolo">🗺️ เล่นคนเดียวต่อ</button><button class="btn btn-y" id="xMode">🎮 เลือกโหมดใหม่</button></div>`);
   $('xSolo').onclick=()=>{ closeModal(); GM.mode='solo'; startPlay(); }; $('xMode').onclick=()=>pickMode(true); }
 function netLobby(){
@@ -4079,10 +4103,11 @@ function netFreeOut(){ netLeave(); visClear(); toast('ออกจากห้�
 const NCHAT={seen:{}, open:false};
 const NQUICK=['Hello! 👋','Nice to meet you!','Good luck!','Let\'s go!','Well done! 👏','Wait for me!','Great job!','See you later!'];
 function netChatEl(){ let e=document.getElementById('nChat'); if(e) return e; e=document.createElement('div'); e.id='nChat';
-  e.innerHTML='<div id="ncBar"><span>🌐 ห้อง <b id="ncCode"></b></span> <span id="ncCnt"></span> <button id="ncOut" class="chip">🚪 ออก</button></div><div id="ncLog"></div><div id="ncPanel" style="display:none"><div class="ncq"></div><div class="ncr"><input id="ncIn" maxlength="60" placeholder="Type in English…" autocomplete="off"><button class="btn btn-y" id="ncSend">Send</button></div></div><button id="ncBtn" class="btn btn-w">💬 แชท</button>';
+  e.innerHTML='<div id="ncBar"><span>🌐 ห้อง <b id="ncCode"></b></span> <span id="ncCnt"></span> <button id="ncMove" class="chip">🔁 ย้ายห้อง</button> <button id="ncOut" class="chip">🚪 ออก</button></div><div id="ncLog"></div><div id="ncPanel" style="display:none"><div class="ncq"></div><div class="ncr"><input id="ncIn" maxlength="60" placeholder="Type in English…" autocomplete="off"><button class="btn btn-y" id="ncSend">Send</button></div></div><button id="ncBtn" class="btn btn-w">💬 แชท</button>';
   document.body.appendChild(e);
   const q=e.querySelector('.ncq'); NQUICK.forEach(t=>{ const b=document.createElement('button'); b.className='chip'; b.textContent=t; b.onclick=()=>netChatSend(t); q.appendChild(b); });
   $('ncOut').onclick=()=>netFreeOut();
+  $('ncMove').onclick=()=>{ if((ST&&ST.netPos())||(TR&&TR.netPos())) return toast('จบการแข่งหรือกลับจากเที่ยวก่อน แล้วค่อยย้ายห้องนะ',2800); netMenu(true); };
   $('ncBtn').onclick=()=>{ NCHAT.open=!NCHAT.open; $('ncPanel').style.display=NCHAT.open?'block':'none'; if(NCHAT.open) $('ncIn').focus(); };
   $('ncSend').onclick=()=>{ const v=$('ncIn').value.trim(); if(v){ netChatSend(v); $('ncIn').value=''; } };
   $('ncIn').onkeydown=ev=>{ if(ev.key==='Enter') $('ncSend').click(); }; $('ncIn').onfocus=()=>{ for(const k in keys) keys[k]=false; };
@@ -4102,7 +4127,8 @@ function netTick(){
   const trp=(ST&&ST.netPos())||(TR&&TR.netPos());
   netCall('sync',{code:NET.code,x:trp?trp.x:Math.round(P.x*10)/10,z:trp?trp.z:Math.round(P.z*10)/10,ry:play?Math.round(P.ry*100)/100:lookOut(P.ry),done:play?Object.keys(P.rdone).length:0,name:myName(),ci:S.char,say:NET.mySay||'',sayN:NET.mySayN||0,veh:(S.veh&&S.veh.on)||(CR&&CR.netCode())||'',pt:S.partner||''}).then(j=>{
     if(gen!==NET.gen) return; NET.busy=false; if(NET.stop) return;
-    if(j.ok){ NET.fail=0; NET.st=j; try{ netApply(j); }catch(e){ console.warn(e); } }
+    if(j.ok){ NET.fail=0; NET.rejoined=false; NET.st=j; try{ netApply(j); }catch(e){ console.warn(e); } }
+    else if(j.error==='notin'&&!NET.rejoined){ NET.rejoined=true; NET.busy=true; netCall('join',{code:NET.code,name:myName(),ci:S.char}).then(r=>{ if(gen!==NET.gen) return; NET.busy=false; if(NET.stop) return; if(!r.ok) return netBail(NET_ERR[r.error]||'ห้องหมดอายุหรือถูกปิดแล้ว'); netNow2(); }); return; }
     else if(j.error==='noroom'||j.error==='notin'){ return netBail('ห้องหมดอายุหรือถูกปิดแล้ว'); }
     else if(++NET.fail>=8){ return netBail('เชื่อมต่ออินเทอร์เน็ตไม่ได้'); }
     clearTimeout(NET.tm); NET.tm=setTimeout(netTick, (NET.free||(NET.playing&&race&&!race.over))?1800:2500); });
