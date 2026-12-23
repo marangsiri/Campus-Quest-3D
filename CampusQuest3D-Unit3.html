@@ -6,7 +6,7 @@
 <title>Campus Quest 3D • Unit 3 Sirinantha University</title>
 <script>
 /* same link, always the newest game: if the browser kept an old copy, load the new one before play starts */
-window.CQ_BUILD='23/12/2026 20:48';
+window.CQ_BUILD='23/12/2026 21:32';
 (function(){ if(!/^http/.test(location.protocol)) return; var busy=false;
   function check(){ var sp=document.getElementById('splash'); if(busy||(sp&&sp.classList.contains('hide'))) return; busy=true;
     fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){ busy=false; var lm=r.ok&&r.headers.get('last-modified'); if(!lm) return;
@@ -577,7 +577,7 @@ body.duo #race{top:10px}
   <button class="btn btn-w" id="bMenu" aria-expanded="false">☰ เมนู</button>
   <div id="rbtns">
     <div class="rb"><button class="ic" id="bSound" data-l="เสียง" title="เสียงเพลง">🔊</button><button class="ic" id="bFull" data-l="เต็มจอ" title="เต็มจอ">⛶</button><button class="ic" id="bPause" data-l="พัก" title="หยุด">⏸</button><button class="ic" id="bExit" data-l="ออกเกม" title="ออกจากเกม">🚪</button></div>
-    <div class="rb"><button class="ic" id="bBook" data-l="คำศัพท์" title="คำศัพท์">📖</button><button class="ic" id="bRank" data-l="อันดับ" title="ผู้เล่นยอดเยี่ยม">🏆</button></div>
+    <div class="rb"><button class="ic" id="bBook" data-l="คำศัพท์" title="คำศัพท์">📖</button><button class="ic" id="bRank" data-l="อันดับ" title="ผู้เล่นยอดเยี่ยม">🏆</button><button class="ic pk hide" id="bWho" data-l="ใครออนไลน์" title="ใครออนไลน์ (ครู)">🟢</button></div>
     <div class="rb"><button class="ic" id="bRotL" data-l="หมุนซ้าย" title="หมุนกล้องซ้าย (Q)">⟲</button><button class="ic" id="bCam" data-l="มุมกล้อง" title="มุมกล้อง">🎥</button><button class="ic" id="bRotR" data-l="หมุนขวา" title="หมุนกล้องขวา (E)">⟳</button></div>
     <div class="rb life"><button class="ic pk lab" id="bExam" title="ห้องสอบ" data-l="สอบ">📝</button><button class="ic pk lab" id="bRun" title="แข่งวิ่งคำศัพท์กับเพื่อน" data-l="แข่งวิ่ง">🏃</button><button class="ic pk lab" id="bTalk" title="แข่งพูดกับเพื่อน" data-l="แข่งพูด">🎤</button><button class="ic pk hide" id="bPark" data-l="สวน" title="สวนสาธารณะ">🌳</button><button class="ic pk hide" id="bMall" data-l="ห้าง" title="ห้างสรรพสินค้า">🏬</button><button class="ic pk hide" id="bCondo" data-l="คอนโด" title="คอนโดปล่อยเช่า">🏙️</button><button class="ic pk hide" id="bTrip" data-l="ไปเที่ยว" title="สนามบิน ไปเที่ยว">✈️</button><button class="ic pk hide" id="bFam" data-l="ครอบครัว" title="ครอบครัว">👨‍👩‍👧</button><button class="ic pk" id="bRoom" data-l="หอพัก" title="ห้องของฉัน">🏠</button><button class="ic pk" id="bShop" data-l="ร้านค้า" title="ร้านค้า">🛒</button><button class="ic pk" id="bFriends" data-l="เพื่อนซี้" title="เพื่อน">💝</button><button class="ic pk" id="bJob" data-l="ทำงาน" title="งานพาร์ทไทม์">💼</button><button class="ic pk" id="bBank" data-l="ธนาคาร" title="ธนาคาร ฝากเงินได้ดอกเบี้ย">🏦</button></div>
   </div>
@@ -3339,15 +3339,16 @@ const walkers=[];
 const HEART_TEX=(()=>{ const c=document.createElement('canvas'); c.width=c.height=96; const x=c.getContext('2d'); x.font='70px serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText('💕',48,52); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })();
 const mkHeart=()=>{ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:HEART_TEX,transparent:true,depthTest:false})); s.scale.set(1.15,1.15,1); s.renderOrder=12; s.visible=false; return s; };
 const LOVE={hp:null,hf:null};
-function partnerOff(){ if(LOVE.hp) LOVE.hp.visible=false; if(LOVE.hf) LOVE.hf.visible=false; if(LOVE.seat) LOVE.seat.visible=false; }
+function partnerOff(){ if(LOVE.hp) LOVE.hp.visible=false; if(LOVE.hf) LOVE.hf.visible=false; if(LOVE.seat) LOVE.seat.visible=false; if(LOVE.head) LOVE.head.visible=false; }
 /* passenger: the top half of the partner's own picture, attached to the riding card (mirrors and turns with it).
    x,y = where the waist sits on the card (card units, +x = front in side view), h = height, z = in front / behind */
 const SEAT={moto:{_s:{x:-.34,y:.22,h:.73,z:-.02},'':{x:.34,y:.3,h:.7,z:-.02},_b:{x:-.32,y:.27,h:.72,z:-.02}},
-  car:{_s:{x:-.2,y:.5,h:.48,z:-.02},'':{x:-.13,y:.6,h:.44,z:-.02},_b:{x:-.2,y:.56,h:.44,z:-.02}},   // car: behind the dogs
+  car:{_s:{x:-.2,y:.5,h:.48,z:-.02},'':{x:-.14,y:.66,h:.44,z:-.02},_b:{x:-.2,y:.56,h:.44,z:-.02}},   // car: behind the dogs
   van:{_s:{x:.14,y:.5,h:.46,z:.02},'':{x:.07,y:.56,h:.38,z:.02},_b:{x:.13,y:.62,h:.3,z:.02}},   // family car: front seat beside the driver
   bike:{_s:{x:-.33,y:.27,h:.69,z:-.02},'':{x:.33,y:.34,h:.66,z:-.02},_b:{x:-.3,y:.3,h:.68,z:-.02}},
   scooter:{_s:{x:-.36,y:.1,h:.86,z:-.02},'':{x:.38,y:.12,h:.85,z:-.02},_b:{x:-.36,y:.08,h:.86,z:-.02}}};   // moto/bike/scooter: behind the rider (hidden parts are covered by the vehicle)
 /* how much of the partner's picture shows, from the top */
+const PHEAD=.37;   // head and chin only
 const KIDSEAT={_s:{x:-.09,y:.5,h:.36},'':{x:-.16,y:.62,h:.28},_b:{x:0,y:.57,h:.25}};   // family car: middle row (dogs are painted in the last row)
 const CUT={van:.55,car:.55,moto:.74,bike:.74,scooter:1};
 const cutGeo=c=>{ if(c===1) return cardGeo; const g=new THREE.PlaneGeometry(1,1); g.translate(0,.5,0); const uv=g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setY(i,1-c+uv.getY(i)*c); return g; };
@@ -3359,7 +3360,11 @@ function seatPartner(k,id){ const u=P.obj.userData, c=u.card, view=SEAT[id][u.vi
   const at=sit||SEAT[id][view], key=posed&&id!=='scooter'?pose:k, cut=sit?1:CUT[id];
   if(!LOVE.seat){ LOVE.seat=new THREE.Mesh(cardGeo,cardMat(key)); LOVE.seat.userData.noBill=true; }
   const m=LOVE.seat; m.geometry=sit?cardGeo:SEATGEO[id]; if(m.parent!==c) c.add(m); m.material=cardMat(key); m.visible=true;
-  const h=c.userData.h, w=Math.abs(u.sx), [w0,h0]=IMGS[key]; m.scale.set(at.h*h*w0/(h0*cut)/w, at.h, 1); m.position.set(at.x, at.y, at.z); m.renderOrder=at.z>0?3:0; }
+  const h=c.userData.h, w=Math.abs(u.sx), [w0,h0]=IMGS[key]; m.scale.set(at.h*h*w0/(h0*cut)/w, at.h, 1); m.position.set(at.x, at.y, at.z); m.renderOrder=at.z>0?3:0;
+  /* small car seen from the front: the green windscreen frame crossed the passenger's face, so the head is drawn once more in front of it */
+  const front=id==='car'&&!view; if(front&&!LOVE.head){ LOVE.head=new THREE.Mesh(cutGeo(PHEAD),m.material); LOVE.head.userData.noBill=true; }
+  const d=LOVE.head; if(!d) return; d.visible=front; if(!front) return; if(d.parent!==c) c.add(d); d.material=m.material; const full=at.h/cut;
+  d.scale.set(m.scale.x, full*PHEAD, 1); d.position.set(at.x, at.y+at.h-full*PHEAD, .015); d.renderOrder=3; }
 /* the child rides in the back row of the family car (also after a divorce) */
 function seatKid(){ const u=P.obj&&P.obj.userData, k=FAM&&FAM.rideKid();
   if(!(u&&u.sprite&&!race&&S.veh.on==='van'&&u.base===rideKey(P,'van')&&k&&has(k))){ if(LOVE.kid) LOVE.kid.visible=false; return; }
@@ -3375,7 +3380,7 @@ function partnerStep(w,dt){ const o=w.o, u=P.obj&&P.obj.userData; if(!u||!u.spri
   LOVE.hp.visible=true; LOVE.hp.position.set(0,h*1.2+Math.sin(T*3)*.12,0);
   /* on a vehicle they ride with us: sitting behind (standing behind on the scooter) */
   if(riding){ o.visible=false; LOVE.hf.visible=false; w.vx=w.vz=0; o.position.x=P.x; o.position.z=P.z; seatPartner(u.card&&w.f.k,S.veh.on); return; }
-  if(LOVE.seat) LOVE.seat.visible=false;
+  if(LOVE.seat) LOVE.seat.visible=false; if(LOVE.head) LOVE.head.visible=false;
   o.visible=true; if(LOVE.hf.parent!==o) o.add(LOVE.hf); LOVE.hf.visible=true; LOVE.hf.position.set(0,5.0+Math.sin(T*3+1)*.12,0);
   const tx=P.x-Math.sin(P.ry)*3.4+Math.cos(P.ry)*.9, tz=P.z-Math.cos(P.ry)*3.4-Math.sin(P.ry)*.9, dx=tx-o.position.x, dz=tz-o.position.z, dist=Math.hypot(dx,dz);
   if(dist>16){ o.position.x=tx; o.position.z=tz; w.vx=w.vz=0; }
@@ -4082,8 +4087,24 @@ $('bContinue').onclick=()=>{
 syncTTS();
 $('bTTS').onclick=()=>{ S.auto=!S.auto; save(); syncTTS(); if(S.auto) speak([['Welcome to Sirinantha University!','en-US']]); };
 $('bHow').onclick=()=>{ howTo(()=>closeModal()); };
-$('bTeacher').onclick=()=>{ gmodal(`<div class="topbar"><span class="pill">👩‍🏫 แดชบอร์ดครู · ผู้เล่น Campus Quest</span><button class="btn btn-w" id="xClose">✕ ปิด</button></div><div id="dash"></div>`);
-  $('xClose').onclick=()=>closeModal(); teacherBoard($('dash'),true); };
+$('bTeacher').onclick=()=>{ gmodal(`<div class="topbar"><span class="pill">👩‍🏫 แดชบอร์ดครู · ผู้เล่น Campus Quest</span><button class="btn btn-g" id="xWho">🟢 ใครออนไลน์</button><button class="btn btn-w" id="xClose">✕ ปิด</button></div><div id="dash"></div>`);
+  $('xClose').onclick=()=>closeModal(); $('xWho').onclick=()=>whoBoard(); teacherBoard($('dash'),true); };
+/* 🟢 who is playing now, on top of the game. The code is never in this file: it is whatever this device saved from the teacher's private link */
+const teacherKey=()=>{ try{ return localStorage.getItem('cq-teacher')||''; }catch(e){ return ''; } };
+let whoTm=0;
+function whoBoard(){ clearTimeout(whoTm); gmodal(`<div class="topbar"><span class="pill">🟢 ใครออนไลน์ตอนนี้</span><button class="btn btn-w" id="xClose">✕ ปิด</button></div><div id="who" class="sbr">กำลังโหลด…</div>`);
+  $('xClose').onclick=()=>closeModal(); const el=$('who');
+  const load=async()=>{ if(!el.isConnected||!U0.open) return; const key=teacherKey();
+    if(!key){ el.textContent='เครื่องนี้ยังไม่ใช่เครื่องครู: เปิดลิงก์ส่วนตัวของครู 1 ครั้งบนเบราว์เซอร์นี้ แล้วกดปุ่มนี้ใหม่'; return; }
+    if(!document.hidden) try{ const j=await (await fetch(SHEETS_URL,{method:'POST',body:JSON.stringify({kind:'online',key})})).json(); if(!el.isConnected) return;
+      if(!j.ok||!j.list) el.textContent=j.error==='key'?'ลิงก์ครูบนเครื่องนี้ใช้ไม่ได้แล้ว เปิดลิงก์ส่วนตัวใหม่อีกครั้ง':'ยังโหลดรายชื่อไม่ได้';
+      else { const L=j.list.sort((a,b)=>String(a.room).localeCompare(String(b.room),'th',{numeric:true})||(parseInt(a.num)||0)-(parseInt(b.num)||0));
+        el.innerHTML=`<b>${L.length} คน</b>`+L.map(p=>`<div class="vi">${esc(p.room)} · เลขที่ ${esc(p.num)} · <b>${esc(p.name)}</b> · ${p.code?'👫 ห้อง '+esc(p.code):'🧍 คนเดียว'}</div>`).join('')+'<small>รีเฟรชเองทุก 30 วินาที · ช้ากว่าจริงได้ราว 1–2 นาที</small>'; } }
+    catch(e){ if(el.isConnected) el.textContent='โหลดไม่สำเร็จ จะลองใหม่เอง'; }
+    clearTimeout(whoTm); whoTm=setTimeout(load,30000); };
+  load(); }
+$('bWho').onclick=()=>{ sfx('click'); whoBoard(); };
+setInterval(()=>$('bWho').classList.toggle('hide',!teacherKey()),2000);
 let tbRows=null, tbRoom='';
 async function teacherBoard(el,refresh){ // who played, which room, level, test score, days played, rank by level
   if(!SHEETS_URL){ el.innerHTML='<div class="sbr">ยังไม่ได้เชื่อม Google Sheets</div>'; return; }
