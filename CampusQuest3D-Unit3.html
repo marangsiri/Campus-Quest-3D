@@ -6,7 +6,7 @@
 <title>Campus Quest 3D • Unit 3 Sirinantha University</title>
 <script>
 /* same link, always the newest game: if the browser kept an old copy, load the new one before play starts */
-window.CQ_BUILD='23/12/2026 14:41';
+window.CQ_BUILD='23/12/2026 18:24';
 (function(){ if(!/^http/.test(location.protocol)) return; var busy=false;
   function check(){ var sp=document.getElementById('splash'); if(busy||(sp&&sp.classList.contains('hide'))) return; busy=true;
     fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){ busy=false; var lm=r.ok&&r.headers.get('last-modified'); if(!lm) return;
@@ -491,6 +491,7 @@ body.duo #race{top:10px}
 #run .lst{width:min(420px,100%)}#run .lst div{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:6px 12px;margin-bottom:5px}#run .lst div.me{background:#ffe08a}#run .lst b{flex:1}#run .lst i{font-style:normal}
 @media (max-height:560px){#run .sky{height:14vh}#run .qa{min-height:150px}#run .two button{min-height:52px}#run .rn{height:120%}}
 .gst{background:#fff0c2;border:3px solid #ffc94d;border-radius:18px;padding:10px;margin:0 0 10px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}.gst.done{background:#d9f7e4;border-color:#46c07d}.gst small{font-size:13px}.gsd{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.gsd span{background:#fff;border-radius:99px;padding:2px 10px;font-size:13px}.gsd i{font-style:normal;opacity:.75;margin-left:4px}.gsd .ok{background:#2f8f5c;color:#fff}.gsd .gold{background:#ffcb3d}
+.hdeg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.hdeg>small{width:100%}
 #gradu{position:fixed;inset:0;z-index:130;overflow:hidden;background:#7a1420;font-family:'Fredoka','Mitr',sans-serif;color:#173b33}#gradu .gbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 #gradu .gme,#gradu .gpr{position:absolute;bottom:27%;height:min(46vh,95vw);filter:drop-shadow(0 8px 5px #0006);transition:left 1.6s ease}#gradu .gpr{left:72%;transform:translateX(-50%)}#gradu .gme{left:-20%;transform:translateX(-50%);animation:gbob .5s ease-in-out 5}#gradu[data-st=in] .gme{left:18%}#gradu[data-st=give] .gme,#gradu[data-st=thank] .gme{left:36%}@keyframes gbob{50%{margin-bottom:10px}}#gradu .gmd{position:absolute;left:50%;top:8%;transform:translateX(-50%);font-size:70px}
 #gradu .gbx{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(680px,calc(100% - 24px));background:#fff6dc;border:4px solid #ffcb3d;border-radius:22px;padding:14px;text-align:center;font-size:20px;font-weight:600}#gradu .gtx{margin-bottom:10px}#gradu .gtx small{display:block;font-size:15px;font-weight:500}
@@ -537,6 +538,11 @@ body.duo #race{top:10px}
 .ncm.me{background:#fff3b8f0;border-color:#ffc83a}
 .ncr{display:flex;gap:6px}.ncr input{flex:1;min-width:0;border:2px solid #cfe9f7;border-radius:10px;padding:6px 8px;font:inherit;font-size:16px}
 @media (max-width:640px){#nChat{bottom:auto;top:208px;left:8px;width:min(300px,calc(100vw - 16px))}}
+#roomPop{position:fixed;left:10px;top:298px;z-index:45;display:flex;align-items:center;gap:8px;background:#fffffff5;border:3px solid #ff8fb8;border-radius:18px;padding:8px 12px;width:max-content;max-width:calc(100vw - 20px);color:#173b33;font:15px 'Fredoka','Mitr',sans-serif}
+#roomPop .code{font-size:19px;letter-spacing:3px}
+#roomPop .btn{font-size:14px;padding:6px 12px;white-space:nowrap}
+@media (max-width:640px){#roomPop{left:6px;max-width:min(230px,calc(100vw - 150px));flex-wrap:wrap;gap:6px;font-size:13px;padding:6px 9px}}
+@media (max-height:520px){#roomPop{left:50%;transform:translateX(-50%);top:58px}}
 #ncBar{display:none;align-items:center;gap:8px;background:#fffffff0;border:2px solid #ff8fb8;border-radius:99px;padding:3px 10px;font-size:13px;margin-bottom:6px;width:fit-content;color:#173b33}
 /* the empty part of the chat box must not swallow taps; on phones the room bar stays left of the round buttons */
 #nChat{pointer-events:none}#nChat>*{pointer-events:auto;width:fit-content;max-width:100%}
@@ -1776,6 +1782,35 @@ window.CONTEST={ init(a){ A=a; return {open, onNet, active:()=>!!R, rate, get R(
 
 </script>
 <script>
+/* 🎓 Further study: one word test for the Master's (B1-B2) and one for the Doctorate (C1-C2). Each item: [word, Thai meaning].
+   The levels are a teaching estimate; check them against the English Vocabulary Profile if it matters. */
+window.HIGHER={
+m:{ th:'ปริญญาโท', en:"Master's Degree", cefr:'B1-B2', reward:500, bonus:50, words:[
+  ['apply','สมัคร'],['interview','การสัมภาษณ์'],['experience','ประสบการณ์'],['qualification','คุณวุฒิ'],
+  ['salary','เงินเดือน'],['employer','นายจ้าง'],['confident','มั่นใจ'],['reliable','ไว้ใจได้'],
+  ['improve','พัฒนาให้ดีขึ้น'],['achieve','ทำสำเร็จ'],['schedule','ตารางเวลา'],['attend','เข้าร่วม'],
+  ['postpone','เลื่อนออกไป'],['confirm','ยืนยัน'],['attachment','ไฟล์แนบ'],['deadline','กำหนดส่ง'],
+  ['agenda','วาระการประชุม'],['suggest','เสนอแนะ'],['available','ว่าง'],['urgent','เร่งด่วน'],
+  ['research','การค้นคว้าวิจัย'],['survey','แบบสำรวจ'],['result','ผลลัพธ์'],['compare','เปรียบเทียบ'],
+  ['solve','แก้ปัญหา'],['organise','จัดการ'],['responsible','รับผิดชอบ'],['effective','ได้ผลดี'],
+  ['purpose','จุดประสงค์'],['advantage','ข้อได้เปรียบ'],['customer','ลูกค้า'],['complain','ร้องเรียน'],
+  ['apologise','ขอโทษ'],['refund','เงินคืน'],['receipt','ใบเสร็จ'],['discount','ส่วนลด'],
+  ['deliver','จัดส่ง'],['replace','เปลี่ยนของใหม่'],['satisfied','พึงพอใจ'],['polite','สุภาพ'] ]},
+d:{ th:'ปริญญาเอก', en:'Doctorate', cefr:'C1-C2', reward:1000, bonus:100, words:[
+  ['hypothesis','สมมติฐาน'],['methodology','ระเบียบวิธีวิจัย'],['empirical','เชิงประจักษ์'],['correlation','ความสัมพันธ์กัน'],
+  ['validate','ตรวจสอบความถูกต้อง'],['comprehensive','ครอบคลุมครบถ้วน'],['scrutinise','ตรวจสอบอย่างละเอียด'],['inconclusive','ยังสรุปไม่ได้'],
+  ['anomaly','ค่าผิดปกติ'],['extrapolate','คาดการณ์จากข้อมูลที่มี'],['articulate','อธิบายความคิดได้ชัดเจน'],['compelling','น่าเชื่อถือชวนคล้อยตาม'],
+  ['elaborate','อธิบายเพิ่มเติม'],['concise','กระชับ'],['nuance','ความแตกต่างเพียงเล็กน้อย'],['rhetoric','วาทศิลป์'],
+  ['emphasise','เน้นย้ำ'],['coherent','ปะติดปะต่อเข้าใจได้'],['digress','พูดออกนอกเรื่อง'],['eloquent','พูดได้สละสลวย'],
+  ['delegate','มอบหมายงาน'],['consensus','ความเห็นพ้องกัน'],['allocate','จัดสรร'],['feasible','เป็นไปได้ในทางปฏิบัติ'],
+  ['mitigate','บรรเทาผลกระทบ'],['incentive','แรงจูงใจ'],['resilient','ฟื้นตัวได้เร็ว'],['integrity','ความซื่อตรง'],
+  ['streamline','ปรับให้กระชับขึ้น'],['proactive','ลงมือก่อนเกิดปัญหา'],['sustainable','ยั่งยืน'],['inequality','ความเหลื่อมล้ำ'],
+  ['advocate','สนับสนุนอย่างเปิดเผย'],['ambiguous','กำกวม'],['prejudice','อคติ'],['unprecedented','ไม่เคยเกิดขึ้นมาก่อน'],
+  ['undermine','บ่อนทำลาย'],['ubiquitous','พบได้ทุกหนแห่ง'],['dilemma','ภาวะกลืนไม่เข้าคายไม่ออก'],['legislation','กฎหมาย'] ]}
+};
+
+</script>
+<script>
 /* 🎓 Graduation (pass all 5 exams) and 💼 a real job in the student's own faculty, with work clothes. */
 (function(){ let A=null; const $=id=>document.getElementById(id), S=()=>A.S, esc=s=>A.esc(s);
 /* [customer line, Thai, best reply, wrong, wrong] */
@@ -1869,9 +1904,23 @@ const EX=[['u1',8,10,'บทที่ 1'],['u2',8,10,'บทที่ 2'],['u3',
 const best=k=>((S().exam||{})[k]||{}).best||0, ready=()=>EX.every(e=>best(e[0])>=e[1]), full=()=>EX.every(e=>best(e[0])>=e[2]);
 const fac=()=>(window.FAC||[]).find(f=>f.k===S().myFac)||null, job=(k=S().myFac)=>JOB[k]||null, key=(n,k)=>`${n}_w_${JOB[k].id}`;
 const PAY=12, SHIFTS=3;
-/* promotion by finished shifts: [shifts needed, icon, English, Thai, pay per answer] */
-const RANKS=[[0,'🔰','Trainee','เด็กฝึกงาน',PAY],[5,'⭐','Staff','พนักงาน',PAY+5],[15,'👑','Manager','หัวหน้า',PAY+10]];
-const rank=()=>RANKS.filter(r=>(S().shifts||0)>=r[0]).pop();
+/* promotion by finished shifts: [shifts needed, icon, English, Thai, pay per answer, degree needed] */
+const RANKS=[[0,'🔰','Trainee','เด็กฝึกงาน',PAY],[5,'⭐','Staff','พนักงาน',PAY+5],[15,'👑','Manager','หัวหน้า',PAY+10],
+ [30,'🏅','Senior Manager','หัวหน้าอาวุโส',PAY+13],[50,'💎','Expert','ผู้เชี่ยวชาญ',PAY+16],[75,'🏢','Director','ผู้อำนวยการ',PAY+19,'m'],[105,'🌟','Executive','ผู้บริหาร',PAY+22,'d']];
+const rank=()=>RANKS.filter(r=>(S().shifts||0)>=r[0]&&(!r[5]||((S().deg||{})[r[5]]))).pop();
+/* the ladder never ends: after shift 50 every 30 shifts earn one more star and a bonus, with or without a degree */
+const STAR0=50, STEP=30, STARPAY=200, stars=()=>Math.max(0,Math.floor(((S().shifts||0)-STAR0)/STEP));
+function nextText(){ const n=RANKS[RANKS.indexOf(rank())+1], done=S().shifts||0, star=done>=STAR0?` · อีก ${STAR0+(stars()+1)*STEP-done} กะ ได้ดาว ⭐`:''; if(!n) return star;
+  const miss=n[5]&&!(S().deg||{})[n[5]], left=n[0]-done, dg=n[5]==='d'?'ป.เอก':'ป.โท';
+  return (left>0?` · อีก ${left} กะ${miss?` และจบ ${dg}`:''} ได้เป็น${n[3]}`:` · จบ ${dg} แล้วได้เป็น${n[3]}`)+star; }
+/* leading a team: talk for senior managers and above */
+const LEAD=[
+ ['Sales are down this quarter. What is your plan?','ยอดขายไตรมาสนี้ตก คุณมีแผนอย่างไร','First we will find the cause, then set a clear target.','I will sell the quarter tomorrow.','Down is the opposite of my plan.'],
+ ['I would like to resign. I feel I am not growing here.','ผมอยากลาออก รู้สึกว่าไม่ได้พัฒนาที่นี่','I am sorry to hear that. What would help you to grow?','Please grow somewhere under the table.','Fine, I also resign your chair.'],
+ ['Could we have a bigger budget for this project?','ขอเพิ่มงบประมาณโครงการนี้ได้ไหม','Show me the costs and benefits, and I will consider it.','Yes, the budget is very tall.','I considered lunch yesterday.'],
+ ['The client has changed the requirements again.','ลูกค้าเปลี่ยนความต้องการอีกแล้ว',"Let's meet them and agree on what is possible by the deadline.",'The client is changing into a uniform.','The requirements are wearing a hat.'],
+ ['How do you give feedback to a new team member?','คุณให้คำแนะนำลูกทีมใหม่อย่างไร','I praise what went well, then suggest one thing to improve.','I feed them back at noon.','I never member a new feedback.'],
+ ['We may miss the deadline. Should we tell the client now?','เราอาจส่งงานไม่ทัน ควรบอกลูกค้าตอนนี้ไหม','Yes. It is better to be honest early and offer a solution.','No, let them guess next year.','Yes, the deadline is a kind of client.']];
 /* workplace talk that fits every job: staff get one per shift, managers get two problems to solve */
 const STAFF=[
  ['Could you finish this report before the meeting this afternoon?','ช่วยทำรายงานให้เสร็จก่อนประชุมบ่ายนี้ได้ไหม',"Of course. I'll send it to you by two o'clock.",'Yes, the report finishes me.','No, I met her yesterday.'],
@@ -1885,11 +1934,49 @@ const BOSS=[
  ['Two people on our team do not agree with each other.','คนในทีมสองคนความเห็นไม่ตรงกัน',"Let's sit down together and listen to both of them.",'Let them shout until tomorrow.','I agree two people is team.'],
  ['We are too busy. We cannot finish everything today.','งานยุ่งมาก วันนี้ทำไม่ทันแน่','Let\'s do the most important work first.','Then we should do nothing at all.','Busy we are not finish can.'],
  ['I think I deserve a day off. May I take Friday off?','ขอลาหยุดวันศุกร์ได้ไหมครับ','Yes, but please finish your urgent work first.','No, Friday does not exist.','Yes, I will take you off.']];
+/* ---- further study: Master's then Doctorate. S.deg = {best:{m0:8,..}, m:time, d:time} ---- */
+const HI=()=>window.HIGHER, deg=()=>S().deg||{}, top=()=>deg().d?'d':deg().m?'m':'', ASK=20, NEED=16;
+const bonus=()=>top()?HI()[top()].bonus:0;
+const dbest=l=>(deg().best||{})[l]||0, passed=l=>dbest(l)>=NEED;
+function degStrip(){ return `<div class="hdeg">${['m','d'].map(l=>{ const L=HI()[l], got=deg()[l], lock=l==='d'&&!deg().m; return `<button class="btn ${got?'btn-g':'btn-w'}" id="gDeg_${l}" ${lock?'disabled style="opacity:.55"':''}>${lock?'🔒':got?'🎓':'📚'} ${L.th} <small>${L.cefr} · ${got?'จบแล้ว':lock?'ต้องจบ ป.โท ก่อน':`ดีที่สุด ${dbest(l)}/${ASK}`}</small></button>`; }).join('')}<small>จบ ป.โท ได้เงินเดือนเพิ่มกะละ 🪙 ${HI().m.bonus} · ป.เอก กะละ 🪙 ${HI().d.bonus}</small></div>`; }
+const head=(t,back)=>`<div class="topbar"><span class="pill">${t}</span><button class="btn btn-w" id="xClose">${back}</button></div>`;
+function study(l){ if(!S().grad||(l==='d'&&!deg().m)) return; const L=HI()[l], done=!!deg()[l];
+  A.gmodal(`${head(`📚 เรียนต่อ${L.th} · ${L.cefr}`,'✕ กลับ')}
+   <div class="center" style="font-size:15px;margin:6px 0 12px">สอบคำศัพท์ ${ASK} ข้อ · ถูก ${NEED} ข้อขึ้นไป = จบ${L.th}<br>ได้ทุน 🪙 ${L.reward} และเงินเดือนเพิ่มกะละ 🪙 ${L.bonus}<br><small>ดีที่สุด ${dbest(l)}/${ASK}</small></div>
+   <div class="row" style="justify-content:center"><button class="btn btn-w" id="xWords">📖 ดูคำศัพท์</button><button class="btn btn-y" id="xTest">📝 ${done?'สอบอีกครั้ง':'เริ่มสอบ'}</button></div>
+   ${passed(l)&&!done?`<div class="center" style="margin-top:10px"><button class="btn btn-y" id="xGrad">🎓 เข้าพิธีรับ${L.th}</button></div>`:''}`);
+  $('xClose').onclick=()=>A.exam(); $('xWords').onclick=()=>{ A.sfx('click'); review(l); }; $('xTest').onclick=()=>{ A.sfx('click'); test(l); };
+  const g=$('xGrad'); if(g) g.onclick=()=>{ A.sfx('click'); degree(l); }; }
+function review(l){ const W=HI()[l].words;
+  A.gmodal(`${head(`📖 คำศัพท์ ${HI()[l].cefr}`,'✕ กลับ')}<div class="vlist">${W.map((w,j)=>`<div class="vi"><button class="say" data-s="${j}">🔊</button> <b class="en">${esc(w[0])}</b> · ${esc(w[1])}</div>`).join('')}</div><div class="center" style="margin-top:8px"><button class="btn btn-y" id="xTest">📝 เริ่มสอบ</button></div>`);
+  $('xClose').onclick=()=>study(l); $('xTest').onclick=()=>test(l); A.CARD.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>A.say(W[+b.dataset.s][0])); }
+/* 20 words in a row: what does this word mean? */
+function test(l){ const L=HI()[l], Q=A.shuf(L.words).slice(0,ASK); let n=0,c=0; const miss=[];
+  const show=()=>{ const w=Q[n]; let done=false; const opts=A.shuf([w,...A.shuf(L.words.filter(x=>x!==w)).slice(0,3)]);
+    A.gmodal(`${head(`📝 ${L.th} · ข้อ ${n+1}/${Q.length}`,'ออก')}<div class="center" style="font-size:16px">คำนี้แปลว่าอะไร</div><div class="exq en">${esc(w[0])} <button class="say" id="xSay" aria-label="ฟังคำศัพท์">🔊</button></div><div class="opts">${opts.map((x,j)=>`<button class="opt" data-j="${j}">${esc(x[1])}</button>`).join('')}</div><div id="xFb"></div>`);
+    setTimeout(()=>{ if($('xSay')&&!done) A.say(w[0]); },200); $('xSay').onclick=()=>A.say(w[0]);
+    $('xClose').onclick=()=>{ if(confirm('ออกจากห้องสอบไหม? ข้อที่ทำไว้จะไม่นับ')) study(l); };
+    A.CARD.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(done) return; done=true; const ok=opts[+b.dataset.j]===w; if(ok) c++; else miss.push(w); A.sfx(ok?'ok':'no'); $('xClose').style.visibility='hidden';
+      A.CARD.querySelectorAll('.opt').forEach((x,j)=>{ x.disabled=true; if(opts[j]===w) x.classList.add('ok'); }); if(!ok) b.classList.add('no');
+      $('xFb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'🎉 ถูกต้อง!':'😅 คำตอบคือ'} <b class="en">${esc(w[0])}</b> = ${esc(w[1])}</div><button class="btn btn-y wide" id="xNext">${n+1<Q.length?'ข้อต่อไป ▶':'ดูคะแนน 🏁'}</button>`;
+      $('xNext').onclick=()=>{ A.sfx('click'); n++; n<Q.length?show():end(); }; $('xNext').scrollIntoView({block:'nearest'}); }); };
+  const end=()=>{ const old=dbest(l), d=S().deg=Object.assign({best:{}},S().deg||{}); d.best[l]=Math.max(old,c); A.save(); if(c>old) A.addXP((c-old)*3); A.sfx(c>=NEED?'win':'ok'); if(c>=NEED) A.confetti(150);
+    A.send('lesson',c,Q.length,{game:'Campus Quest 3D',exam:L.th,wrong:miss.map(m=>m[0]).join(', ')},`สอบ ${L.th}`);
+    A.gmodal(`<div class="cert"><h2>📝 สอบ${L.th}<small>${L.cefr}</small></h2><div style="font-size:26px">คะแนน <b>${c}/${Q.length}</b></div><div class="fb ${c>=NEED?'ok':'no'}">${c>=NEED?'✅ ผ่านแล้ว!':`ยังไม่ผ่าน ต้องได้ ${NEED}/${ASK} · ดูคำศัพท์แล้วลองใหม่ได้`}</div>${miss.length?`<div class="vlist">${miss.map((m,j)=>`<div class="vi"><button class="say" data-s="${j}">🔊</button> <b class="en">${esc(m[0])}</b> · ${esc(m[1])}</div>`).join('')}</div>`:''}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn btn-w" id="xAgain">🔁 สอบอีกครั้ง</button><button class="btn btn-y" id="xBack">ต่อไป ▶</button></div></div>`);
+    $('xAgain').onclick=()=>test(l); $('xBack').onclick=()=>study(l); A.CARD.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>A.say(miss[+b.dataset.s][0])); };
+  show(); }
+function degree(l){ if(deg()[l]||!passed(l)) return; if(!fac()) return pickFac(()=>degree(l)); const L=HI()[l], f=fac(), nm=A.myName(); A.closeModal();
+  const T=[[`Please welcome ${l==='d'?'Doctor ':''}${nm}, ${L.en}, Faculty of ${f.fac}!`,`ขอเชิญ ${nm} ${L.th} ${f.fth}`],['Congratulations! This is a great achievement.','ยินดีด้วย! นี่คือความสำเร็จที่ยิ่งใหญ่'],['Thank you very much. I will keep learning.','ขอบคุณมาก จะเรียนรู้ต่อไป']]; let i=0;
+  scene(`<img class="gpr" src="${A.prof()}" alt=""><img class="gme" src="${gown(A.me())}" alt=""><div class="gmd">🎓</div><div class="gbx"><div class="gtx"></div><div class="row" style="justify-content:center"><button class="btn btn-w" id="gSay">🔊</button><button class="btn btn-y" id="gNx">ต่อไป ▶</button></div></div>`);
+  const show=()=>{ const [en,th]=T[i]; EL.dataset.st=i?'give':'in'; EL.querySelector('.gtx').innerHTML=`<span class="en">${esc(en)}</span><small>${esc(th)}</small>`; if(S().auto) A.say(en); $('gSay').onclick=()=>A.say(en); if(i===1){ A.sfx('win'); A.confetti(l==='d'?320:240); } };
+  $('gNx').onclick=()=>{ A.sfx('click'); if(++i<T.length) return show(); if(deg()[l]) return; S().deg[l]=Date.now(); S().coins+=L.reward; A.save(); A.hud(); A.addXP(l==='d'?300:200);
+    A.send('lesson',dbest(l),ASK,{game:'Campus Quest 3D',exam:`จบ${L.th}`,faculty:f.fth},`จบ${L.th}`); photo(true,L.reward,l); };
+  A.sfx('win'); show(); }
 /* the strip on top of the exam room */
 function strip(){ const g=S().grad, ok=ready(), n=EX.filter(e=>best(e[0])>=e[1]).length;
-  if(g) return `<div class="gst done"><b>🎓 เรียนจบแล้ว${g.hon?' · 🥇 เกียรตินิยม':''}</b><div class="row" style="justify-content:center">${full()&&!g.hon?'<button class="btn btn-y" id="gGo">🥇 รับเกียรตินิยม</button>':''}<button class="btn btn-w" id="gPic">📸 รูปรับปริญญา</button><button class="btn btn-g" id="gJob">💼 ไปทำงาน</button></div>${g.hon||full()?'':'<small>ได้เต็มครบทั้ง 5 ชุดเมื่อไร มารับเกียรตินิยม 🥇 ได้</small>'}</div>`;
+  if(g) return `<div class="gst done"><b>🎓 เรียนจบแล้ว${g.hon?' · 🥇 เกียรตินิยม':''}</b><div class="row" style="justify-content:center">${full()&&!g.hon?'<button class="btn btn-y" id="gGo">🥇 รับเกียรตินิยม</button>':''}<button class="btn btn-w" id="gPic">📸 รูปรับปริญญา</button><button class="btn btn-g" id="gJob">💼 ไปทำงาน</button></div>${degStrip()}${g.hon||full()?'':'<small>ได้เต็มครบทั้ง 5 ชุดเมื่อไร มารับเกียรตินิยม 🥇 ได้</small>'}</div>`;
   return `<div class="gst"><b>🎓 เส้นทางเรียนจบ · ${n}/5</b><div class="gsd">${EX.map(e=>`<span class="${best(e[0])>=e[2]?'gold':best(e[0])>=e[1]?'ok':''}">${best(e[0])>=e[1]?'✓':'○'} ${e[3]}<i>${best(e[0])}/${e[1]}</i></span>`).join('')}</div><div style="margin:4px 0"><b>สอบผ่านครบ 5 ชุด → 🎓 ได้รับปริญญา → 💼 ได้ทำงานตามคณะที่เรียน มีเงินเดือน</b><br><small class="en">Pass all 5 tests, graduate, and get a job!</small></div>${ok?`<button class="btn btn-y" id="gGo">🎓 เข้าพิธีรับปริญญา${full()?' · 🥇 เกียรตินิยม':''}</button>`:'<small>ผ่านบทละ 8/10 และสอบรวม 16/20 = เรียนจบ · ได้เต็มทุกชุด = เกียรตินิยม 🥇</small>'}</div>`; }
-function bind(){ const b=(i,f)=>{ const e=$(i); if(e) e.onclick=()=>{ A.sfx('click'); f(); }; }; b('gGo',start); b('gPic',()=>photo(false)); b('gJob',work); }
+function bind(){ const b=(i,f)=>{ const e=$(i); if(e) e.onclick=()=>{ A.sfx('click'); f(); }; }; b('gGo',start); b('gPic',()=>photo(false,0,top())); b('gJob',work); b('gDeg_m',()=>study('m')); b('gDeg_d',()=>study('d')); }
 function start(){ if(!ready()) return; if(!fac()) return pickFac(start); ceremony(); }
 function pickFac(then){ A.gmodal(`<h2>🎓 ฉันเรียนคณะ…<small>I study at the Faculty of…</small></h2><div class="facs">${(window.FAC||[]).map(f=>`<button class="facb" data-fk="${f.k}">${f.ic} ${f.fth}</button>`).join('')}</div>`); A.CARD.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ S().myFac=b.dataset.fk; A.save(); then(); }); }
 
@@ -1910,31 +1997,32 @@ function ceremony(){ const hon=full(), f=fac(), J=job(), nm=A.myName(), first=!S
 function guests(){ const out=A.online().slice(0,3).map(p=>({img:gown(A.CH[p.ci]?A.CH[p.ci].img:'mali'),name:p.name})), H=S().hearts||{}, w=k=>(S().partner===k?100:0)+(S().best&&S().best[k]?50:0)+(H[k]||0);
   (window.FAC||[]).filter(f=>A.IMG[f.k]).map((f,i)=>({f,w:w(f.k),i})).sort((a,b)=>b.w-a.w||a.i-b.i).slice(0,4-out.length).forEach(x=>out.push({img:gown(x.f.k),name:x.f.name})); return out; }
 const load=src=>new Promise(r=>{ if(!src) return r(null); const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src; });
-async function photo(fresh,coins){ A.closeModal(); const f=fac(), J=job(), hon=S().grad&&S().grad.hon, G=guests(), W=1200, H=900, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
-  scene(`<div class="gph"><div class="gfr"></div><div class="gmsg"></div><div class="row" style="justify-content:center"><button class="btn btn-w" id="gSv" disabled>⬇️ บันทึกรูป</button><button class="btn btn-y" id="gOk">${fresh?'💼 เริ่มชีวิตทำงาน ▶':'✕ ปิด'}</button></div></div>`);
-  $('gOk').onclick=()=>{ A.sfx('click'); off(); if(fresh) hired(); };
+async function photo(fresh,coins,lv){ const L=lv?HI()[lv]:null; A.closeModal(); const f=fac(), J=job(), hon=S().grad&&S().grad.hon, G=guests(), W=1200, H=900, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  scene(`<div class="gph"><div class="gfr"></div><div class="gmsg"></div><div class="row" style="justify-content:center"><button class="btn btn-w" id="gSv" disabled>⬇️ บันทึกรูป</button><button class="btn btn-y" id="gOk">${fresh&&!L?'💼 เริ่มชีวิตทำงาน ▶':'✕ ปิด'}</button></div></div>`);
+  $('gOk').onclick=()=>{ A.sfx('click'); off(); if(fresh&&!L) hired(); else if(fresh) A.exam(); };
   $('gSv').onclick=()=>{ const a=document.createElement('a'); a.download='graduation.png'; a.href=c.toDataURL('image/png'); a.click(); };
-  if(fresh&&coins) EL.querySelector('.gmsg').innerHTML=`🎁 ของขวัญเรียนจบ <b>🪙 ${coins}</b>`;
+  if(fresh&&coins) EL.querySelector('.gmsg').innerHTML=`🎁 ${L?'ทุนจบ'+L.th:'ของขวัญเรียนจบ'} <b>🪙 ${coins}</b>`;
   try{ await document.fonts.load('600 40px Mitr'); }catch(e){}
   const [bg,me,d1,d2,...im]=await Promise.all([load(A.IMG.t_grad_stage),load(gown(A.me())),load(A.IMG.happy),load(A.IMG[A.lek()]),...G.map(g=>load(g.img))]);
   x.fillStyle='#fff'; x.fillRect(0,0,W,H); const px=30,py=30,pw=W-60,ph=H-160; x.save(); x.beginPath(); x.rect(px,py,pw,ph); x.clip(); if(bg){ const z=Math.max(pw/bg.width,ph/bg.height); x.drawImage(bg,px+(pw-bg.width*z)/2,py+(ph-bg.height*z)*.6,bg.width*z,bg.height*z); }
   const put=(i,cx,by,h)=>{ if(!i) return; const w=i.width/i.height*h; x.fillStyle='rgba(40,10,10,.28)'; x.beginPath(); x.ellipse(cx,by-4,w*.36,12,0,0,7); x.fill(); x.drawImage(i,cx-w/2,by-h,w,h); };
   const spots=[.3,.7,.12,.88]; im.forEach((i,k)=>{ if(k>1) put(i,px+pw*spots[k],py+ph-60,430); }); im.forEach((i,k)=>{ if(k<2) put(i,px+pw*spots[k],py+ph-44,450); });
   put(me,px+pw*.5,py+ph-26,520); put(d1,px+pw*.4,py+ph-8,130); put(d2,px+pw*.6,py+ph-8,130);
-  if(hon){ x.font='70px serif'; x.textAlign='center'; x.fillText('🥇',px+pw*.5+120,py+ph-210); } x.restore();
-  x.textAlign='center'; x.fillStyle='#173b33'; x.font='600 40px Fredoka, Mitr, sans-serif'; x.fillText(`${A.myName()} · Class of 2026${hon?' · First Class Honours':''}`,W/2,H-78,W-80); x.font='500 28px Mitr, sans-serif'; x.fillStyle='#8a4b12'; x.fillText(`Sirinantha University · ${f?f.fth:''}${hon?' · เกียรตินิยมอันดับ 1':''}`,W/2,H-34,W-80);
+  if(L){ x.lineWidth=14; x.strokeStyle=lv==='d'?'#d9a21b':'#9fb4c7'; x.strokeRect(px+7,py+7,pw-14,ph-14); x.lineWidth=4; x.strokeRect(px+24,py+24,pw-48,ph-48); }
+  if(hon&&!L){ x.font='70px serif'; x.textAlign='center'; x.fillText('🥇',px+pw*.5+120,py+ph-210); } x.restore();
+  x.textAlign='center'; x.fillStyle='#173b33'; x.font='600 40px Fredoka, Mitr, sans-serif'; x.fillText(L?`${lv==='d'?'Dr. ':''}${A.myName()} · ${L.en}`:`${A.myName()} · Class of 2026${hon?' · First Class Honours':''}`,W/2,H-78,W-80); x.font='500 28px Mitr, sans-serif'; x.fillStyle='#8a4b12'; x.fillText(`Sirinantha University · ${f?f.fth:''}${L?' · '+L.th:hon?' · เกียรตินิยมอันดับ 1':''}`,W/2,H-34,W-80);
   const fr=EL&&EL.querySelector('.gfr'); if(fr){ c.setAttribute('role','img'); c.setAttribute('aria-label','รูปรับปริญญา'); fr.appendChild(c); $('gSv').disabled=false; if(fresh){ fr.classList.add('flash'); A.sfx('coin'); A.confetti(260); } } }
 function hired(){ const J=job(), f=fac(); A.gmodal(`<div class="cert"><img src="${A.myImg()}" alt=""><h2 style="margin:4px 0"><span class="en">You are now ${esc(J.a)}!</span><small>${J.ic} ตอนนี้เธอเป็น${J.th}แล้ว</small></h2><div>ชุดทำงานของ${f.fth} ใส่ให้แล้ว เปลี่ยนกลับเป็นชุดนักศึกษาได้ในหน้า 💼 งาน</div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn btn-w" id="hLater">เดินเล่นก่อน</button><button class="btn btn-y" id="hGo">💼 ไปทำงานวันแรก</button></div></div>`);
   $('hLater').onclick=()=>A.closeModal(); $('hGo').onclick=work; A.say(`You are now ${J.a}!`); }
 
 /* ---- work ---- */
 const used=()=>(S().day&&S().day.d===A.today()&&S().day.c.career)||0;
-function card(){ const g=S().grad, J=job(); if(!g||!J) return ''; const on=S().look==='work'; return `<div class="gst done"><img src="${A.myImg()}" alt="" style="height:140px"><div><b>${J.ic} งานประจำของฉัน · <span class="en">${J.en}</span></b><br><small>${J.th} · 🪙 ${rank()[4]}/ข้อ · เหลือ ${Math.max(0,SHIFTS-used())} กะวันนี้</small><br><small>👕 ตอนนี้ใส่: <b>${on?'ชุดทำงาน':'ชุดนักศึกษา'}</b>${S().veh&&S().veh.on?' (ลงจากรถก่อน ถึงจะเห็นชุดบนแผนที่)':''}</small><br><small>${rank()[1]} ตำแหน่ง: <b>${rank()[3]} (<span class="en">${rank()[2]}</span>)</b>${(n=>n?` · อีก ${n[0]-(S().shifts||0)} กะ ได้เป็น${n[3]}`:' · ตำแหน่งสูงสุดแล้ว')(RANKS[RANKS.indexOf(rank())+1])}</small><div class="row" style="justify-content:center;margin-top:6px"><button class="btn btn-y" id="gWk">ไปทำงาน ▶</button>${A.IMG[key(A.me(),S().myFac)]?`<button class="btn btn-w" id="gLk">${on?'🎒 ใส่ชุดนักศึกษา':'👔 ใส่ชุดทำงาน'}</button>`:''}</div></div></div>`; }
+function card(){ const g=S().grad, J=job(); if(!g||!J) return ''; const on=S().look==='work'; return `<div class="gst done"><img src="${A.myImg()}" alt="" style="height:140px"><div><b>${J.ic} งานประจำของฉัน · <span class="en">${J.en}</span></b><br><small>${J.th} · 🪙 ${rank()[4]}/ข้อ${bonus()?` · 🎓 ${HI()[top()].th} +${bonus()}/กะ`:''} · เหลือ ${Math.max(0,SHIFTS-used())} กะวันนี้</small><br><small>👕 ตอนนี้ใส่: <b>${on?'ชุดทำงาน':'ชุดนักศึกษา'}</b>${S().veh&&S().veh.on?' (ลงจากรถก่อน ถึงจะเห็นชุดบนแผนที่)':''}</small><br><small>${rank()[1]} ตำแหน่ง: <b>${rank()[3]} (<span class="en">${rank()[2]}</span>)</b>${stars()?` · ⭐×${stars()}`:''}${nextText()}</small><div class="row" style="justify-content:center;margin-top:6px"><button class="btn btn-y" id="gWk">ไปทำงาน ▶</button>${A.IMG[key(A.me(),S().myFac)]?`<button class="btn btn-w" id="gLk">${on?'🎒 ใส่ชุดนักศึกษา':'👔 ใส่ชุดทำงาน'}</button>`:''}</div></div></div>`; }
 function cardBind(re){ const w=$('gWk'), l=$('gLk'); if(w) w.onclick=()=>{ A.sfx('click'); shift(); }; if(l) l.onclick=()=>{ S().look=S().look==='work'?'':'work'; A.save(); A.dress(); A.sfx('ok'); re(); }; }
 function work(){ if(!S().grad) return; if(!job()) return pickFac(work); A.gmodal(`<div class="topbar"><span class="pill">💼 งานประจำ · My Career</span><button class="btn btn-w" id="xClose">✕ ปิด</button></div>${card()}`); $('xClose').onclick=()=>A.closeModal(); cardBind(work); }
 function shift(){ const J=job(); if(used()>=SHIFTS){ A.toast('วันนี้ทำงานครบ 3 กะแล้ว พรุ่งนี้มาใหม่นะ',2000); return; }
   if(!S().day||S().day.d!==A.today()) S().day={d:A.today(),c:{}}; S().day.c.career=used()+1; if(S().look!=='work'){ S().look='work'; A.dress(); } A.save();
-  const R=rank(), PAY_=R[4], extra=R===RANKS[1]?A.shuf(STAFF).slice(0,1):R===RANKS[2]?A.shuf(BOSS).slice(0,2):[]; const Q=A.shuf([...A.shuf(J.q).slice(0,J.q.length-extra.length),...extra]), F=A.shuf((window.FAC||[]).filter(f=>A.IMG[f.k]&&f.k!==S().myFac)); let i=0,right=0,got=0;
+  const R=rank(), PAY_=R[4], lv=RANKS.indexOf(R), extra=lv===1?A.shuf(STAFF).slice(0,1):lv===2?A.shuf(BOSS).slice(0,2):lv>2?[...A.shuf(BOSS).slice(0,1),...A.shuf(LEAD).slice(0,2)]:[]; const Q=A.shuf([...A.shuf(J.q).slice(0,J.q.length-extra.length),...extra]), F=A.shuf((window.FAC||[]).filter(f=>A.IMG[f.k]&&f.k!==S().myFac)); let i=0,right=0,got=0;
   const next=()=>{ if(i>=Q.length) return done(); const [en,th,a,b,c]=Q[i], who=F[i%F.length]; let hit=false;
     A.gmodal(`<div class="vnhead"><span class="vnname r">${J.ic} <span class="en">${esc(who.name)}</span> · คนที่ ${i+1}/${Q.length}</span><span class="vnmeta">ได้แล้ว 🪙 ${got}</span><button class="btn btn-w" id="xClose">✕ เลิกกะ</button></div>
       <div class="vntext"><button class="say" id="xS">🔊</button> <span class="en">${esc(en)}</span><div class="th">${esc(th)}</div></div><div class="center" style="font-size:14px">เธอเป็น${J.th} ควรตอบว่าอะไร</div><div class="vnans">${A.shuf([a,b,c]).map(t=>`<button class="btn btn-w en" data-a="${esc(t)}">${esc(t)}</button>`).join('')}</div><div id="xMsg" class="center" style="min-height:20px;margin-top:6px"></div>`);
@@ -1942,8 +2030,8 @@ function shift(){ const J=job(); if(used()>=SHIFTS){ A.toast('วันนี้
     A.CARD.querySelectorAll('[data-a]').forEach(bt=>bt.onclick=()=>{ if(hit) return; hit=true; const ok=bt.dataset.a===a; i++; A.CARD.querySelectorAll('[data-a]').forEach(z=>{ if(z.dataset.a===a) z.style.background='#c9f7d8'; }); if(!ok) bt.style.background='#ffd6d6';
       if(ok){ right++; got+=PAY_; S().coins+=PAY_; A.save(); A.hud(); A.addXP(5); A.sfx('coin'); $('xMsg').innerHTML=`✅ Well done! +🪙 ${PAY_}`; } else { A.sfx('no'); $('xMsg').innerHTML=`คำตอบที่เหมาะคือ <b class="en">${esc(a)}</b>`; } A.say(a);
       const n=document.createElement('button'); n.className='btn btn-y'; n.textContent=i>=Q.length?'ดูรายได้ ▶':'คนต่อไป ▶'; n.onclick=next; const r=document.createElement('div'); r.className='row'; r.style.cssText='justify-content:flex-end;margin-top:6px'; r.appendChild(n); A.CARD.appendChild(r); n.scrollIntoView({block:'nearest'}); }); };
-  const done=()=>{ const tip=right===Q.length?30:0; S().shifts=(S().shifts||0)+1; const up=rank()!==R?rank():null; S().coins+=tip; got+=tip; A.save(); A.hud(); A.addXP(20); A.sfx('win'); A.confetti(100);
-    A.gmodal(`<div class="cert"><img src="${A.myImg()}" alt="">${up?`<div class="gst done"><b>🎉 เลื่อนตำแหน่งเป็น ${up[1]} <span class="en">${up[2]}</span> · ${up[3]}</b><br><small>ต่อไปได้ข้อละ 🪙 ${up[4]}</small></div>`:''}<h2>${J.ic} เลิกงานแล้ว!<small>Good job, ${esc(A.myName())}!</small></h2><div style="font-size:20px">ตอบถูก <b>${right}/${Q.length}</b><br>เงินเดือนกะนี้ <b>🪙 ${got}</b>${tip?`<br><small>รวมโบนัสตอบถูกหมด 🪙 ${tip}</small>`:''}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn btn-w" id="xMore">💼 กลับหน้างาน</button><button class="btn btn-y" id="xOk">เสร็จแล้ว</button></div></div>`); $('xMore').onclick=work; $('xOk').onclick=()=>A.closeModal(); };
+  const done=()=>{ const tip=right===Q.length?30:0, before=stars(); S().shifts=(S().shifts||0)+1; const starPay=stars()>before?STARPAY:0; S().coins+=starPay; got+=starPay; const up=rank()!==R?rank():null; S().coins+=tip; got+=tip; const extraPay=bonus(); S().coins+=extraPay; got+=extraPay; A.save(); A.hud(); A.addXP(20); A.sfx('win'); A.confetti(100);
+    A.gmodal(`<div class="cert"><img src="${A.myImg()}" alt="">${up?`<div class="gst done"><b>🎉 เลื่อนตำแหน่งเป็น ${up[1]} <span class="en">${up[2]}</span> · ${up[3]}</b><br><small>ต่อไปได้ข้อละ 🪙 ${up[4]}</small></div>`:''}<h2>${J.ic} เลิกงานแล้ว!<small>Good job, ${esc(A.myName())}!</small></h2><div style="font-size:20px">ตอบถูก <b>${right}/${Q.length}</b><br>เงินเดือนกะนี้ <b>🪙 ${got}</b>${tip?`<br><small>รวมโบนัสตอบถูกหมด 🪙 ${tip}</small>`:''}${extraPay?`<br><small>รวมค่าวุฒิ${HI()[top()].th} 🪙 ${extraPay}</small>`:''}${starPay?`<br><small>⭐ ได้ดาวดวงที่ ${stars()}! โบนัส 🪙 ${starPay}</small>`:''}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn btn-w" id="xMore">💼 กลับหน้างาน</button><button class="btn btn-y" id="xOk">เสร็จแล้ว</button></div></div>`); $('xMore').onclick=work; $('xOk').onclick=()=>A.closeModal(); };
   next(); }
 window.CAREER={init(a){ A=a; return {strip,bind,card,cardBind,work,photo,start,ready,JOB,key,
   lookKey:()=>S().look==='work'&&S().grad&&job()&&A.IMG[key(A.me(),S().myFac)]?key(A.me(),S().myFac):'',
@@ -2168,7 +2256,7 @@ const norm=v=>String(v||'').trim().replace(/\s+/g,' ').toLowerCase();
 const room=r=>String(r||'').replace(/[๐-๙]/g,c=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).replace(/\s+/g,'').replace(/^(ม|m)\.?(?=\d)/i,'').replace('-','/');   // "ม.6/1" = "6/1", as the sheet script does
 const idOf=s=>[room(s.room),norm(s.num),norm(s.name)].join('|').toLowerCase();
 const core=s=>[s.xp||0,s.coins||0,s.cups||0,Object.keys(s.done||{}).sort(),s.exam||0,s.fam||0,!!s.grad,s.myFac||'',s.char||0];
-const mark=s=>JSON.stringify([...core(s),s.room,s.bank,s.gifts,s.hearts,s.partner,s.mate,s.veh,s.pet,s.park,s.mallGift,...[s.loan&&s.loan.owe,s.condo,s.love&&s.love.up].filter(Boolean)]);
+const mark=s=>JSON.stringify([...core(s),s.room,s.bank,s.gifts,s.hearts,s.partner,s.mate,s.veh,s.pet,s.park,s.mallGift,...[s.loan&&s.loan.owe,s.condo,s.love&&s.love.up,s.deg].filter(Boolean)]);
 /* marks written by the earlier build hold only the core fields */
 const same=s=>s._mark===mark(s)||s._mark===JSON.stringify(core(s));
 const has=s=>(s.xp||0)>0||(s.coins||0)>0||Object.keys(s.done||{}).length>0;
@@ -3878,9 +3966,17 @@ function endRace(toSolo){
   racers.splice(1).forEach(r=>{ if(r.obj) scene.remove(r.obj); scene.remove(r.arrow); });
   US.forEach(u=>closeModal(u)); race=null; if(toSolo) GM.mode='solo'; $('count').classList.add('hide');
 }
+/* 🔥 play 3 days in a row = 500 coins, again every 3 days; a missed day starts over */
+const STREAK_DAYS=3, STREAK_PAY=500;
+function streakCheck(){ const d=today(), k=S.streak||{n:0}; if(k.day===d||(k.day&&k.day>d)) return;
+  const y=new Date(); y.setDate(y.getDate()-1); const n=k.day===y.toLocaleDateString('sv-SE')?k.n+1:1, win=n%STREAK_DAYS===0;
+  S.streak={day:d,n}; if(win) S.coins+=STREAK_PAY; save(); hud();
+  setTimeout(()=>{ toast(win?`🎁 เข้าเล่นติดต่อกัน ${n} วัน! รับโบนัส 🪙 ${STREAK_PAY}`:`🔥 เข้าเล่นติดต่อกัน ${n} วัน · อีก ${STREAK_DAYS-n%STREAK_DAYS} วัน รับ 🪙 ${STREAK_PAY}`,5000); if(win){ sfx('win'); confetti(180); } },1500); }
+setInterval(()=>{ if(mode==='play'&&!paused&&!document.hidden) streakCheck(); },60000);
 function startPlay(){ if(inside&&(inside.id==='park'||inside.id==='mall')) leaveInside();
   closeModal(); $('splash').classList.add('hide'); $('hud').classList.remove('hide');
   friends.forEach(f=>scene.remove(f)); friends=[];
+  streakCheck();
   endRace(false);
   P.ci=S.char; setRacerModel(P); P.cool={}; P.rdone={}; accrueBank();
   P.x=GM.mode==='solo'?0:-2.5; P.z=34; P.ry=Math.PI; mode='play'; cam.userData.look=null; cam.position.set(P.x,30,P.z+30);
@@ -4168,11 +4264,11 @@ const netNow=()=>Date.now()+NET.off;
 async function netCall(a,p){
   if(!SHEETS_URL) return {ok:false,error:'nourl'};
   const q=new URLSearchParams(Object.assign({action:'room_'+a,id:NET.id},p||{})); const t0=Date.now();
-  try{ const j=await (await fetch(SHEETS_URL+'?'+q)).json(); if(j&&j.now) NET.off=j.now-(t0+Date.now())/2; if(!j) return {ok:false,error:'net'}; if(a!=='leave'&&a!=='list'&&j.ok&&!j.room) return {ok:false,error:'old'}; return j; }catch(e){ return {ok:false,error:'net'}; }
+  try{ const j=await (await fetch(SHEETS_URL+'?'+q,a==='list'&&AbortSignal.timeout?{signal:AbortSignal.timeout(10000)}:undefined)).json(); if(j&&j.now) NET.off=j.now-(t0+Date.now())/2; if(!j) return {ok:false,error:'net'}; if(a!=='leave'&&a!=='list'&&j.ok&&!j.room) return {ok:false,error:'old'}; return j; }catch(e){ return {ok:false,error:'net'}; }
 }
 const NET_ERR={nourl:'เกมยังไม่ได้เชื่อม Google Sheets',net:'เชื่อมต่ออินเทอร์เน็ตไม่ได้ ลองใหม่อีกครั้ง',noroom:'ไม่พบห้องรหัสนี้ ตรวจรหัสอีกครั้งนะ',full:`ห้องเต็มแล้ว (สูงสุด ${NET_MAX} คน)`,started:'ห้องนี้เริ่มแข่งไปแล้ว รอรอบหน้านะ',alone:'ต้องมีผู้เล่นอย่างน้อย 2 คนจึงเริ่มได้',notin:'คุณไม่ได้อยู่ในห้องนี้แล้ว',host:'เฉพาะเจ้าของห้องที่กดเริ่มได้',old:'ระบบห้องออนไลน์ยังไม่เปิดใช้ ให้ครูกด Deploy สคริปต์ Google เวอร์ชันใหม่ก่อน (Deploy → Manage deployments → New version)'};
-function netMenu(inGame){
-  NET.inGame=inGame; const ch=CH[S.char], inRoom=!!(NET.code&&!NET.stop), back=lastRooms().find(c=>!inRoom||c!==NET.code), cls=String(student().room||'');
+function netMenu(inGame,quick,want){
+  NET.inGame=inGame; clearTimeout(NET.listTm); popHide(); const ch=CH[S.char], inRoom=!!(NET.code&&!NET.stop), back=lastRooms().find(c=>!inRoom||c!==NET.code), cls=String(student().room||'');
   gmodal(`<div class="topbar"><span class="pill">👫 เล่นกับเพื่อน · Play online</span><button class="btn btn-w" id="xClose">✕ กลับ</button></div>
    <div class="center"><img src="${myImg()}" style="height:90px;object-fit:contain"><div><b class="en">${esc(myName())}</b> · ${esc(ch.name)}</div></div>
    ${inRoom?`<div class="center fb ok">ตอนนี้อยู่ห้อง <b>${esc(NET.code)}</b></div>`:''}
@@ -4184,7 +4280,7 @@ function netMenu(inGame){
    <div class="center"><input id="xCode" class="inp" maxlength="4" placeholder="รหัส" style="width:170px;text-align:center;font-size:26px;letter-spacing:6px;text-transform:uppercase"> <button class="btn btn-o" id="xJoin">🚪 เข้าห้อง</button></div>
    <div id="xMsg" class="center fb no hide" style="margin-top:10px"></div>`);
   const msg=t=>{ const m=$('xMsg'); m.textContent=t; m.classList.toggle('hide',!t); };
-  $('xClose').onclick=()=>{ NET.menuTok++; if(inRoom) closeModal(); else pickMode(inGame); };
+  $('xClose').onclick=()=>{ NET.menuTok++; clearTimeout(NET.listTm); if(inRoom||quick) closeModal(); else pickMode(inGame); };
   const fail=j=>msg(NET_ERR[j.error]||('เกิดข้อผิดพลาด: '+(j.error||'')));
   // one request at a time, and ignore an answer that arrives after the menu was closed
   let busy=false; const tok=NET.menuTok=(NET.menuTok||0)+1, mark=$('xNew'), lock=on=>{ busy=on; CARD.querySelectorAll('#xNew,#xBack,#xJoin,[data-r]').forEach(b=>b.disabled=on||b.dataset.full==='1'); };
@@ -4196,18 +4292,31 @@ function netMenu(inGame){
   $('xNew').onclick=async()=>{ if(busy) return; msg(''); lock(true); const j=await netCall('create',{name:myName(),ci:S.char,target:GM.target||5,cls}); const here=tok===NET.menuTok&&mark===$('xNew');
     if(!here){ if(j.ok) netCall('leave',{code:j.room.code}); return; } lock(false); if(!j.ok) return fail(j); netEnter(j,true); };
   if(back) $('xBack').onclick=()=>enter(back,true);
-  const load=async()=>{ const box=$('xList'); if(!box) return; if(!cls){ box.innerHTML='<div class="center" style="font-size:13px">กรอกชั้นที่หน้าแรกก่อน จึงจะเห็นห้องของชั้นเรา</div>'; return; }
-    const j=await netCall('list',{cls}); if(mark!==$('xNew')) return;
-    if(!j.ok||!j.list){ box.innerHTML=`<div class="center" style="font-size:13px">${j.error==='net'?NET_ERR.net:'ยังดูรายชื่อห้องไม่ได้ ใช้รหัสห้องไปก่อนนะ'}</div>`; return; }
-    $('xCount').textContent=`ห้องที่เปิดอยู่ของชั้นเรา: ${j.list.length} ห้อง`;
-    box.innerHTML=j.list.length?j.list.map(r=>{ const mine=inRoom&&r.code===NET.code, full=!mine&&r.n>=r.max, no=mine||full||r.racing;
-      return `<div class="vi" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b class="en">${esc(r.code)}</b> · ${esc(r.host)}<div class="d">👥 ${r.n}/${r.max}${r.racing?' · 🏁 กำลังแข่ง':''}</div></div><button class="btn btn-y" data-r="${esc(r.code)}" data-full="${no?1:0}" ${no?'disabled style="opacity:.5"':''}>${mine?'อยู่ห้องนี้':full?'เต็ม':r.racing?'รอก่อน':'เข้า'}</button></div>`; }).join('')
-      :'<div class="center" style="font-size:13px">ยังไม่มีห้องเปิด สร้างห้องใหม่ได้เลย</div>';
-    box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>enter(b.dataset.r)); if(busy) lock(true); };
-  $('xRef').onclick=load; load();
+  let loading=false, shown='';
+  const load=async()=>{ const box=$('xList'); if(!box||mark!==$('xNew')||loading) return; loading=true;
+    const j=await netList(); loading=false; if(mark!==$('xNew')||busy) return;
+    if(!j.ok||!j.list){ shown=''; box.innerHTML=`<div class="center" style="font-size:13px">${j.error==='net'?NET_ERR.net:'ยังดูรายชื่อห้องไม่ได้ ใช้รหัสห้องไปก่อนนะ'}</div>`; return; }
+    $('xCount').textContent=j.all?`🟢 ออนไลน์ในห้อง ${j.online} คน · เปิดอยู่ ${j.rooms} ห้อง`:`ห้องที่เปิดอยู่ของชั้นเรา: ${j.list.length} ห้อง`;
+    const html=j.list.length?j.list.map(r=>{ const mine=inRoom&&r.code===NET.code, full=!mine&&r.n>=r.max, no=mine||full||r.racing;
+      return `<div class="vi" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b class="en">${esc(r.host)}</b><div class="d">👥 ${r.n}/${r.max} · ห้อง ${esc(r.code)}${r.racing?' · 🏁 กำลังแข่ง':''}</div></div><button class="btn btn-y" data-r="${esc(r.code)}" data-full="${no?1:0}" ${no?'disabled style="opacity:.5"':''}>${mine?'อยู่ห้องนี้':full?'เต็ม':r.racing?'รอก่อน':'เข้า'}</button></div>`; }).join('')
+      :'<div class="center" style="font-size:13px">ยังไม่มีใครเปิดห้อง กด ➕ สร้างห้องใหม่ แล้วรอเพื่อนเข้าได้เลย</div>';
+    if(html===shown) return; shown=html; box.innerHTML=html;   // ไม่วาดใหม่ถ้าไม่เปลี่ยน ปุ่มจะได้ไม่หายตอนกำลังกด
+    box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>enter(b.dataset.r)); };
+  const again=()=>{ NET.listTm=setTimeout(async()=>{ if(mark!==$('xNew')||!U0.open) return; if(!document.hidden) await load(); if(mark===$('xNew')&&U0.open){ clearTimeout(NET.listTm); again(); } },12000); };
+  $('xRef').onclick=()=>{ shown=''; load(); }; load(); again(); if(want) enter(want);
   $('xJoin').onclick=async()=>{ msg(''); const code=($('xCode').value||'').toUpperCase().replace(/[^A-Z0-9]/g,''); if(code.length!==4) return msg('ใส่รหัส 4 ตัวให้ครบนะ');
     enter(code); };
 }
+const netList=()=>netCall('list',{cls:String(student().room||''),all:1});
+/* 🔔 someone opened a room while I am walking around */
+const POP={seen:new Set(), at:0, busy:false, off:0};
+const popOk=()=>!!SHEETS_URL&&!document.hidden&&mode==='play'&&!paused&&!U0.open&&!inside&&!race&&GM.mode!=='duo'&&!['gradu','run','talk','inside'].some(i=>{ const e=document.getElementById(i); return e&&!e.classList.contains('hide'); })
+  &&!(NET.code&&!NET.stop&&((NET.st&&NET.st.players)||[]).some(p=>p.id!==NET.id&&p.seen<20000));
+function popHide(){ clearTimeout(POP.off); const e=document.getElementById('roomPop'); if(e) e.remove(); }
+function popShow(r){ popHide(); const e=document.createElement('div'); e.id='roomPop'; e.innerHTML=`<span>🔔 <b>${esc(r.host)}</b> เปิดห้อง<br>รหัส <b class="code">${esc(r.code)}</b> · 👥 ${r.n}/${r.max}</span><button class="btn btn-y" data-go>เข้าร่วม</button><button class="btn btn-w" data-no aria-label="ปิด">✕</button>`;
+  document.body.appendChild(e); e.querySelector('[data-no]').onclick=popHide; e.querySelector('[data-go]').onclick=()=>{ popHide(); if(!popOk()) return; sfx('click'); netMenu(true,true,r.code); }; sfx('ok'); POP.off=setTimeout(popHide,15000); }
+setInterval(async()=>{ if(!popOk()) return popHide(); if(POP.busy||Date.now()-POP.at<30000) return; POP.at=Date.now(); POP.busy=true; const j=await netList(); POP.busy=false;
+  if(!j.ok||!j.list||!popOk()) return; const open=j.list.filter(r=>r.code!==NET.code&&!r.racing&&r.n<r.max), key=r=>r.code+' '+r.host, r=open.find(r=>!POP.seen.has(key(r))); open.forEach(r=>POP.seen.add(key(r))); if(r) popShow(r); },3000);
 function netEnter(j,host){ if(NET.code && NET.code!==j.room.code) netLeave(); NET.gen++; NET.busy=false; NET.code=j.room.code; rememberRoom(NET.code); NET.host=host; NET.round=j.room.round||0; NET.st=j; NET.stop=false; NET.playing=false; NET.fail=0; clearTimeout(NET.tm); NET.tm=setTimeout(netTick,1500); netGoFree(); }
 const lastRooms=()=>{ try{ return JSON.parse(localStorage.getItem('cq-rooms'))||[]; }catch(e){ return []; } };
 const rememberRoom=c=>{ try{ localStorage.setItem('cq-rooms',JSON.stringify([c,...lastRooms().filter(x=>x!==c)].slice(0,2))); }catch(e){} };
@@ -4714,7 +4823,7 @@ TR=window.TRAVEL.init({S,C,NET,IMG,CARD,esc,save,say,sfx,toast,hud,confetti,addX
   busy:()=>!!race||mode==='splash'||U0.open||!!document.getElementById('gradu')||!!(inside&&inside.id!=='trip'),
   setInside:on=>{ if(on){ inside={id:'trip'}; mode='inside'; } else if(inside&&inside.id==='trip'){ inside=null; mode='play'; P.vx=P.vz=0; hud(); } }});
 FR=window.FRIENDS.init({say,info:mkInfo,cannot:mkCannot,take:mkTake,give:mkGive,sellable:()=>sellList().filter(x=>mkInfo(x.k,x.id)),hud,S,GACHA,save,today,NET,esc,sfx,toast,chImg,netSend,free:()=>NET.free,modalOpen:()=>U0.open||!!document.getElementById('gradu'),inviteTrip:p=>TR.openWith(p),clearKeys:()=>{ for(const k in keys) keys[k]=false; }});
-CR=window.CAREER.init({S,IMG,CARD,CH,esc,save,say,sfx,toast,hud,confetti,addXP,gmodal,closeModal,myImg,myName,vnOn,vnSpeak,shuf,today,me:()=>CH[S.char].img, lek:()=>has('lek')?'lek':(L.PETS.find(p=>p.id!=='happy')||{}).id,
+CR=window.CAREER.init({exam:()=>ST.exam(),S,IMG,CARD,CH,esc,save,say,sfx,toast,hud,confetti,addXP,gmodal,closeModal,myImg,myName,vnOn,vnSpeak,shuf,today,me:()=>CH[S.char].img, lek:()=>has('lek')?'lek':(L.PETS.find(p=>p.id!=='happy')||{}).id,
   prof:()=>IMG.n_lecturer||PORT.lecturer||'', online:()=>NET.code&&!NET.stop&&NET.free?((NET.st&&NET.st.players)||[]).filter(p=>p.id!==NET.id&&p.seen<20000):[], dress:()=>{ mountVeh(P); if(room&&room.player&&room.player.userData.sprite) setSpriteImg(room.player,CR.lookKey()||CH[S.char].img); },
   pause:on=>{ paused=on; }, clearKeys:()=>{ for(const k in keys) keys[k]=false; }, send:(kind,c,n,d,unit)=>window.ScoreBackend?ScoreBackend.send(kind,c,n,d,unit).catch(()=>'queued'):Promise.resolve('queued')});
 if(P.obj) mountVeh(P);
