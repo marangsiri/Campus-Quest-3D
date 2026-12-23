@@ -6,7 +6,7 @@
 <title>Campus Quest 3D • Unit 3 Sirinantha University</title>
 <script>
 /* same link, always the newest game: if the browser kept an old copy, load the new one before play starts */
-window.CQ_BUILD='23/12/2026 13:34';
+window.CQ_BUILD='23/12/2026 14:41';
 (function(){ if(!/^http/.test(location.protocol)) return; var busy=false;
   function check(){ var sp=document.getElementById('splash'); if(busy||(sp&&sp.classList.contains('hide'))) return; busy=true;
     fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){ busy=false; var lm=r.ok&&r.headers.get('last-modified'); if(!lm) return;
@@ -1675,7 +1675,7 @@ window.STUDY={ init(a){ A=a; return {exam, open, onNet, netPos, active:()=>!!R, 
 /* 🎤 Speaking contest with online friends (2-4). Everybody says the same word or sentence, one at a time, on their own device.
    Room-chat codes ~TCT: i=invite, j=join, x=cancel, s=start (with a shared start time), w=I changed my mind, r=my score, q=I left. Score = words heard correctly + how sure the browser is. */
 (function(){ let A=null; const $=id=>document.getElementById(id), S=()=>A.S, esc=s=>A.esc(s);
-const PRIZE=[100,50], PAID=3, TURN=40, WAIT=100;   /* WAIT is long on purpose: only the speaker's own device should decide a time-out */
+const PRIZE=[100,50], TURN=40, WAIT=100;   /* WAIT is long on purpose: only the speaker's own device should decide a time-out */
 const LEAD=7000; let L=null, R=null, no='', hold=null;
 const SR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
 const SENT=['I am a freshman at this university.','Where is the lecture hall, please?','I would like to enroll in this course.','The library opens at eight o\'clock.','Could I have an extension, please?','Please submit your homework on Friday.','My academic advisor is very kind.','Attendance is important for your grade.','She received a full scholarship.','The campus shuttle is free for students.','When should I pay the tuition fee?','I will choose an elective this semester.','Let\'s meet at the student center.','Our university has great facilities.'];
@@ -1691,7 +1691,7 @@ function rate(target,alt){ const t=norm(target), h=norm(alt.transcript); if(!t.l
 
 const head=x=>`<div class="topbar"><span class="pill">🎤 แข่งพูด · Speaking Contest</span><button class="btn btn-w" id="xClose">${x}</button></div>`;
 const face=(ci,n)=>`<div class="rp"><img src="${A.chImg(ci)}" alt=""><b>${esc(n)}</b></div>`;
-const rules=`ทุกคนพูดคำหรือประโยคเดียวกัน ผลัดกันทีละคนบนเครื่องของตัวเอง · ใครพูดได้ชัดที่สุดชนะ<br>🥇 ${PRIZE[0]} เหรียญ · คนอื่นได้ ${PRIZE[1]} เหรียญ · สูงสุด 4 คน · รับรางวัลได้วันละ ${PAID} รอบ`;
+const rules=`ทุกคนพูดคำหรือประโยคเดียวกัน ผลัดกันทีละคนบนเครื่องของตัวเอง · ใครพูดได้ชัดที่สุดชนะ<br>🥇 ${PRIZE[0]} เหรียญ · คนอื่นได้ ${PRIZE[1]} เหรียญ · สูงสุด 4 คน · แข่งและรับรางวัลได้ไม่จำกัดรอบ`;
 function info(body){ A.gmodal(head('✕ ปิด')+body); $('xClose').onclick=()=>A.closeModal(); }
 function open(){ if(R||A.busyOther()) return; if(A.trip()) return A.toast('จบทริปก่อน แล้วค่อยมาแข่งพูดนะ',2400); if(L) return lobby();
   if(!SR()) return info(`<div class="center">เครื่องนี้ยังไม่รองรับการฟังเสียง จึงแข่งพูดไม่ได้<br>ใช้ Chrome บนคอมพิวเตอร์หรือมือถือ Android ได้</div>`);
@@ -1762,12 +1762,12 @@ function loop(){ if(!R||R.over) return; if(!A.NET.code||A.NET.stop){ quit(); ret
   if(sec>=WAIT||(sec>TURN+10&&(!seen||seen.seen>20000))){ p.res={s:0,ms:0,spoke:false,auto:true}; step(); } }
 function result(){ R.over=true; clearInterval(R.tick); stopRec();
   const O=R.P.slice().sort((a,b)=>b.res.s-a.res.s||a.res.ms-b.res.ms||(a.id<b.id?-1:1)), me=O.find(p=>p.me), spoke=R.P.filter(p=>p.res.spoke).length;
-  const win=O[0]===me&&me.res.s>0&&spoke>=2, prize=win?PRIZE[0]:PRIZE[1], can=me.res.spoke&&spoke>=2, paid=can&&A.payCoins('talk',prize,PAID);
+  const win=O[0]===me&&me.res.s>0&&spoke>=2, prize=win?PRIZE[0]:PRIZE[1], can=me.res.spoke&&spoke>=2, paid=can&&A.payCoins('talk',prize,Infinity);
   const s=S().talk=Object.assign({n:0,win:0},S().talk||{}); s.n++; if(win) s.win++; A.save(); A.hud(); A.sfx(win?'win':'ok'); if(win) A.confetti(220);
   R.el.querySelector('[data-q]').style.display='none';
   R.el.querySelector('.stage').innerHTML=`<h2 class="center">${win?'🏆 You are the winner!':me.res.spoke?'🎉 Well done!':'💪 Try again!'}</h2><div class="say1 en">${esc(R.text)}</div>
    <div class="lst">${O.map((p,k)=>`<div class="${p.me?'me':''}"><span>${['🥇','🥈','🥉'][k]||k+1}</span><b>${esc(p.name)}</b><i>${p.res.left?'ออกแล้ว':p.res.spoke?p.res.s+' คะแนน':'ไม่ได้พูด'}</i></div>`).join('')}</div>
-   <div class="fb ok center">${paid?`รับเงินรางวัล <b>🪙 ${prize}</b>`:!me.res.spoke?'ต้องพูดในตาของตัวเองถึงจะได้รางวัล':spoke<2?'ต้องมีคนพูดอย่างน้อย 2 คนถึงจะได้รางวัล':`วันนี้รับรางวัลแข่งพูดครบ ${PAID} รอบแล้ว แข่งต่อได้`}<br><small>ชนะแล้ว ${s.win} จาก ${s.n} รอบ · คะแนนมาจากคำที่เบราว์เซอร์ฟังออกและความมั่นใจของระบบ</small></div>
+   <div class="fb ok center">${paid?`รับเงินรางวัล <b>🪙 ${prize}</b>`:!me.res.spoke?'ต้องพูดในตาของตัวเองถึงจะได้รางวัล':'ต้องมีคนพูดอย่างน้อย 2 คนถึงจะได้รางวัล'}<br><small>ชนะแล้ว ${s.win} จาก ${s.n} รอบ · คะแนนมาจากคำที่เบราว์เซอร์ฟังออกและความมั่นใจของระบบ</small></div>
    <div class="row" style="justify-content:center"><button class="btn btn-y" data-b>กลับมหาวิทยาลัย</button></div>`;
   R.el.querySelector('[data-b]').onclick=quit; who(); if(can) A.addXP(win?30:15); }
 function quit(){ if(!R) return; const me=R.P.find(p=>p.me); if(!R.over&&!me.res){ stopHold(); send('q:'+R.rid); } stopRec(); clearInterval(R.tick); R.el.remove(); R=null; A.pause(false); A.hud(); }
