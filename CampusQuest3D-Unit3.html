@@ -6,7 +6,7 @@
 <title>Campus Quest 3D • Unit 3 Sirinantha University</title>
 <script>
 /* same link, always the newest game: if the browser kept an old copy, load the new one before play starts */
-window.CQ_BUILD='24/12/2026 15:15';
+window.CQ_BUILD='24/12/2026 15:32';
 (function(){ if(!/^http/.test(location.protocol)) return; var busy=false;
   function check(){ var sp=document.getElementById('splash'); if(busy||(sp&&sp.classList.contains('hide'))) return; busy=true;
     fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){ busy=false; var lm=r.ok&&r.headers.get('last-modified'); if(!lm) return;
@@ -531,6 +531,11 @@ body.duo #race{top:10px}
 .kstrip .now{flex-shrink:0}
 .kstrip .now img{height:96px}
 .kstrip .later img{opacity:.5}
+.kstrip .now img.kh{height:26px;margin-bottom:1px}
+.kmood{display:flex;gap:6px;margin:5px 0}
+.kmood span{flex:1;text-align:center;border-radius:12px;padding:4px 2px;background:#ffffffa0;border:2px solid transparent;line-height:1.2}
+.kmood .on{background:#fff;border-color:#ff8a2a}
+.kmood img{height:28px;display:block;margin:0 auto 1px}
 .kstrip small{font-size:10.5px;white-space:nowrap;padding:0 3px}
 .kstrip .now small{background:#ff8a2a;color:#fff;border-radius:999px;padding:0 9px;font-size:12px}
 .kstrip>i{font-style:normal;color:#c9821f;align-self:center}
@@ -3072,14 +3077,18 @@ const acts=school=>{ const k=home(), n=age(); if(!k) return []; return ACT.filte
 const doneToday=id=>!!(S().day&&S().day.d===A.today()&&S().day.c['baby_'+id]);
 /* 📈 how the child grows, in pictures and words: the teacher found nothing that said what to do */
 const STAGE=['แรกเกิด','เบบี๋','อนุบาล','ประถม','มัธยม','มหาลัย'];
-function growCard(){ const k=kid(), n=k.lv, g=GOALS[n], p=Math.min(k.pts||0,g), left=g-p, exam=n>=2;
-  const strip=AGE.map((a,i)=>`<span class="${i===n?'now':i<n?'past':'later'}"><img src="${A.IMG[a.art(k.g)]||''}" alt=""><small>${STAGE[i]}</small></span>`).join('<i>›</i>');
+function growCard(){ const k=kid(), n=k.lv, g=GOALS[n], p=Math.min(k.pts||0,g), left=g-p, exam=n>=2, s=scores(), mood=s?(s.good>=7?2:s.good>=4?1:0):-1;
+  const strip=AGE.map((a,i)=>`<span class="${i===n?'now':i<n?'past':'later'}">${i===n&&s?`<img class="kh" src="${A.moodImg(mood)}" alt="">`:''}<img src="${A.IMG[a.art(k.g)]||''}" alt=""><small>${STAGE[i]}</small></span>`).join('<i>›</i>');
   const li=(ok,t)=>`<li>${ok?'✅':'⬜'} ${t}</li>`;
   const more=[`💉 ฉีดวัคซีนที่โรงพยาบาลในเมือง +2${vaxDue()?'':' (วัยนี้ฉีดแล้ว)'}`,'✈️ พาไปต่างประเทศ +2',...(exam?['🚗 พาลูกไปเที่ยว +1']:[]),...(exam&&k.school?['🎨 เรียนพิเศษ +1','🏕️ ไปค่าย +2','🎪 กิจกรรมโรงเรียน +1']:[])];
   return `<div class="kgrow"><div class="kstrip">${strip}</div>
     <div class="kneed">${left?`อีก <b>${left} แต้ม</b>`:'<b>แต้มครบ</b>'}${exam?' + สอบจบ':''} → <b>${AGE[n+1].th}</b> (รูปเปลี่ยน)</div><div class="kbar"><i style="width:${p/g*100}%"></i></div>
     <ul>${li(!left,`แต้มเติบโต ${p}/${g}`)}${li(k.bond>=GROW_HEART,`หัวใจลูก ${k.bond}/100 (ต้อง ${GROW_HEART} ขึ้นไป)`)}${exam?li(k.school,'สมัครเรียนที่โรงเรียนในเมือง 🏫')+li(false,`สอบจบ${GRADE[n].th} ได้ ${PASS}/${ASKS} ขึ้นไป (ปุ่ม 📝 ขึ้นเมื่อ 3 ข้อบนครบ)`):'<li>⭐ ครบแล้วลูกโตเองทันที</li>'}</ul>
     <b>หาแต้มยังไง</b><br>${acts().some(a=>!doneToday(a.id))?'ใน 🍼 ดูแลลูก กดปุ่มที่มีป้าย <em>+1 แต้ม</em> ตอบให้ถูก 2 จาก 3 ข้อ (นับครั้งแรกของวัน)':'วันนี้ทำภารกิจดูแลครบแล้ว ✓ พรุ่งนี้ได้แต้มใหม่'}<br><small>ได้แต้มเพิ่มอีก: ${more.join(' · ')}</small></div>`; }
+/* what the heart over the child's head means */
+function moodCard(){ const s=scores(), mood=s?(s.good>=7?2:s.good>=4?1:0):-1;
+  return `<div class="kgrow"><b>หัวใจบนหัวลูก = นิสัยลูก</b> <small>ทุกคนในเกมเห็น</small><div class="kmood">${[[2,'นิสัยดี','7–10'],[1,'กลาง ๆ','4–6'],[0,'ต้องปรับปรุง','0–3']].map(([m,t,r])=>`<span class="${m===mood?'on':''}"><img src="${A.moodImg(m)}" alt=""><small>${t}<br>${r}</small></span>`).join('')}</div>
+    ${s?`ตอนนี้ เป็นคนดี <b>${s.good}/10</b>${mood===2?' เก่งมาก รักษาไว้นะ':`<br>ทำให้เป็นสีแดง: ดูแลลูกให้ตอบเหมาะสม · พาไปเที่ยว · ทักทายสุภาพ · ปฏิเสธเพื่อนที่ชวนแกล้งคนอื่น <small>(ทำดี 3 ครั้ง = 1 คะแนน)</small>`}`:'หัวใจจะเริ่มขึ้นตอนลูกเข้าอนุบาล ทำดีสะสมไว้ได้ตั้งแต่ตอนนี้'}</div>`; }
 /* 📋 the child's record: what was done today, how close the next stage is, and what earns each score */
 function info(back){ const k=home(); if(!k||k.lv>=UNI) return; const s=scores(), r=k.log&&k.log.d===A.today()?k.log.r:{}, L=acts(), ev=k.ev||{}, sum=a=>(a||[]).reduce((x,y)=>x+y,0);
   const box=(t,b)=>`<div style="background:#fff3d6;border-radius:14px;padding:8px 12px;margin-top:8px;text-align:left;font-size:14px"><b>${t}</b><br>${b}</div>`;
@@ -3087,16 +3096,15 @@ function info(back){ const k=home(); if(!k||k.lv>=UNI) return; const s=scores(),
   const extra=[['peer','🧑‍🤝‍🧑 เพื่อนชวน'+(r.peer!==undefined?` · ปฏิเสธเหมาะสม ${r.peer}/${peerN()}`:' · วันละ 2 ข้อ')],['trip','🚗 พาลูกไปเที่ยว'],...(k.school?[['course','🎨 เรียนพิเศษ'],['camp','🏕️ ไปค่าย']]:[])].filter(x=>k.lv>=2).map(([id,th])=>`${doneToday(id)?'✅':'⬜'} ${th}`).join('<br>');
   const certN=Object.values(k.course||{}).reduce((x,y)=>x+y,0);
   A.gmodal(`<div class="topbar"><span class="pill">📋 ข้อมูลลูก · <span class="en">${esc(k.name)}</span></span><button class="btn btn-w" id="xClose">✕</button></div>
-   ${growCard()}
+   ${growCard()}${moodCard()}
    ${box('📅 วันนี้ทำอะไรแล้ว',done+(extra?'<br>'+extra:''))}
-   ${s?box(`${['🖤','🩶','❤️'][s.good>=7?2:s.good>=4?1:0]} หัวใจบนหัวลูกที่เพื่อนเห็น`,'❤️ เด็กนิสัยดี (7–10) · 🩶 กลาง ๆ (4–6) · 🖤 ต้องปรับปรุง (0–3)<br><small>มาจากคะแนนเป็นคนดี ทำดีแล้วกลับมาแดงได้เสมอ</small>'):''}
    ${s?box(`💖 เป็นคนดี ${s.good}/10 · 🙇 มารยาท ${s.manners}/10`,'• ภารกิจดูแลลูก (ไม่ใช่นิทาน การบ้าน อนาคต) ตอบเหมาะสม<br>• พาลูกไปเที่ยว · กิจกรรมโรงเรียน · สตาฟกีฬาสี<br>• ให้ลูกทักทายเพื่อนอย่างสุภาพ (ได้มารยาทด้วย ทักไม่สุภาพคะแนนลด)<br>• เพื่อนชวนแกล้งคนอื่น ต้องปฏิเสธ (ทำตามเพื่อนคะแนนลด)<br><small>ทุก 3 แต้ม = 1 คะแนน</small>'):''}
    ${s?box(`🌟 เรียนดี ${s.study}/10`,`• เล่านิทาน ทำการบ้าน คุยเรื่องอนาคต<br>• เรียนพิเศษ (เรียนแล้ว ${certN} ครั้ง) · แข่งขันวิชาการ (${sum(ev.q)} ครั้ง)<br>• เพื่อนชวนโดดเรียนหรือลอกการบ้าน ต้องปฏิเสธ (ทำตามเพื่อนคะแนนลด)<br>• สอบจบได้คะแนนสูง<br><small>ทุก 3 แต้ม = 1 คะแนน</small>`):'<div class="center" style="font-size:13px;margin-top:8px">คะแนนเป็นคนดีและเรียนดีเริ่มแสดงตอนลูกเข้าอนุบาล</div>'}`);
   $('xClose').onclick=back; }
 function care(school){ const k=home(); if(!k||k.lv>=UNI) return; const list=acts(school);
   A.gmodal(`<div class="topbar"><span class="pill">👶 <span class="en">${esc(k.name)}</span> · ${AGE[age()].th}</span><button class="btn btn-w" id="xClose">✕ ปิด</button></div>
     ${growCard()}<div class="center">${meter()}</div>
-    <div class="vnans">${!school&&age()>=2?`<button class="btn btn-w" id="xOut">🚗 พาลูกไปเที่ยว${doneToday('trip')?' ✓':''}</button>`:''}${gradeReady()?`<button class="btn btn-g" id="xGrade">📝 สอบจบ${GRADE[k.lv].th}</button>`:''}${school?`<button class="btn btn-y" id="xCourse">🎨 เรียนพิเศษ${doneToday('course')?' ✓':''}</button><button class="btn btn-y" id="xCamp">🏕️ ไปค่าย${doneToday('camp')?' ✓':''}</button>`:`<button class="btn btn-w" id="xGoods">🎁 ซื้อของให้ลูก</button>`}${list.map(a=>`<button class="btn btn-w" data-t="${a.id}">${a.ic} ${a.th}${doneToday(a.id)?' ✓':' <em>+1 แต้ม</em>'}</button>`).join('')}</div><p class="center" style="font-size:13px">ทำดีได้หัวใจ พัฒนาการ และ XP (ภารกิจละวันละครั้ง) · ตอบผิดหมดหัวใจลด</p>`);
+    <div class="vnans">${!school&&age()>=2?`<button class="btn btn-w" id="xOut">🚗 พาลูกไปเที่ยว${doneToday('trip')?' ✓':''}</button>`:''}${gradeReady()?`<button class="btn btn-g" id="xGrade">📝 สอบจบ${GRADE[k.lv].th}</button>`:''}${school?`<button class="btn btn-y" id="xCourse">🎨 เรียนพิเศษ${doneToday('course')?' ✓':''}</button><button class="btn btn-y" id="xCamp">🏕️ ไปค่าย${doneToday('camp')?' ✓':''}</button>`:`<button class="btn btn-w" id="xGoods">🎁 ซื้อของให้ลูก</button>`}${list.map(a=>`<button class="btn btn-w" data-t="${a.id}">${a.ic} ${a.th}${doneToday(a.id)?' ✓':' <em>+1 แต้ม</em>'}</button>`).join('')}</div><p class="center" style="font-size:13px">ทำดีได้หัวใจ พัฒนาการ และ XP (ภารกิจละวันละครั้ง) · ตอบผิดหมดหัวใจลด</p>${moodCard()}`);
   const back=()=>care(school); { const b=document.createElement('button'); b.className='btn btn-y'; b.textContent='📋 ข้อมูลลูก'; b.onclick=()=>{ A.sfx('click'); info(back); }; const v=A.CARD.querySelector('.vnans'); v.prepend(b); if(canGreet()){ const p=document.createElement('button'); p.className='btn btn-y'; p.textContent='🧑‍🤝‍🧑 เพื่อนชวน'+(peerN()>=PEERN?' ✓':''); p.onclick=()=>{ A.sfx('click'); peer(back); }; b.after(p); } } if($('xOut')) $('xOut').onclick=()=>{ A.sfx('click'); outing(back); }; if($('xCourse')) $('xCourse').onclick=()=>{ A.sfx('click'); courses(back); }; if($('xCamp')) $('xCamp').onclick=()=>{ A.sfx('click'); camps(back); }; if($('xGoods')) $('xGoods').onclick=()=>{ A.sfx('click'); goods(back); };
   $('xClose').onclick=()=>A.closeModal(); if($('xGrade')) $('xGrade').onclick=()=>{ A.sfx('click'); grade(); };
   A.CARD.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ A.sfx('click'); const a=list.find(x=>x.id===b.dataset.t); quiz(a.q,`${a.ic} ${a.th}`,right=>finish(a,right,back)); }); }
@@ -5315,6 +5323,7 @@ const KIDMID={scooter:{_s:{x:-.2,y:.34,h:.46,z:.01},'':{x:.3,y:.64,h:.45,z:-.01}
   bike:{_s:{x:-.19,y:.4,h:.4,z:.01},'':{x:.28,y:.66,h:.4,z:-.01},_b:{x:-.29,y:.58,h:.4,z:.01}},
   moto:{_s:{x:-.19,y:.39,h:.4,z:.01},'':{x:.31,y:.65,h:.4,z:-.01},_b:{x:-.31,y:.56,h:.4,z:.01}},
   car:{_s:{x:-.17,y:.6,h:.44,z:.01},'':{x:-.04,y:.57,h:.44,z:.01},_b:{x:-.08,y:.6,h:.42,z:.01}}};
+const KIDFRONT={x:.0,y:.5,h:.36,z:.02};   // small car from the front with the partner beside the driver: lower and in front, otherwise the partner's head covers the child's face
 const FMAT={}, fadeMat=k=>{ if(FMAT[k]) return FMAT[k]; const c=document.createElement('canvas'); c.width=4; c.height=128; const x=c.getContext('2d'), g=x.createLinearGradient(0,0,0,128);
   g.addColorStop(0,'#fff'); g.addColorStop(.46,'#fff'); g.addColorStop(.6,'#000'); g.addColorStop(1,'#000'); x.fillStyle=g; x.fillRect(0,0,4,128); const m=cardMat(k).clone(); m.alphaMap=new THREE.CanvasTexture(c); return FMAT[k]=m; };
 const CUT={van:.55,car:.55,moto:.74,bike:.74,scooter:1};
@@ -5322,15 +5331,15 @@ const cutGeo=c=>{ if(c===1) return cardGeo; const g=new THREE.PlaneGeometry(1,1)
 const SEATGEO={van:cutGeo(.55),car:cutGeo(.55),moto:cutGeo(.74),bike:cutGeo(.74),scooter:cardGeo};
 /* seated passenger pictures (_ps side, facing right / _pb back): whole figure on motorbike and bicycle */
 const SIT={moto:{_s:{x:-.41,y:.24,h:.68,z:-.02},_b:{x:-.08,y:.2,h:.66,z:.02}}, bike:{_s:{x:-.34,y:.26,h:.66,z:-.02},_b:{x:-.06,y:.2,h:.64,z:.02}}};
-function seatPartner(k,id){ const u=P.obj.userData, c=u.card, view=SEAT[id][u.view]?u.view:'';
+function seatPartner(k,id,o=LOVE,u=P.obj.userData){ const c=u.card, view=SEAT[id][u.view]?u.view:'';
   const pose=view==='_b'?k+'_pb':view==='_s'?k+'_ps':'', posed=pose&&has(pose), sit=posed&&SIT[id]&&SIT[id][view];
   const at=sit||SEAT[id][view], key=posed&&id!=='scooter'?pose:k, cut=sit?1:CUT[id];
-  if(!LOVE.seat){ LOVE.seat=new THREE.Mesh(cardGeo,cardMat(key)); LOVE.seat.userData.noBill=true; }
-  const m=LOVE.seat; m.geometry=sit?cardGeo:SEATGEO[id]; if(m.parent!==c) c.add(m); m.material=cardMat(key); m.visible=true;
+  if(!o.seat){ o.seat=new THREE.Mesh(cardGeo,cardMat(key)); o.seat.userData.noBill=true; }
+  const m=o.seat; m.geometry=sit?cardGeo:SEATGEO[id]; if(m.parent!==c) c.add(m); m.material=cardMat(key); m.visible=true;
   const h=c.userData.h, w=Math.abs(u.sx), [w0,h0]=IMGS[key]; m.scale.set(at.h*h*w0/(h0*cut)/w, at.h, 1); m.position.set(at.x, at.y, at.z); m.renderOrder=at.z>0?3:0;
   /* small car seen from the front: the green windscreen frame crossed the passenger's face, so the head is drawn once more in front of it */
-  const front=id==='car'&&!view; if(front&&!LOVE.head){ LOVE.head=new THREE.Mesh(cutGeo(PHEAD),m.material); LOVE.head.userData.noBill=true; }
-  const d=LOVE.head; if(!d) return; d.visible=front; if(!front) return; if(d.parent!==c) c.add(d); d.material=m.material; const full=at.h/cut;
+  const front=id==='car'&&!view; if(front&&!o.head){ o.head=new THREE.Mesh(cutGeo(PHEAD),m.material); o.head.userData.noBill=true; }
+  const d=o.head; if(!d) return; d.visible=front; if(!front) return; if(d.parent!==c) c.add(d); d.material=m.material; const full=at.h/cut;
   d.scale.set(m.scale.x, full*PHEAD, 1); d.position.set(at.x, at.y+at.h-full*PHEAD, .015); d.renderOrder=3; }
 /* 👶 our child comes along: a baby is carried, a bigger child walks behind us, and both ride with us */
 /* one heart over the child's head tells everybody how the child behaves (เป็นคนดี): a small plain heart (no face, teacher 24/12) above the hair, never over the face: red 7-10, grey 4-6, black 0-3. Tap the child for the scores. */
@@ -5339,6 +5348,7 @@ function moodTex(m){ if(MOODT[m]) return MOODT[m]; const cv=document.createEleme
   x.lineJoin='round'; x.lineCap='round'; x.beginPath(); x.moveTo(80,144); x.bezierCurveTo(-18,82,20,-6,80,42); x.bezierCurveTo(140,-6,178,82,80,144); x.closePath(); x.lineWidth=20; x.strokeStyle='#fff'; x.stroke(); x.lineWidth=8; x.strokeStyle='#5a3524'; x.stroke();
   const gr=x.createLinearGradient(0,20,0,140); gr.addColorStop(0,c[0]); gr.addColorStop(1,c[1]); x.fillStyle=gr; x.fill(); x.fillStyle='rgba(255,255,255,.55)'; x.beginPath(); x.ellipse(46,46,13,8,-.6,0,7); x.fill();
   const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return MOODT[m]=t; }
+const moodImg=m=>moodTex(m).image.toDataURL();
 function moodOn(s,good,h){ let t=s.userData.ktag; if(good===null){ if(t) t.visible=false; return; } if(!t){ t=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthTest:false})); t.renderOrder=10; t.scale.set(.66,.66,1); s.add(t); s.userData.ktag=t; }
   t.visible=true; t.position.set(0,h+1.75,0); const m=kidMood(good); if(t.userData.m!==m){ t.userData.m=m; t.material.map=moodTex(m); t.material.needsUpdate=true; } }
 function kidTag(s){ const v=FAM&&FAM.scores&&FAM.scores(); moodOn(s,v?v.good:null,v?FAM.kidH():0); }
@@ -5354,19 +5364,29 @@ function kidStep(dt){ const u=P.obj&&P.obj.userData, now=FAM&&!race&&GM.mode!=='
     if(!KIDW){ KIDW=sprite(k,now.h); KIDW.position.set(tx,0,tz); scene.add(KIDW); }
     if(Math.hypot(KIDW.position.x-P.x,KIDW.position.z-P.z)>18) KIDW.position.set(tx,0,tz);
     dogWalk(KIDW,tx,tz,dt,5); }
-  if(!ok||!(riding||(baby&&u.view!=='_b'))){ if(LOVE.kid) LOVE.kid.visible=false; return; }
-  const c=u.card, mid=riding&&!van&&KIDMID[S.veh.on], at=van?KIDSEAT[u.view]||KIDSEAT['']:mid?mid[u.view]||mid['']:{x:.16,y:.24,h:.3}, cut=baby?1:.6;
-  if(!LOVE.kid){ LOVE.kid=new THREE.Mesh(cardGeo,cardMat(k)); LOVE.kid.userData.noBill=true; LOVE.kid.userData.geo=cutGeo(.6); }
-  const m=LOVE.kid; m.geometry=baby?cardGeo:m.userData.geo; if(m.parent!==c) c.add(m); m.material=mid&&!baby&&(mid[u.view]||mid['']).z>0?fadeMat(k):cardMat(k); m.visible=true;
-  const h=c.userData.h, [w0,h0]=IMGS[k], ht=at.h*(van&&baby?.8:1); m.scale.set(ht*h*w0/(h0*cut)/Math.abs(u.sx), ht, 1); m.position.set(at.x, at.y, mid?at.z:.03); m.renderOrder=mid?(at.z>0?2:0):u.view==='_b'?4:3; }
+  if(!ok||!(riding||(baby&&u.view!=='_b'))) return kidOff(LOVE);
+  const v=FAM.scores&&FAM.scores(); kidSeat(LOVE,u,k,riding?S.veh.on:'',baby,v?v.good:null); }
+/* the child in the vehicle (or in our arms) is a part of the rider's picture, and so is the heart above the hair: everybody in the game sees it (teacher, 24/12). o keeps the two parts, good=null means no heart */
+function kidOff(o){ if(o.kid) o.kid.visible=false; if(o.kidH) o.kidH.visible=false; }
+function kidSeat(o,u,k,id,baby,good){ const c=u.card, van=id==='van', mid=!van&&KIDMID[id], front=id==='car'&&!u.view&&o.head&&o.head.visible, at=front?KIDFRONT:van?KIDSEAT[u.view]||KIDSEAT['']:mid?mid[u.view]||mid['']:{x:.16,y:.24,h:.3}, cut=baby?1:.6;
+  if(!o.kid){ o.kid=new THREE.Mesh(cardGeo,cardMat(k)); o.kid.userData.noBill=true; o.kid.userData.geo=cutGeo(.6); }
+  const m=o.kid; m.geometry=baby?cardGeo:m.userData.geo; if(m.parent!==c) c.add(m); m.material=mid&&!baby&&(mid[u.view]||mid['']).z>0?fadeMat(k):cardMat(k); m.visible=true;
+  const h=c.userData.h, [w0,h0]=IMGS[k], ht=at.h*(van&&baby?.8:1); m.scale.set(ht*h*w0/(h0*cut)/Math.abs(u.sx), ht, 1); m.position.set(at.x, at.y, mid?at.z:.03); m.renderOrder=front?4:mid?(at.z>0?2:0):u.view==='_b'?4:3;
+  let t=o.kidH; if(good===null||good===undefined){ if(t) t.visible=false; return; }
+  if(!t){ t=o.kidH=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthTest:false})); t.renderOrder=13; t.userData.noBill=true; }
+  if(t.parent!==c) c.add(t); t.visible=true; const q=kidMood(good); if(t.userData.m!==q){ t.userData.m=q; t.material.map=moodTex(q); t.material.needsUpdate=true; }
+  t.scale.set(.6/Math.max(.05,Math.abs(c.scale.x)), .6/Math.max(.05,Math.abs(c.scale.y)), 1); t.position.set(at.x+(at.x<0?-1:1)*.34/Math.abs(u.sx), at.y+ht+.26/h, .05); }   // a little to the outer side: our own level tag and the couple's hearts are right above
 /* the same inside any walk-in place (buildings, city, park, mall, condo, trips) */
 setInterval(()=>{ const el=document.getElementById('inside'), me=el&&!el.classList.contains('hide')&&el.querySelector('#iMe'); let m=el&&el.querySelector('#iKidW');
-  const k=me&&FAM&&!el.querySelector('#seat')&&!(S.trip&&S.trip.kid===false&&el.querySelector('.tbar'))&&FAM.child();/* the plane seats draw the child themselves */ if(!k||!k.img){ if(m) m.remove(); return; }
+  const k=me&&FAM&&!el.querySelector('#seat')&&!(S.trip&&S.trip.kid===false&&el.querySelector('.tbar'))&&FAM.child();/* the plane seats draw the child themselves */ let q=el&&el.querySelector('#iKidH'); if(!k||!k.img){ if(m) m.remove(); if(q) q.remove(); return; }
   if(!m){ m=document.createElement('img'); m.id='iKidW'; m.className='ich'; m.alt=''; me.after(m); }
   if(m.getAttribute('src')!==k.img) m.src=k.img;
   const H=me.offsetHeight, baby=FAM.kidStage()===1, x=parseFloat(me.style.left), y=me.style.top;
   const want=baby?[x+'%',`calc(${y} - ${Math.round(H*.24)}px)`,Math.round(H*.34)+'px']:[Math.min(94,x+(x>70?-12:12))+'%',y,Math.round(H*Math.max(.45,Math.min(.85,k.h/4.8)))+'px'];
-  if(m.dataset.at!==want.join()){ m.dataset.at=want.join(); [m.style.left,m.style.top,m.style.height]=want; } },200);
+  if(m.dataset.at!==want.join()){ m.dataset.at=want.join(); [m.style.left,m.style.top,m.style.height]=want; }
+  const v=!baby&&FAM.scores&&FAM.scores(); if(!v){ if(q) q.remove(); return; }
+  if(!q){ q=document.createElement('img'); q.id='iKidH'; q.className='ich'; q.alt=''; m.after(q); } const d=kidMood(v.good); if(q.dataset.m!==''+d){ q.dataset.m=d; q.src=moodImg(d); }
+  const at=[want[0],`calc(${y} - ${parseInt(want[2])+4}px)`,Math.max(20,Math.round(H*.13))+'px']; if(q.dataset.at!==at.join()){ q.dataset.at=at.join(); [q.style.left,q.style.top,q.style.height]=at; } },200);
 function partnerStep(w,dt){ const o=w.o, u=P.obj&&P.obj.userData; if(!u||!u.sprite){ o.visible=false; partnerOff(); return; }
   if(!LOVE.hp){ LOVE.hp=mkHeart(); LOVE.hf=mkHeart(); }
   if(LOVE.hp.parent!==P.obj) P.obj.add(LOVE.hp);
@@ -6663,7 +6683,9 @@ function visLook(v,pl){ const o=v.o, ch=CH[pl.ci]||CH[0], u=o.userData, rk='ride
   const pt=(pl.pt&&has(pl.pt))?pl.pt:'';
   if(v.pt!==pt){ if(v.ps){ o.remove(v.ps); v.ps=null; } if(v.hh){ o.remove(v.hh); v.hh=null; } v.pt=pt;
     if(pt){ const h=u.card.userData.h||4.1; v.ps=sprite(pt,h*.95); o.add(v.ps); if(typeof mkHeart==='function'){ v.hh=mkHeart(); o.add(v.hh); v.hp=mkHeart(); v.ps.add(v.hp); } } } }
-function visPartner(v,t){ const o=v.o,u=o.userData; if(v.kd){ v.kd.visible=!v.riding; v.kd.position.set(2.3,0,.9); } if(!v.ps) return; const h=u.card.userData.h||4.1;
+function visPartner(v,t){ const o=v.o,u=o.userData, sit=v.riding&&!!v.ps&&!!SEAT[v.vid];   // a friend's sweetheart sits in the vehicle just as ours does
+  if(v.seat) v.seat.visible=false; if(v.head) v.head.visible=false; if(v.ps) v.ps.visible=!sit; if(sit) seatPartner(v.pt,v.vid,v,u);
+  if(v.kd){ v.kd.visible=!v.riding; v.kd.position.set(2.3,0,.9); } if(v.kd&&v.riding) kidSeat(v,u,v.kk,v.vid,false,v.ki.good); else kidOff(v); if(!v.ps) return; const h=u.card.userData.h||4.1;
   if(v.riding){ const face=Math.sign(u.fs||1)||1, car=v.vid==='car', moto=v.vid==='moto'; v.ps.scale.setScalar(.84); v.ps.children[1].visible=v.ps.children[2].visible=false;
     v.ps.position.set(-face*u.sx*(car?.3:moto?.27:.26), h*(car?.14:moto?.16:.12), .35); if(v.hp) v.hp.position.set(0,h*.8*1.22+Math.sin(t*3+1)*.12,0); }
   else { v.ps.scale.setScalar(1); v.ps.children[1].visible=v.ps.children[2].visible=true; v.ps.position.set(-2.4,0,.9); if(v.hp) v.hp.position.set(0,h*.95*1.2+Math.sin(t*3+1)*.12,0); }
@@ -7308,7 +7330,7 @@ FUN=window.FUN.init({S,IMG,CARD,speakBox,esc,save,say,sfx,toast,hud,confetti,add
 HB=window.BATTLE.init({pieces:()=>H3().SET,dyes:()=>HD.keys(),S,L,NET,AREAS,CARD,esc,say,sfx,toast,hud,confetti,addXP,good,payCoins,gmodal,closeModal,myImg,myName,chImg,netSend,myHouse,areaOf,shots:roomShots,card:(...a)=>FR.card(...a),netOn:()=>!!(NET.code&&!NET.stop&&NET.free),modalOpen:()=>U0.open||!!document.getElementById('gradu')||!!document.getElementById('sleepS')});
 REST=window.SLEEP.init({S,IMG,save,say,sfx,toast,hud,confetti,payCoins,bedOn,bedOff,
   pause:on=>{ paused=on; }, clearKeys:()=>{ for(const k in keys) keys[k]=false; }});
-FAM=window.FAMILY.init({free:quietNow,bubble,shelf:()=>KS.shelf(),events:()=>KS.open(),love:()=>LOVEM.panel(),S,IMG,CARD,esc,save,say,sfx,toast,hud,confetti,addXP,good,gmodal,closeModal,myImg,myName,vnOn,vnSpeak,shuf,today,me:()=>CH[S.char].img, lek:()=>has('lek')?'lek':(L.PETS.find(p=>p.id!=='happy')||{}).id,
+FAM=window.FAMILY.init({moodImg,free:quietNow,bubble,shelf:()=>KS.shelf(),events:()=>KS.open(),love:()=>LOVEM.panel(),S,IMG,CARD,esc,save,say,sfx,toast,hud,confetti,addXP,good,gmodal,closeModal,myImg,myName,vnOn,vnSpeak,shuf,today,me:()=>CH[S.char].img, lek:()=>has('lek')?'lek':(L.PETS.find(p=>p.id!=='happy')||{}).id,
   pause:on=>{ paused=on; }, clearKeys:()=>{ for(const k in keys) keys[k]=false; }, moved:()=>{ homeSign(); if(room) refreshRoom(); hud(); }, goHome:()=>{ if(mode==='room'){ refreshRoom(); roomHud(); } else if(mode==='play'&&!inside) enterRoom(); }});
 if(myHouse()) homeSign();
 $('bFam').onclick=()=>{ sfx('click'); FAM.panel(); };
