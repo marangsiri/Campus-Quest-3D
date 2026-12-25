@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>
 /* same link, always the newest game: if the browser kept an old copy, load the new one before play starts */
-window.CQ_BUILD='25/12/2026 16:10';
+window.CQ_BUILD='25/12/2026 18:35';
 (function(){ if(!/^http/.test(location.protocol)) return; var busy=false;
   function check(){ var sp=document.getElementById('splash'); if(busy||(sp&&sp.classList.contains('hide'))) return; busy=true;
     fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){ busy=false; var lm=r.ok&&r.headers.get('last-modified'); if(!lm) return;
@@ -6900,7 +6900,7 @@ function whoBoard(){ clearTimeout(whoTm); gmodal(`<div class="topbar"><span clas
     clearTimeout(whoTm); whoTm=setTimeout(load,30000); };
   load(); }
 $('bWho').onclick=()=>{ sfx('click'); whoBoard(); };
-let tbRows=null, tbRoom='', tbDay=null;   // tbDay: null = today, '' = every day, else yyyy-mm-dd
+let tbRows=null, tbDay=null;   // tbDay: null = today, '' = every day, else yyyy-mm-dd
 async function teacherBoard(el,refresh){ // who played, which room, level, test score, days played, rank by level
   if(!SHEETS_URL){ el.innerHTML='<div class="sbr">ยังไม่ได้เชื่อม Google Sheets</div>'; return; }
   if(!tbRows||refresh){ el.innerHTML='<div class="sbr">กำลังโหลดข้อมูล…</div>';
@@ -6915,31 +6915,21 @@ async function teacherBoard(el,refresh){ // who played, which room, level, test 
     if(r.kind==='post'&&+r.total>0){ const v=Math.round(r.score/r.total*100)/10; p.test=Math.max(p.test??0,v); o.test=Math.max(o.test??0,v); } });
   const all=[...M.values()].sort((a,b)=>(b.lv??-1)-(a.lv??-1)||b.worth-a.worth||String(a.room).localeCompare(String(b.room),'th',{numeric:true})||(parseInt(a.num)||0)-(parseInt(b.num)||0));
   let rk=0; all.forEach((p,i)=>{ const q=all[i-1]; if(!q||(q.lv??-1)!==(p.lv??-1)||q.worth!==p.worth) rk=i+1; p.rank=p.lv==null?'—':rk; });
-  const rooms=[...new Set(all.map(p=>p.room))].sort((a,b)=>a.localeCompare(b,'th',{numeric:true})), list=all.filter(p=>!tbRoom||p.room===tbRoom), today=dayOf(Date.now());
-  const fmt=t=>t?new Date(t).toLocaleString('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
-  if(teacherKey()){ byDate(el,all,dayOf,fmt); return; }
-  el.innerHTML=`<div class="sbbar"><select aria-label="ห้อง"><option value="">ทุกห้อง</option>${rooms.map(r=>`<option ${r===tbRoom?'selected':''}>${esc(r)}</option>`).join('')}</select><button data-a="r">↻ รีเฟรช</button><button data-a="c">ดาวน์โหลด Excel (CSV)</button></div>
-   <div class="sbr"><b>ผู้เล่นทั้งหมด ${all.length} คน</b> · เล่นวันนี้ ${all.filter(p=>p.days.has(today)).length} คน · สอบท้ายเกมแล้ว ${all.filter(p=>p.test!=null).length} คน<br><small>อันดับเรียงตามเลเวล (ถ้าเท่ากันดูที่ทรัพย์สิน) · "สอบท้ายเกม" คือแบบทดสอบ 10 ข้อท้ายเกม ยังไม่สอบจะขึ้น —<br>📅 ครูดูตามวันที่ได้: เปิดลิงก์ครูส่วนตัวบนเครื่องนี้ 1 ครั้งก่อน</small></div>${tbRows.length&&!tbRows.some(r=>r.game)?'<div class="sbr sbbar" style="background:#fff3cd">⚠️ เลเวลและอันดับยังไม่ขึ้น เพราะสคริปต์ Google บนเว็บยังเป็นเวอร์ชันเก่า ต้องกด Deploy → Manage deployments → New version อีกครั้ง</div>':''}
-   <div class="sbr sbt"><table><thead><tr><th>อันดับ</th><th>ชื่อ–สกุล</th><th>ชั้น</th><th>เลขที่</th><th>เลเวล</th><th>สอบท้ายเกม</th><th>เล่นกี่วัน</th><th>เล่นล่าสุด</th></tr></thead><tbody>${list.map(p=>`<tr><td>${p.rank}</td><td>${esc(p.name)}</td><td>${esc(p.room)}</td><td>${esc(p.num)}</td><td>${p.lv==null?'—':p.lv}</td><td>${p.test==null?'—':p.test+'/10'}</td><td>${p.days.size}</td><td>${fmt(p.last)}</td></tr>`).join('')||'<tr><td colspan="8">ยังไม่มีผู้เล่น</td></tr>'}</tbody></table></div>`;
-  el.querySelector('select').onchange=e=>{ tbRoom=e.target.value; teacherBoard(el); };
-  el.querySelector('[data-a=r]').onclick=()=>teacherBoard(el,true);
-  el.querySelector('[data-a=c]').onclick=()=>{ const q=v=>{ let t=String(v==null?'':v); if(/^[=+\-@]/.test(t)&&isNaN(+t)) t="'"+t; return '"'+t.replace(/"/g,'""')+'"'; };
-    const out=[['อันดับ','ชื่อ-สกุล','ชั้น','เลขที่','เลเวล','สอบท้ายเกม (เต็ม 10)','เล่นกี่วัน','เล่นล่าสุด'],...list.map(p=>[p.rank,p.name,p.room,p.num,p.lv??'',p.test??'',p.days.size,fmt(p.last)])];
-    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'})); a.download='ผู้เล่น-CampusQuest.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }; }
+  byDate(el,all,dayOf,t=>t?new Date(t).toLocaleString('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—'); }   // every device gets the same by-date board: nothing to open first (teacher, 25/12)
 const csvOut=(name,out)=>{ const q=v=>{ let t=String(v==null?'':v); if(/^[=+\-@]/.test(t)&&isNaN(+t)) t="'"+t; return '"'+t.replace(/"/g,'""')+'"'; };
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); };
-/* 📅 who came in on a chosen day (teacher, 25/12: by date instead of by class). Every visit is already a row with its time in the sheet, so past days show too */
+/* 📅 who came in on a chosen day, first one in on top (teacher, 25/12). Every visit is already a row with its time in the sheet, so past days show too */
 function byDate(el,all,dayOf,fmt){
   const today=dayOf(Date.now()), count=new Map([[today,0]]); all.forEach(p=>p.days.forEach(d=>{ if(/^(?!1970)\d{4}-/.test(d)) count.set(d,(count.get(d)||0)+1); }));
   const days=[...count.keys()].sort().reverse(), day=tbDay===''?'':count.has(tbDay)?tbDay:today;
   const dn=d=>new Date(d+'T12:00:00+07:00').toLocaleDateString('th-TH',{timeZone:'Asia/Bangkok',weekday:'short',day:'numeric',month:'short',year:'numeric'});
   const tm=t=>new Date(t).toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit'});
-  const list=day?all.filter(p=>p.on.has(day)).sort((a,b)=>String(a.room).localeCompare(String(b.room),'th',{numeric:true})||(parseInt(a.num)||0)-(parseInt(b.num)||0)||String(a.name).localeCompare(String(b.name),'th')):all;
-  const head=day?['ชั้น','เลขที่','ชื่อ–สกุล','เข้า','ล่าสุด','เลเวล','สอบ']:['อันดับ','ชื่อ–สกุล','ชั้น','เลขที่','เลเวล','สอบท้ายเกม','เล่นกี่วัน','เล่นล่าสุด'];
-  const rows=list.map(p=>{ const o=p.on.get(day), t=day?o.test:p.test, sc=t==null?'—':t+'/10', lv=p.lv==null?'—':p.lv;
-    return day?[p.room,p.num,p.name,tm(o.first),tm(o.last),lv,sc]:[p.rank,p.name,p.room,p.num,lv,sc,p.days.size,fmt(p.last)]; });
+  const list=day?all.filter(p=>p.on.has(day)).sort((a,b)=>new Date(a.on.get(day).first)-new Date(b.on.get(day).first)):all;
+  const head=day?['ลำดับ','เข้า','ชื่อ–สกุล','ชั้น','เลขที่','ล่าสุด','เลเวล','สอบ']:['อันดับ','ชื่อ–สกุล','ชั้น','เลขที่','เลเวล','สอบท้ายเกม','เล่นกี่วัน','เล่นล่าสุด'];
+  const rows=list.map((p,i)=>{ const o=p.on.get(day), t=day?o.test:p.test, sc=t==null?'—':t+'/10', lv=p.lv==null?'—':p.lv;
+    return day?[i+1,tm(o.first),p.name,p.room,p.num,tm(o.last),lv,sc]:[p.rank,p.name,p.room,p.num,lv,sc,p.days.size,fmt(p.last)]; });
   el.innerHTML=`<div class="sbbar"><select aria-label="วันที่"><option value="" ${day?'':'selected'}>ทุกวัน (อันดับรวม)</option>${days.map(d=>`<option value="${d}" ${d===day?'selected':''}>${d===today?'วันนี้ · ':''}${dn(d)} (${count.get(d)} คน)</option>`).join('')}</select><button data-a="r">↻ รีเฟรช</button><button data-a="c">ดาวน์โหลด Excel (CSV)</button></div>
-   <div class="sbr"><b>${day?`📅 ${dn(day)} · เข้าเล่น ${list.length} คน`:`ผู้เล่นทั้งหมด ${all.length} คน`}</b><br><small>${day?'เรียงตามชั้นและเลขที่ · นับทุกคนที่เปิดเกมในวันนั้น':'อันดับเรียงตามเลเวล (ถ้าเท่ากันดูที่ทรัพย์สิน)'} · มีข้อมูลย้อนหลังตั้งแต่ ${dn(days[days.length-1])}</small></div>
+   <div class="sbr"><b>${day?`📅 ${dn(day)} · เข้าเล่น ${list.length} คน`:`ผู้เล่นทั้งหมด ${all.length} คน`}</b><br><small>${day?'คนที่เข้าก่อนอยู่บนสุด · นับทุกคนที่เปิดเกมในวันนั้น':'อันดับเรียงตามเลเวล (ถ้าเท่ากันดูที่ทรัพย์สิน)'} · มีข้อมูลย้อนหลังตั้งแต่ ${dn(days[days.length-1])}</small></div>
    <div class="sbr sbt"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(String(v))}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${head.length}">${day===today?'วันนี้ยังไม่มีคนเข้าเล่น เลือกวันอื่นด้านบนได้':'ยังไม่มีผู้เล่น'}</td></tr>`}</tbody></table></div>`;
   el.querySelector('select').onchange=e=>{ tbDay=e.target.value===today?null:e.target.value; teacherBoard(el); };
   el.querySelector('[data-a=r]').onclick=()=>teacherBoard(el,true);

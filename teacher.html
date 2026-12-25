@@ -42,11 +42,11 @@ async function loadPast(){
   finally{ getting=false; }
 }
 function showDay(){
-  const L=[...(byDay().get(day)||new Map()).values()].sort((a,b)=>a.room.localeCompare(b.room,'th',{numeric:true})||(parseInt(a.num)||0)-(parseInt(b.num)||0));
+  const L=[...(byDay().get(day)||new Map()).values()].sort((a,b)=>Date.parse(a.first)-Date.parse(b.first));
   const n=el('div',L.length+' คน'); n.className='n';
-  const t=el('table'), h=el('tr'); ['ชั้น','เลขที่','ชื่อ','เข้าครั้งแรก','ล่าสุด'].forEach(x=>h.appendChild(el('th',x))); t.appendChild(h);
-  L.forEach(p=>{ const r=el('tr'); [p.room,p.num,p.name,tm(p.first),tm(p.last)].forEach(x=>r.appendChild(el('td',x))); t.appendChild(r); });
-  $('out').replaceChildren(el('div','📅 '+dn(day)),n,...(L.length?[t]:[el('div','ยังไม่มีคนเข้าเล่นในวันนี้')]),el('small','นับทุกคนที่เปิดเกมในวันที่เลือก'));
+  const t=el('table'), h=el('tr'); ['ลำดับ','เข้าครั้งแรก','ชื่อ','ชั้น','เลขที่','ล่าสุด'].forEach(x=>h.appendChild(el('th',x))); t.appendChild(h);
+  L.forEach((p,i)=>{ const r=el('tr'); [i+1,tm(p.first),p.name,p.room,p.num,tm(p.last)].forEach(x=>r.appendChild(el('td',x))); t.appendChild(r); });
+  $('out').replaceChildren(el('div','📅 '+dn(day)),n,...(L.length?[t]:[el('div','ยังไม่มีคนเข้าเล่นในวันนี้')]),el('small','คนที่เข้าก่อนอยู่บนสุด · นับทุกคนที่เปิดเกมในวันที่เลือก'));
 }
 $('day').onchange=e=>{ day=e.target.value; if(!day){ say('กำลังโหลด…'); load(); return; } if(Date.now()-at>60000){ say('กำลังโหลด…'); loadPast(); } else showDay(); };
 function show(list,full){
